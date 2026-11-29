@@ -10,7 +10,6 @@ const INVITE = "https://discord.gg/vmwhHENJSc";
 const PERKS = [
   { icon: Megaphone, title: "Announcements", text: "Updates, events and drops land here first." },
   { icon: MessageSquare, title: "Chat", text: "Hang out with players and plugin developers." },
-  { icon: Users, title: "Supporter role", text: "Put our invite in your status to earn the Supporter role." },
   { icon: Gavel, title: "Fair moderation", text: "Clear rules, active staff and quick support." },
 ];
 
