@@ -8,11 +8,7 @@ import { SEO } from "@/components/site/SEO";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { GlassCard, IpCopyButton, PageHero, Reveal } from "@/components/site/ui-kit";
-import {
-  DEFAULT_SKYWARSSMP_CONTENT,
-  fetchSkywarsSMPContent,
-  type SkywarsSMPContent,
-} from "@/lib/skywarssmp";
+import { DEFAULT_SKYWARSSMP_CONTENT, fetchSkywarsSMPContent, type SkywarsSMPContent } from "@/lib/skywarssmp";
 
 const SkywarsSMP = () => {
   const [content, setContent] = useState<SkywarsSMPContent>(DEFAULT_SKYWARSSMP_CONTENT);
@@ -46,11 +42,7 @@ const SkywarsSMP = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <SEO
-        title="SkywarsSMP — How to Join"
-        description={content.description}
-        path="/skywarssmp"
-      />
+      <SEO title="SkywarsSMP — How to Join" description={content.description} path="/skywarssmp" />
       <Navbar />
       <main className="flex-1">
         <PageHero
@@ -98,7 +90,10 @@ const SkywarsSMP = () => {
               ) : (
                 <ol className="space-y-4">
                   {content.join_steps.map((step, index) => (
-                    <li key={`${index}-${step}`} className="flex gap-4 rounded-xl border border-border/60 bg-background/40 p-4">
+                    <li
+                      key={`${index}-${step}`}
+                      className="flex gap-4 rounded-xl border border-border/60 bg-background/40 p-4"
+                    >
                       <span className="h-8 w-8 shrink-0 rounded-full border border-primary/40 bg-primary/10 text-primary grid place-items-center font-display font-bold text-sm">
                         {index + 1}
                       </span>
@@ -113,7 +108,9 @@ const SkywarsSMP = () => {
           <aside className="space-y-6 lg:sticky lg:top-24">
             <Reveal delay={80}>
               <GlassCard className="p-6">
-                <Badge variant="outline" className="border-primary/40 text-primary mb-5">{content.tagline}</Badge>
+                <Badge variant="outline" className="border-primary/40 text-primary mb-5">
+                  {content.tagline}
+                </Badge>
                 <div className="space-y-5">
                   <div>
                     <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground mb-2">
@@ -147,10 +144,14 @@ const SkywarsSMP = () => {
                   Ask the community for help, or visit Support if you cannot join the queue.
                 </p>
                 <Button asChild variant="outline" className="w-full justify-start">
-                  <Link to="/discord"><MessageCircle className="h-4 w-4 mr-2" /> Join Discord</Link>
+                  <Link to="/skywarssmp/discord">
+                    <MessageCircle className="h-4 w-4 mr-2" /> Join Discord
+                  </Link>
                 </Button>
                 <Button asChild variant="outline" className="w-full justify-start">
-                  <Link to="/support"><ClipboardList className="h-4 w-4 mr-2" /> Visit Support</Link>
+                  <Link to="/support">
+                    <ClipboardList className="h-4 w-4 mr-2" /> Visit Support
+                  </Link>
                 </Button>
               </GlassCard>
             </Reveal>

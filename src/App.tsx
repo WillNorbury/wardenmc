@@ -148,6 +148,7 @@ const Shell = () => {
               <Route path="/apply/:slug" element={<Apply />} />
               <Route path="/skywarssmp" element={<SkywarsSMP />} />
               <Route path="/skywarssmp/apply" element={<SkywarsSMPApply />} />
+              <Route path="/skywarssmp/discord" element={<SkywarsDiscord />} />
               <Route path="/applications" element={<ApplicationStatus />} />
               <Route path="/applications/:id" element={<ApplicationStatus />} />
 
@@ -194,7 +195,13 @@ const AppContent = () => {
   const { pathname } = useLocation();
   const { user } = useAuth();
   if (pathname === "/oauth/twitch/return") return <TwitchReturn />;
-  return <DeviceVerificationGate key={user?.id ?? "signed-out"}><CartProvider><Shell /></CartProvider></DeviceVerificationGate>;
+  return (
+    <DeviceVerificationGate key={user?.id ?? "signed-out"}>
+      <CartProvider>
+        <Shell />
+      </CartProvider>
+    </DeviceVerificationGate>
+  );
 };
 
 const App = () => (
@@ -206,7 +213,9 @@ const App = () => (
       <UpdatePrompt />
       <BrowserRouter>
         <AuthProvider>
-          <SiteContextMenu><AppContent /></SiteContextMenu>
+          <SiteContextMenu>
+            <AppContent />
+          </SiteContextMenu>
         </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>
