@@ -65,6 +65,7 @@ import StatusIncident from "./pages/StatusIncident.tsx";
 import StatusUnsubscribe from "./pages/StatusUnsubscribe.tsx";
 import GameModeDetail from "./pages/GameModeDetail.tsx";
 import SkywarsSMP from "./pages/SkywarsSMP";
+import SkywarsDiscord from "./pages/SkywarsDiscord";
 import Servers from "./pages/Servers.tsx";
 import ServerDetail from "./pages/ServerDetail.tsx";
 import Organizations from "./pages/Organizations.tsx";
