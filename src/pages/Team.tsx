@@ -67,13 +67,13 @@ const Team = () => {
           These are the people who run the servers, answer tickets and keep the community going.
         </p>
 
-        <div className="mt-12 space-y-8">
-          {TEAM.map((m, i) => (
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {TEAM.map((m) => (
             <article
               key={m.name}
-              className={`glass flex flex-col gap-6 rounded-2xl p-6 md:items-center md:p-8 ${i % 2 ? "md:flex-row-reverse" : "md:flex-row"}`}
+              className="glass flex flex-col gap-5 rounded-2xl p-6"
             >
-              <div className="flex aspect-square w-full max-w-[220px] shrink-0 items-center justify-center rounded-2xl bg-primary/15 font-display text-7xl text-primary">
+              <div className="flex aspect-square w-full shrink-0 items-center justify-center rounded-2xl bg-primary/15 font-display text-7xl text-primary">
                 {m.icon ? (
                   <img src={m.icon} alt={`${m.name} logo`} className="h-full w-full object-contain p-6" />
                 ) : (
