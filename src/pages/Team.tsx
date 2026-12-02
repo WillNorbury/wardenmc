@@ -5,6 +5,7 @@ import Footer from "@/components/site/Footer";
 import { Button } from "@/components/ui/button";
 import skywarsLogo from "@/assets/skywarssmp-logo.png";
 import wardenmcLogo from "@/assets/warden-network-icon.png";
+import roxxLogo from "@/assets/roxxmc-logo.png";
 
 type Member = { icon: string; name: string; role: string; bio: string; facts: string[]; askFor?: string };
 
@@ -25,6 +26,14 @@ const TEAM: Member[] = [
     bio: "skywars869 runs SkywarsSMP, reviews staff applications for it and keeps the server fair and fun.",
     facts: ["Reviews SkywarsSMP applications", "Moderates SkywarsSMP"],
     askFor: "Ask skywars869 questions about SkywarsSMP",
+  },
+  {
+    icon: roxxLogo,
+    name: "roxxtifed",
+    role: "RoxxMC Founder",
+    bio: "roxxtifed runs RoxxMC, keeps the server fair and fun.",
+    facts: ["Moderates RoxxMC"],
+    askFor: "Ask roxxtifed questions about RoxxMC",
   },
 ];
 
