@@ -32,7 +32,7 @@ const TEAM: Member[] = [
     name: "roxxtifed",
     role: "RoxxMC Founder",
     bio: "roxxtifed runs RoxxMC, keeps the server fair and fun.",
-    facts: ["Moderates RoxxMC"],
+    facts: ["Moderates RoxxMC", "Loves playing WardenMC"],
     askFor: "Ask roxxtifed questions about RoxxMC",
   },
 ];
