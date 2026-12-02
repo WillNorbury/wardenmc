@@ -66,6 +66,7 @@ import StatusUnsubscribe from "./pages/StatusUnsubscribe.tsx";
 import GameModeDetail from "./pages/GameModeDetail.tsx";
 import SkywarsSMP from "./pages/SkywarsSMP";
 import SkywarsDiscord from "./pages/SkywarsDiscord";
+import Team from "./pages/Team";
 import Servers from "./pages/Servers.tsx";
 import ServerDetail from "./pages/ServerDetail.tsx";
 import Organizations from "./pages/Organizations.tsx";
@@ -150,6 +151,7 @@ const Shell = () => {
               <Route path="/skywarssmp" element={<SkywarsSMP />} />
               <Route path="/skywarssmp/apply" element={<SkywarsSMPApply />} />
               <Route path="/skywarssmp/discord" element={<SkywarsDiscord />} />
+              <Route path="/team" element={<Team />} />
               <Route path="/applications" element={<ApplicationStatus />} />
               <Route path="/applications/:id" element={<ApplicationStatus />} />
 
