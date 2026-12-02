@@ -3,12 +3,15 @@ import { Link } from "react-router-dom";
 import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { Button } from "@/components/ui/button";
+import skywarsLogo from "@/assets/skywarssmp-logo.png";
+import wardenmcLogo from "@/assets/warden-network-logo.png";
 
-type Member = { name: string; role: string; bio: string; facts: string[]; askFor?: string };
+type Member = { icon: string; name: string; role: string; bio: string; facts: string[]; askFor?: string };
 
 // Edit this list to change who appears on /team.
 const TEAM: Member[] = [
   {
+    icon: wardenmcLogo,
     name: "Will Norbury",
     role: "Founder/CEO",
     bio: "Will founded Warden Network and looks after the big picture: the servers, the website, WardenBot and where the network goes next.",
@@ -16,6 +19,7 @@ const TEAM: Member[] = [
     askFor: "Ask Will about partnerships and anything technical.",
   },
   {
+    icon: skywarsLogo,
     name: "skywars869",
     role: "SkywarsSMP Founder",
     bio: "skywars869 runs SkywarsSMP, reviews staff applications for it and keeps the server fair and fun.",
