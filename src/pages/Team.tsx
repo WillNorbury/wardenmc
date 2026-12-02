@@ -20,7 +20,7 @@ const TEAM: Member[] = [
     role: "SkywarsSMP Founder",
     bio: "skywars869 runs SkywarsSMP, reviews staff applications for it and keeps the server fair and fun.",
     facts: ["Reviews SkywarsSMP applications", "Moderates SkywarsSMP"],
-    askfor: "Ask skywars869 questions about SkywarsSMP",
+    askFor: "Ask skywars869 questions about SkywarsSMP",
   },
 ];
 
