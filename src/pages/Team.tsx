@@ -4,7 +4,7 @@ import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { Button } from "@/components/ui/button";
 import skywarsLogo from "@/assets/skywarssmp-logo.png";
-import wardenmcLogo from "@/assets/warden-network-logo.png";
+import wardenmcLogo from "@/assets/warden-network-icon.png";
 
 type Member = { icon: string; name: string; role: string; bio: string; facts: string[]; askFor?: string };
 
