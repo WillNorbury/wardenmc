@@ -65,7 +65,11 @@ const Team = () => {
               className={`glass flex flex-col gap-6 rounded-2xl p-6 md:items-center md:p-8 ${i % 2 ? "md:flex-row-reverse" : "md:flex-row"}`}
             >
               <div className="flex aspect-square w-full max-w-[220px] shrink-0 items-center justify-center rounded-2xl bg-primary/15 font-display text-7xl text-primary">
-                {initials(m.name)}
+                {m.icon ? (
+                  <img src={m.icon} alt={`${m.name} logo`} className="h-full w-full object-contain p-6" />
+                ) : (
+                  initials(m.name)
+                )}
               </div>
               <div>
                 <h2 className="font-display text-4xl tracking-wide">{m.name}</h2>
