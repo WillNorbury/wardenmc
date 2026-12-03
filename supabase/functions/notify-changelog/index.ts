@@ -83,6 +83,12 @@ Deno.serve(async (req) => {
     // Allow test sends on unpublished entries; only block bulk sends on drafts.
     if (!testEmail && !entry.published) return json({ ok: false, error: 'Entry not published' }, 400)
 
+    // The same idempotent delivery path also covers programmatic publications.
+    if (!testEmail) {
+      const { error: discordError } = await admin.functions.invoke('changelog-discord-post', { body: { entryId: entry.id } })
+      if (discordError) console.error('Changelog Discord delivery failed; email notifications will continue')
+    }
+
     let list: string[]
     if (testEmail) {
       list = [testEmail]
@@ -129,7 +135,7 @@ Deno.serve(async (req) => {
       siteName: 'Warden Network',
     }
 
-    // Discord auto-posting has been disabled — messages are sent manually.
+    // Discord delivery is handled above, independently of email recipients.
 
 
 

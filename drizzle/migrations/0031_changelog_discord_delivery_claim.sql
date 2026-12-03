@@ -1,0 +1,1 @@
+ALTER TABLE public.changelog_entries ADD COLUMN IF NOT EXISTS discord_webhook_claimed_at timestamptz;

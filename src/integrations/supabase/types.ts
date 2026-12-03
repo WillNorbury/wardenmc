@@ -443,6 +443,7 @@ export type Database = {
           content: string
           created_at: string
           discord_posted_at: string | null
+          discord_webhook_claimed_at: string | null
           entry_date: string
           id: string
           image_url: string | null
@@ -457,6 +458,7 @@ export type Database = {
           content: string
           created_at?: string
           discord_posted_at?: string | null
+          discord_webhook_claimed_at?: string | null
           entry_date?: string
           id?: string
           image_url?: string | null
@@ -470,6 +472,7 @@ export type Database = {
           content?: string
           created_at?: string
           discord_posted_at?: string | null
+          discord_webhook_claimed_at?: string | null
           entry_date?: string
           id?: string
           image_url?: string | null

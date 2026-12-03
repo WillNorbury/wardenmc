@@ -1,0 +1,1 @@
+- Changelog Discord delivery uses only the private configured webhook, shared embeds and a per-entry lease; Admin publication and notify-changelog reuse it so retries and concurrent callers do not repost delivered entries.

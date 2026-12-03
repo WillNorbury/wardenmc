@@ -4061,6 +4061,13 @@ const ChangelogTab = () => {
     if (error) return toast.error(error.message);
     toast.success(editing.id ? "Entry updated" : "Entry created");
 
+    if (saved?.id && saved.published) {
+      supabase.functions.invoke("changelog-discord-post", { body: { entryId: saved.id } }).then(({ data, error: discordError }) => {
+        if (discordError || !data?.ok) toast.error("Changelog saved, but Discord delivery failed; save again to retry.");
+        else if (data.sent) toast.success("Changelog posted to Discord");
+      });
+    }
+
     // Notify all subscribed users when a new published entry is created
     if (!editing.id && saved?.id && saved?.published) {
       supabase.functions.invoke("notify-changelog", { body: { entryId: saved.id } }).then(({ data, error: ne }) => {
