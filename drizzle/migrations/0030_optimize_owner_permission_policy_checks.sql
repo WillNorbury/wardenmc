@@ -1,0 +1,3 @@
+ALTER POLICY "Owner inserts permission settings" ON public.site_content WITH CHECK (key<>'role_permissions' OR (SELECT private.has_role((SELECT auth.uid()),'owner'::public.app_role)));
+ALTER POLICY "Owner updates permission settings" ON public.site_content USING (key<>'role_permissions' OR (SELECT private.has_role((SELECT auth.uid()),'owner'::public.app_role))) WITH CHECK (key<>'role_permissions' OR (SELECT private.has_role((SELECT auth.uid()),'owner'::public.app_role)));
+ALTER POLICY "Owner deletes permission settings" ON public.site_content USING (key<>'role_permissions' OR (SELECT private.has_role((SELECT auth.uid()),'owner'::public.app_role)));

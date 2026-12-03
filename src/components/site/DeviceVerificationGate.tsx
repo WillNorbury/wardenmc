@@ -16,8 +16,6 @@ import {
 
 type Status = "idle" | "checking" | "required" | "mfa" | "ok" | "error";
 
-const okKey = (uid: string) => `cmc_dv_ok_${uid}`;
-
 export const DeviceVerificationGate = ({ children }: { children: ReactNode }) => {
   const { session, loading } = useAuth();
   const uid = session?.user?.id ?? null;
@@ -63,9 +61,10 @@ export const DeviceVerificationGate = ({ children }: { children: ReactNode }) =>
         setReason(data.reason ?? null);
         setMaskedEmail(data.email ?? null);
         setStatus("required");
-      } else {
-        if (uid) sessionStorage.setItem(okKey(uid), "1");
+      } else if (data?.required === false) {
         setStatus("ok");
+      } else {
+        setStatus("error");
       }
     },
     [uid, request],
@@ -82,18 +81,13 @@ export const DeviceVerificationGate = ({ children }: { children: ReactNode }) =>
     if (checkedFor.current === uid) return;
     checkedFor.current = uid;
 
-    if (sessionStorage.getItem(okKey(uid)) === "1") {
-      setStatus("ok");
-      return;
-    }
     setStatus("checking");
 
     // Members with 2FA must enter their authenticator code before anything unlocks.
     void (async () => {
       const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
       if (aal?.currentLevel === "aal2") {
-        sessionStorage.setItem(okKey(uid), "1");
-        setStatus("ok");
+        await runCheck("check");
         return;
       }
       // Google sign-ins skip the authenticator code (Google already verified them).
@@ -126,9 +120,9 @@ export const DeviceVerificationGate = ({ children }: { children: ReactNode }) =>
       setMfaCode("");
       return;
     }
-    if (uid) sessionStorage.setItem(okKey(uid), "1");
     toast.success("Welcome back");
-    setStatus("ok");
+    setStatus("checking");
+    await runCheck("check");
   };
 
   const confirm = async () => {
@@ -151,7 +145,6 @@ export const DeviceVerificationGate = ({ children }: { children: ReactNode }) =>
       setCode("");
       return;
     }
-    if (uid) sessionStorage.setItem(okKey(uid), "1");
     toast.success(
       data.remembered
         ? "Device verified — you'll stay signed in here for 30 days."
@@ -168,7 +161,7 @@ export const DeviceVerificationGate = ({ children }: { children: ReactNode }) =>
     toast.success("A new code is on its way.");
   };
 
-  if (status === "checking") {
+  if (loading || (uid && (status === "idle" || status === "checking"))) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <Loader2 className="h-6 w-6 animate-spin text-primary" />
@@ -181,7 +174,7 @@ export const DeviceVerificationGate = ({ children }: { children: ReactNode }) =>
       <Card className="w-full max-w-md">
         <CardHeader><CardTitle>Sign-in could not be verified</CardTitle></CardHeader>
         <CardContent className="space-y-4">
-          <p className="text-sm text-muted-foreground">Try again, or sign out and sign back in.</p>
+      <p className="text-sm text-muted-foreground">Verification is unavailable. Try again, or sign out and sign back in.</p>
           <Button className="w-full" onClick={() => { setStatus("checking"); void runCheck("check"); }}>Try again</Button>
           <Button variant="outline" className="w-full" onClick={() => supabase.auth.signOut({ scope: "local" })}>Sign out</Button>
         </CardContent>

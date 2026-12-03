@@ -1,0 +1,3 @@
+- Validate bearer tokens before reading session claims; verification is bound to the signed session ID and account, never to a browser success flag.
+- Email-delivery and verification-record failures must fail closed, because unavailable email cannot prove device ownership.
+- Verified support access uses service-written session records joined to unexpired trusted devices; existing account/staff rules still apply.

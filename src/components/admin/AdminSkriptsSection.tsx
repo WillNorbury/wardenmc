@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { Download, Trash2, Upload, FileCode, Loader2 } from "lucide-react";
 import { confirm } from "@/lib/confirm";
+import { saveDownloadBlob } from "@/lib/download-blob";
 
 type Skript = {
   id: string;
@@ -96,17 +97,12 @@ export const AdminSkriptsSection = () => {
   };
 
   const download = async (s: Skript) => {
-    const { data, error } = await supabase.storage.from("skripts").createSignedUrl(s.storage_path, 60);
-    if (error || !data?.signedUrl) {
+    const { data, error } = await supabase.storage.from("skripts").download(s.storage_path);
+    if (error || !data) {
       toast({ title: "Download failed", description: error?.message, variant: "destructive" });
       return;
     }
-    const a = document.createElement("a");
-    a.href = data.signedUrl;
-    a.download = s.filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
+    saveDownloadBlob(data, s.filename);
   };
 
   const remove = async (s: Skript) => {
@@ -187,7 +183,7 @@ export const AdminSkriptsSection = () => {
                   <Button size="sm" variant="outline" onClick={() => download(s)}>
                     <Download className="h-4 w-4 mr-1" /> Download
                   </Button>
-                  <Button size="sm" variant="ghost" onClick={() => remove(s)}>
+                  <Button size="sm" variant="ghost" aria-label={`Delete ${s.name}`} onClick={() => remove(s)}>
                     <Trash2 className="h-4 w-4 text-destructive" />
                   </Button>
                 </div>

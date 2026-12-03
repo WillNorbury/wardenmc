@@ -33,7 +33,7 @@ const ResetPassword = () => {
     e.preventDefault();
     const parsed = z.string().min(8, "Min 8 characters").max(72).safeParse(password);
     if (!parsed.success) {
-      toast.error(parsed.error.errors[0].message);
+      toast.error(parsed.error.issues[0]?.message ?? "Check your password.");
       return;
     }
     if (password !== confirm) {

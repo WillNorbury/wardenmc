@@ -1,0 +1,1 @@
+- Restricted download helpers return bytes fetched with current access, not reusable storage-signed URLs; browser object URLs contain already-downloaded bytes and must be released.

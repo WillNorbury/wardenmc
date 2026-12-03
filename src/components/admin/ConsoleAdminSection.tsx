@@ -13,6 +13,7 @@ import { toast } from "@/hooks/use-toast";
 import { Terminal, Trash2, Plus, RefreshCw, Settings, Eye, EyeOff, Copy, Download, Upload } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { confirm } from "@/lib/confirm";
+import { saveDownloadBlob } from "@/lib/download-blob";
 
 type Server = {
   id: string; name: string; slug: string; description: string | null;
@@ -220,7 +221,7 @@ const JAR_PATH = "CarnageConsoleBridge-latest.jar";
 
 const ServerInstallDialog = ({ server, onRotate, isOwner }: { server: Server; onRotate: () => void; isOwner: boolean }) => {
   const [show, setShow] = useState(false);
-  const [jarUrl, setJarUrl] = useState<string | null>(null);
+  const [jarAvailable, setJarAvailable] = useState(false);
   const [jarMeta, setJarMeta] = useState<{ size: number; updated: string } | null>(null);
   const [uploading, setUploading] = useState(false);
   const [secret, setSecret] = useState<string>("");
@@ -252,15 +253,23 @@ log-batch-ms: 1000`;
   const loadJar = async () => {
     const { data: list } = await supabase.storage.from("mc-bridge-jars").list("", { limit: 100 });
     const file = list?.find((f) => f.name === JAR_PATH);
-    if (!file) { setJarUrl(null); setJarMeta(null); return; }
-    const { data: signed } = await supabase.storage.from("mc-bridge-jars").createSignedUrl(JAR_PATH, 3600);
-    setJarUrl(signed?.signedUrl ?? null);
+    if (!file) { setJarAvailable(false); setJarMeta(null); return; }
+    setJarAvailable(true);
     setJarMeta({
       size: (file.metadata as any)?.size ?? 0,
       updated: file.updated_at ?? file.created_at ?? "",
     });
   };
   useEffect(() => { loadJar(); }, []);
+
+  const downloadJar = async () => {
+    const { data, error } = await supabase.storage.from("mc-bridge-jars").download(JAR_PATH);
+    if (error || !data) {
+      toast({ title: "Download failed", description: error?.message, variant: "destructive" });
+      return;
+    }
+    saveDownloadBlob(data, "CarnageConsoleBridge.jar");
+  };
 
   const onUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -296,12 +305,10 @@ log-batch-ms: 1000`;
               <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-primary text-primary-foreground text-xs">1</span>
               Download the plugin JAR
             </h4>
-            {jarUrl ? (
+            {jarAvailable ? (
               <div className="flex items-center gap-2 flex-wrap">
-                <Button asChild variant="default" size="sm">
-                  <a href={jarUrl} download="CarnageConsoleBridge.jar">
+                <Button variant="default" size="sm" onClick={downloadJar}>
                     <Download className="h-4 w-4 mr-1" /> Download JAR
-                  </a>
                 </Button>
                 {jarMeta && (
                   <span className="text-xs text-muted-foreground">
@@ -318,7 +325,7 @@ log-batch-ms: 1000`;
               <div className="flex items-center gap-2">
                 <input ref={fileInputRef} type="file" accept=".jar" onChange={onUpload} className="hidden" />
                 <Button variant="outline" size="sm" disabled={uploading} onClick={() => fileInputRef.current?.click()}>
-                  <Upload className="h-4 w-4 mr-1" /> {uploading ? "Uploading…" : jarUrl ? "Replace JAR" : "Upload JAR"}
+                  <Upload className="h-4 w-4 mr-1" /> {uploading ? "Uploading…" : jarAvailable ? "Replace JAR" : "Upload JAR"}
                 </Button>
                 <span className="text-xs text-muted-foreground">Owner only · max 50&nbsp;MB</span>
               </div>

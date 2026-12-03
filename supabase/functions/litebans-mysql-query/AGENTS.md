@@ -1,0 +1,2 @@
+- MySQL connections use a validated, pinned public IP and bounded port, because an owner connection test must not reach private services or re-resolve attacker-controlled DNS.
+- Never reuse the saved database password when testing a different host or port; changed destinations require explicitly supplied credentials.

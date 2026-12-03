@@ -1,4 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.4";
+import { downloadResponse } from '../_shared/download-response.ts';
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -14,6 +15,7 @@ const json = (body: unknown, status = 200) =>
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+  if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
 
   try {
     const body = await req.json().catch(() => ({}));
@@ -28,12 +30,12 @@ Deno.serve(async (req) => {
 
     const { data: sk } = await admin
       .from("user_skripts")
-      .select("id, user_id, uploaded_by, published, storage_path, filename")
+      .select("id, uploaded_by, published, storage_path, filename")
       .eq("id", skriptId)
       .maybeSingle();
     if (!sk?.storage_path) return json({ error: "File not found" }, 404);
     // The file must live in the uploader's own folder, otherwise a row could point at someone else's file.
-    const owner = sk.uploaded_by ?? sk.user_id;
+    const owner = sk.uploaded_by;
     if (!owner || !sk.storage_path.startsWith(`${owner}/`) || sk.storage_path.includes("..")) {
       return json({ error: "File not found" }, 404);
     }
@@ -46,7 +48,7 @@ Deno.serve(async (req) => {
         const { data } = await admin.auth.getUser(authHeader.replace("Bearer ", ""));
         const userId = data.user?.id ?? null;
         if (userId) {
-          if (userId === sk.user_id) {
+          if (userId === sk.uploaded_by) {
             allowed = true;
           } else {
             const { data: role } = await admin
@@ -54,6 +56,7 @@ Deno.serve(async (req) => {
               .select("role")
               .eq("user_id", userId)
               .in("role", ["admin", "owner"])
+              .limit(1)
               .maybeSingle();
             allowed = !!role;
           }
@@ -63,15 +66,15 @@ Deno.serve(async (req) => {
 
     if (!allowed) return json({ error: "Not authorised to download this file" }, 403);
 
-    const { data: signed, error } = await admin.storage
+    const { data: file, error } = await admin.storage
       .from("user-skripts")
-      .createSignedUrl(sk.storage_path, 30, { download: sk.filename ?? true });
+      .download(sk.storage_path);
 
-    if (error || !signed?.signedUrl) {
-      return json({ error: error?.message ?? "Could not create download link" }, 500);
+    if (error || !file) {
+      return json({ error: "Could not download file" }, 500);
     }
 
-    return json({ url: signed.signedUrl });
+    return downloadResponse(file, sk.filename ?? "script.sk", corsHeaders);
   } catch (e) {
     return json({ error: e instanceof Error ? e.message : "Unexpected error" }, 500);
   }

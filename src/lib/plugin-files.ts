@@ -1,10 +1,20 @@
 import { supabase } from "@/integrations/supabase/client";
 
 /**
- * plugin-jars is a private bucket. Jar files are served through a short-lived
- * signed URL issued by the plugin-file-url edge function, which verifies the
+ * plugin-jars is a private bucket. Jar bytes are served after the
+ * plugin-file-url edge function verifies the
  * plugin is published (or that the requester owns / administers it).
  */
+function downloadResult(data: unknown): string | null {
+  if (data instanceof Blob) {
+    const url = URL.createObjectURL(data);
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    return url;
+  }
+  if (data && typeof data === "object" && "url" in data && typeof data.url === "string") return data.url;
+  return null;
+}
+
 export function isInternalJarUrl(url: string | null | undefined): boolean {
   if (!url) return false;
   return url.includes("/storage/v1/object/") && url.includes("/plugin-jars/");
@@ -20,8 +30,7 @@ export async function getJarDownloadUrl(
   const { data, error } = await supabase.functions.invoke("plugin-file-url", {
     body: { path: pathOrUrl },
   });
-  if (error || !data?.url) return null;
-  return data.url as string;
+  return error ? null : downloadResult(data);
 }
 
 /**
@@ -36,13 +45,12 @@ export async function getVersionJarDownloadUrl(
   const { data, error } = await supabase.functions.invoke("plugin-file-url", {
     body: { version_id: versionId },
   });
-  if (error || !data?.url) return null;
-  return data.url as string;
+  return error ? null : downloadResult(data);
 }
 
 // Resolve main files server-side as well, so paid access checks apply to links
 // returned by the website regardless of whether the file is stored here.
 export async function getPluginJarDownloadUrl(pluginId: string): Promise<string | null> {
   const { data, error } = await supabase.functions.invoke("plugin-file-url", { body: { plugin_id: pluginId } });
-  return error || !data?.url ? null : data.url as string;
+  return error ? null : downloadResult(data);
 }

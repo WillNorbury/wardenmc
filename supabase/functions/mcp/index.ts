@@ -3,11 +3,11 @@
 // supabase function: mcp
 // Bundled from src/lib/mcp/index.ts by @lovable.dev/mcp-js.
 // src/lib/mcp/index.ts
-import { auth, defineMcp } from "npm:@lovable.dev/mcp-js@0.23.0";
+import { auth, defineMcp } from "npm:@lovable.dev/mcp-js@3.6.2";
 
 // src/lib/mcp/tools/get-server-status.ts
-import { createClient } from "npm:@supabase/supabase-js@^2.108.2";
-import { defineTool } from "npm:@lovable.dev/mcp-js@0.23.0";
+import { createClient } from "npm:@supabase/supabase-js@2.117.0";
+import { defineTool } from "npm:@lovable.dev/mcp-js@3.6.2";
 var get_server_status_default = defineTool({
   name: "get_server_status",
   title: "Get server status",
@@ -32,9 +32,9 @@ var get_server_status_default = defineTool({
 });
 
 // src/lib/mcp/tools/list-active-incidents.ts
-import { createClient as createClient2 } from "npm:@supabase/supabase-js@^2.108.2";
-import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@0.23.0";
-import { z } from "npm:zod@^3.23.8";
+import { createClient as createClient2 } from "npm:@supabase/supabase-js@2.117.0";
+import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@3.6.2";
+import { z } from "npm:zod@4.6.6";
 var list_active_incidents_default = defineTool2({
   name: "list_active_incidents",
   title: "List active incidents",
@@ -62,8 +62,8 @@ var list_active_incidents_default = defineTool2({
 });
 
 // src/lib/mcp/tools/get-my-profile.ts
-import { createClient as createClient3 } from "npm:@supabase/supabase-js@^2.108.2";
-import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@0.23.0";
+import { createClient as createClient3 } from "npm:@supabase/supabase-js@2.117.0";
+import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@3.6.2";
 var get_my_profile_default = defineTool3({
   name: "get_my_profile",
   title: "Get my profile",
@@ -94,9 +94,9 @@ var get_my_profile_default = defineTool3({
 });
 
 // src/lib/mcp/tools/list-my-tickets.ts
-import { createClient as createClient4 } from "npm:@supabase/supabase-js@^2.108.2";
-import { defineTool as defineTool4 } from "npm:@lovable.dev/mcp-js@0.23.0";
-import { z as z2 } from "npm:zod@^3.23.8";
+import { createClient as createClient4 } from "npm:@supabase/supabase-js@2.117.0";
+import { defineTool as defineTool4 } from "npm:@lovable.dev/mcp-js@3.6.2";
+import { z as z2 } from "npm:zod@4.6.6";
 var list_my_tickets_default = defineTool4({
   name: "list_my_tickets",
   title: "List my support tickets",
@@ -147,5 +147,5 @@ var mcp_default = defineMcp({
 });
 
 // lovable-mcp-supabase-entry.ts
-import { createSupabaseHandler } from "npm:@lovable.dev/mcp-js@0.23.0/stacks/supabase";
+import { createSupabaseHandler } from "npm:@lovable.dev/mcp-js@3.6.2/stacks/supabase";
 Deno.serve(createSupabaseHandler(mcp_default, { functionName: "mcp" }));

@@ -169,7 +169,7 @@ const Auth = () => {
     e.preventDefault();
     const parsed = schema.safeParse({ email, password, displayName: mode === "signup" ? displayName : undefined });
     if (!parsed.success) {
-      toast.error(parsed.error.errors[0].message);
+      toast.error(parsed.error.issues[0]?.message ?? "Check your sign-in details.");
       return;
     }
     if (!captchaToken) {

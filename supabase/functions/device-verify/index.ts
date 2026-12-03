@@ -1,6 +1,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { sendTemplateEmail } from '../_shared/transactional-email-templates/send-email.ts'
+import { verifiedTokenSession } from '../_shared/device-session.ts'
 
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), {
@@ -66,6 +67,8 @@ Deno.serve(async (req) => {
   const { data: userData, error: userErr } = await userClient.auth.getUser()
   const user = userData?.user
   if (userErr || !user) return json(401, { error: 'unauthorized' })
+  const tokenSession = verifiedTokenSession(authHeader)
+  if (!tokenSession) return json(401, { error: 'invalid_session' })
 
   let body: any = {}
   try {
@@ -81,6 +84,13 @@ Deno.serve(async (req) => {
   const ip = clientIp(req)
   const ua = req.headers.get('user-agent')
   const admin = createClient(supabaseUrl, serviceKey)
+  const approveSession = async () => {
+    const { error } = await admin.from('verified_device_sessions').upsert({
+      session_id: tokenSession.sessionId, user_id: user.id, device_id: deviceId,
+      expires_at: new Date(Date.now() + SESSION_MS).toISOString(),
+    }, { onConflict: 'session_id' })
+    if (error) throw new Error('Could not save verified session')
+  }
 
   /** Returns true only when a code was actually emailed to the user. */
   const issueCode = async (): Promise<boolean> => {
@@ -89,7 +99,7 @@ Deno.serve(async (req) => {
     crypto.getRandomValues(buf)
     const n = (buf[0] * 4294967296 + buf[1]) % 90000000
     const code = String(10000000 + n)
-    await admin.from('login_verifications').insert({
+    const { error: insertError } = await admin.from('login_verifications').insert({
       user_id: user.id,
       device_id: deviceId,
       code_hash: await sha256(code),
@@ -97,6 +107,7 @@ Deno.serve(async (req) => {
       user_agent: ua,
       expires_at: new Date(Date.now() + CODE_TTL_MS).toISOString(),
     })
+    if (insertError) throw new Error('Could not start verification')
     if (!user.email) return false
     try {
       const res = await sendTemplateEmail('login-verification', user.email, {
@@ -111,12 +122,14 @@ Deno.serve(async (req) => {
 
   try {
     if (action === 'check' || action === 'resend') {
-      const { data: device } = await admin
+      if (tokenSession.aal2) return json(200, { required: false })
+      const { data: device, error: deviceError } = await admin
         .from('trusted_devices')
         .select('*')
         .eq('user_id', user.id)
         .eq('device_id', deviceId)
         .maybeSingle()
+      if (deviceError) throw new Error('Could not check device')
 
       const trusted =
         !!device &&
@@ -127,7 +140,8 @@ Deno.serve(async (req) => {
         await admin
           .from('trusted_devices')
           .update({ last_seen_at: new Date().toISOString() })
-          .eq('id', device!.id)
+          .eq('id', device.id)
+        await approveSession()
         return json(200, { required: false })
       }
 
@@ -139,6 +153,7 @@ Deno.serve(async (req) => {
           .select('id')
           .eq('user_id', user.id)
           .eq('device_id', deviceId)
+          .is('consumed_at', null)
           .gt('expires_at', new Date().toISOString())
           .order('created_at', { ascending: false })
           .limit(1)
@@ -154,22 +169,8 @@ Deno.serve(async (req) => {
 
       const emailed = await issueCode()
       if (!emailed) {
-        // Email delivery is unavailable (unverified sender domain, suppressed
-        // recipient, ...). Never lock the member out over a mail failure —
-        // trust the device for the session length instead.
-        console.error('device-verify: verification email not delivered, failing open')
-        await admin.from('trusted_devices').upsert(
-          {
-            user_id: user.id,
-            device_id: deviceId,
-            ip,
-            user_agent: ua,
-            trusted_until: new Date(Date.now() + SESSION_MS).toISOString(),
-            last_seen_at: new Date().toISOString(),
-          },
-          { onConflict: 'user_id,device_id' },
-        )
-        return json(200, { required: false, email_unavailable: true })
+        console.error('device-verify: verification email not delivered')
+        return json(503, { error: 'verification_email_unavailable', required: true })
       }
       return json(200, {
         required: true,
@@ -210,13 +211,17 @@ Deno.serve(async (req) => {
         })
       }
 
-      await admin
+      const { data: consumed, error: consumeError } = await admin
         .from('login_verifications')
         .update({ consumed_at: new Date().toISOString() })
         .eq('id', row.id)
+        .is('consumed_at', null)
+        .select('id')
+        .maybeSingle()
+      if (consumeError || !consumed) return json(400, { ok: false, error: 'no_pending_code' })
 
       const trustedUntil = new Date(Date.now() + (remember ? REMEMBER_MS : SESSION_MS)).toISOString()
-      await admin.from('trusted_devices').upsert(
+      const { error: trustError } = await admin.from('trusted_devices').upsert(
         {
           user_id: user.id,
           device_id: deviceId,
@@ -227,6 +232,8 @@ Deno.serve(async (req) => {
         },
         { onConflict: 'user_id,device_id' },
       )
+      if (trustError) throw new Error('Could not save trusted device')
+      await approveSession()
 
       return json(200, { ok: true, trustedUntil, remembered: remember })
     }
@@ -234,6 +241,6 @@ Deno.serve(async (req) => {
     return json(400, { error: 'unknown_action' })
   } catch (e: any) {
     console.error('device-verify error', e)
-    return json(500, { error: String(e?.message ?? e) })
+    return json(500, { error: 'Verification is temporarily unavailable' })
   }
 })

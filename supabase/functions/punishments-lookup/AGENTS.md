@@ -1,0 +1,1 @@
+- Public database failures return an explicit unavailable state, never a successful clean-history claim or raw database credentials; admin actions return a failure status.

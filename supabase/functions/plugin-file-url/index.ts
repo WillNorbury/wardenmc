@@ -1,5 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.4";
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
+import { downloadResponse } from '../_shared/download-response.ts';
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -160,15 +161,15 @@ Deno.serve(async (req) => {
     if (externalUrl) return json({ url: externalUrl });
     if (!path) return json({ error: "File not found" }, 404);
 
-    const { data: signed, error } = await admin.storage
+    const { data: file, error } = await admin.storage
       .from(bucket)
-      .createSignedUrl(path, 30, { download: true });
+      .download(path);
 
-    if (error || !signed?.signedUrl) {
-      return json({ error: error?.message ?? "Could not create download link" }, 500);
+    if (error || !file) {
+      return json({ error: "Could not download file" }, 500);
     }
 
-    return json({ url: signed.signedUrl });
+    return downloadResponse(file, path.split("/").pop() ?? "plugin.jar", corsHeaders);
   } catch (e) {
     return json({ error: e instanceof Error ? e.message : "Unexpected error" }, 500);
   }

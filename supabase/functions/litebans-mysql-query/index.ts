@@ -3,6 +3,7 @@
 // LITEBANS_MYSQL_PASSWORD, LITEBANS_MYSQL_DATABASE.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
 import mysql from "npm:mysql2@3.11.3/promise";
+import { resolveMysqlDestination } from '../_shared/mysql-destination.ts';
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -66,14 +67,20 @@ Deno.serve(async (req) => {
     const tUser = String(c.username ?? "").trim() || saved?.username || Deno.env.get("LITEBANS_MYSQL_USER");
     const tPass = String(c.password ?? "") || saved?.password || Deno.env.get("LITEBANS_MYSQL_PASSWORD");
     const tDb = String(c.database_name ?? "").trim() || saved?.database_name || Deno.env.get("LITEBANS_MYSQL_DATABASE");
+    const savedHost = saved?.host || Deno.env.get("LITEBANS_MYSQL_HOST");
+    const savedPort = Number(saved?.port ?? Deno.env.get("LITEBANS_MYSQL_PORT") ?? "3306");
+    if ((tHost !== savedHost || tPort !== savedPort) && !String(c.password ?? "")) {
+      return json(400, { error: "Enter credentials explicitly when testing a different destination." });
+    }
     if (!tHost || !tUser || !tPass || !tDb) {
       return json(200, { ok: false, error: "Missing host, username, password or database." });
     }
     let tConn: mysql.Connection | null = null;
     const tStarted = Date.now();
     try {
+      const destination = await resolveMysqlDestination(tHost, tPort);
       tConn = await mysql.createConnection({
-        host: tHost, port: tPort, user: tUser, password: tPass, database: tDb,
+        host: destination, port: tPort, user: tUser, password: tPass, database: tDb,
         connectTimeout: 8000, multipleStatements: false,
       });
       await tConn.query("SELECT 1");
@@ -149,8 +156,9 @@ Deno.serve(async (req) => {
   let conn: mysql.Connection | null = null;
   const started = Date.now();
   try {
+    const destination = await resolveMysqlDestination(host, port);
     conn = await mysql.createConnection({
-      host,
+      host: destination,
       port,
       user,
       password,

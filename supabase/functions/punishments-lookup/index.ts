@@ -2,6 +2,8 @@
 // Queries the network MySQL database and returns bans/mutes/kicks/warnings for a player.
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import mysql from 'npm:mysql2@3.11.5/promise'
+import { punishmentFailure } from '../_shared/punishments-failure.ts'
+import { resolveMysqlDestination } from '../_shared/mysql-destination.ts'
 
 const RAW_PREFIX = (Deno.env.get('LITEBANS_TABLE_PREFIX') ?? 'litebans_').replace(/[^a-zA-Z0-9_]/g, '')
 const PREFIX = RAW_PREFIX.endsWith('_') || RAW_PREFIX === '' ? RAW_PREFIX : RAW_PREFIX + '_'
@@ -31,8 +33,9 @@ async function loadMysqlConfig(): Promise<MysqlCfg | null> {
 async function connect(): Promise<mysql.Connection> {
   const cfg = await loadMysqlConfig()
   if (!cfg) throw new Error('MySQL not configured')
+  const destination = await resolveMysqlDestination(cfg.host, cfg.port)
   return mysql.createConnection({
-    host: cfg.host, port: cfg.port, user: cfg.user, password: cfg.password,
+    host: destination, port: cfg.port, user: cfg.user, password: cfg.password,
     database: cfg.database, connectTimeout: 8000,
   })
 }
@@ -77,6 +80,7 @@ async function requireAdmin(req: Request): Promise<{ ok: true; userId: string; u
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
+  try {
 
   // Admin POST actions: { action: "list" | "unban" | "unmute", ... }
   if (req.method === 'POST') {
@@ -305,7 +309,11 @@ Deno.serve(async (req) => {
       }
     }
 
-    const undashed = stripUuid(uuidDashed!)
+    if (!uuidDashed) {
+      await conn.end()
+      return json({ error: 'Player not found', player }, 404)
+    }
+    const undashed = stripUuid(uuidDashed)
     const variants = [uuidDashed, undashed]
 
     const select = (kind: string) => `
@@ -357,21 +365,12 @@ Deno.serve(async (req) => {
       ...result,
     })
   } catch (e) {
-    const msg = (e as Error).message ?? 'lookup failed'
-    console.error('punishments-lookup error', e)
-    // Punishment DB unreachable (server offline / firewall): degrade gracefully
-    // instead of a 500 so the page can render a friendly notice.
-    const offline = /ECONNREFUSED|ETIMEDOUT|EHOSTUNREACH|ENOTFOUND|connect|timeout/i.test(msg)
-    if (offline) {
-      return json({
-        unavailable: true,
-        error: 'Punishment database is currently unreachable. Please try again later.',
-        player: { uuid: null, username: null },
-        counts: { bans: 0, mutes: 0, kicks: 0, warnings: 0 },
-        bans: [], mutes: [], kicks: [], warnings: [],
-      })
-    }
-    return json({ error: msg }, 500)
+    const failure = punishmentFailure(e, true)
+    return json(failure.body, failure.status)
+  }
+  } catch (e) {
+    const failure = punishmentFailure(e, req.method === 'GET')
+    return json(failure.body, failure.status)
   }
 
 })

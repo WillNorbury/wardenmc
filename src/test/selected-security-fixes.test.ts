@@ -1,7 +1,9 @@
 import { readFileSync } from "node:fs";
+import { Blob as NodeBlob } from "node:buffer";
 import { runInNewContext } from "node:vm";
 import ts from "typescript";
 import { describe, expect, it, vi } from "vitest";
+import { downloadResponse } from "../../supabase/functions/_shared/download-response";
 
 function load(name: string, createClient: (...args: unknown[]) => unknown, extras: Record<string, unknown> = {}) {
   let handler: (req: Request) => Promise<Response>;
@@ -9,7 +11,7 @@ function load(name: string, createClient: (...args: unknown[]) => unknown, extra
   runInNewContext(ts.transpile(source, { target: ts.ScriptTarget.ES2022 }), {
     Deno: { env: { get: () => "test-config" }, serve: (fn: typeof handler) => { handler = fn; } },
     createClient, Response, Request, URL, Date, Set, Map, crypto, atob,
-    corsHeaders: {}, console: { log: vi.fn(), error: vi.fn() },
+    corsHeaders: {}, downloadResponse, console: { log: vi.fn(), error: vi.fn() },
     authenticateCronRequest: () => new Response("Unauthorized", { status: 401 }),
     ...extras,
   });
@@ -76,8 +78,8 @@ describe("selected security fixes", () => {
   function pluginFixture(matches: boolean) {
     const plugin = query({ data: { id: "plugin", published: true, user_id: "owner", jar_path: "victim/file.jar" } });
     const rpc = vi.fn(async () => ({ data: matches }));
-    const sign = vi.fn(async () => ({ data: { signedUrl: "https://example.test/download" } }));
-    const run = load("plugin-file-url", () => ({ from: () => plugin.q, rpc, auth: { getUser: async () => ({ data: { user: null } }) }, storage: { from: () => ({ createSignedUrl: sign }) } }));
+    const sign = vi.fn(async () => ({ data: new NodeBlob(["plugin bytes"]) }));
+    const run = load("plugin-file-url", () => ({ from: () => plugin.q, rpc, auth: { getUser: async () => ({ data: { user: null } }) }, storage: { from: () => ({ download: sign }) } }));
     return { run, rpc, sign };
   }
   it("an editable main-jar path cannot authorize another user's file", async () => {
@@ -86,10 +88,13 @@ describe("selected security fixes", () => {
     expect(f.rpc).toHaveBeenCalledWith("plugin_file_uploader_matches", { _plugin_id: "plugin", _path: "victim/file.jar" });
     expect(f.sign).not.toHaveBeenCalled();
   });
-  it("verified uploader files still receive download links", async () => {
+  it("verified uploader files receive bytes without reusable storage links", async () => {
     const f = pluginFixture(true);
     expect((await f.run({ path: "owner/file.jar" })).status).toBe(200);
-    expect(f.sign).toHaveBeenCalledWith("owner/file.jar", 30, { download: true });
+    expect(f.sign).toHaveBeenCalledWith("owner/file.jar");
+    const response = await f.run({ path: "owner/file.jar" });
+    expect(response.headers.get("Cache-Control")).toBe("private, no-store, max-age=0");
+    expect(await response.text()).toBe("plugin bytes");
   });
   it.each(["owner/%2e%2e/victim.jar", "owner/../victim.jar", "%2fother/file.jar"])("rejects unsafe decoded storage path %s", async (path) => {
     const f = pluginFixture(true);
@@ -102,8 +107,8 @@ describe("selected security fixes", () => {
     const roles = query({ data: null });
     const approval = query({ data: entitled ? { plugin_id: "plugin" } : null, error: entitlementError ? new Error("unavailable") : null });
     const from = vi.fn((table: string) => table === "plugin_download_entitlements" ? approval.q : table === "user_roles" ? roles.q : plugin.q);
-    const sign = vi.fn(async () => ({ data: { signedUrl: "https://example.test/signed" } }));
-    const run = load("plugin-file-url", () => ({ from, rpc: async () => ({ data: true }), auth: { getUser: async () => ({ data: { user: userId ? { id: userId } : null } }) }, storage: { from: () => ({ createSignedUrl: sign }) } }));
+    const sign = vi.fn(async () => ({ data: new NodeBlob(["paid plugin bytes"]) }));
+    const run = load("plugin-file-url", () => ({ from, rpc: async () => ({ data: true }), auth: { getUser: async () => ({ data: { user: userId ? { id: userId } : null } }) }, storage: { from: () => ({ download: sign }) } }));
     return { run, from, sign, approval };
   }
   it("denies anonymous paid downloads before signing", async () => {

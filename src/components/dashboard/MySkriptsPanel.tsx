@@ -182,14 +182,16 @@ const MySkriptsPanel = () => {
   const download = async (sk: Skript) => {
     const { data, error } = await supabase.storage
       .from("user-skripts")
-      .createSignedUrl(sk.storage_path, 60);
-    if (error || !data?.signedUrl) return toast.error(error?.message ?? "Download failed");
+      .download(sk.storage_path);
+    if (error || !data) return toast.error(error?.message ?? "Download failed");
+    const url = URL.createObjectURL(data);
     const a = document.createElement("a");
-    a.href = data.signedUrl;
+    a.href = url;
     a.download = sk.filename;
     document.body.appendChild(a);
     a.click();
     a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
   };
 
   return (
