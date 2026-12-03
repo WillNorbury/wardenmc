@@ -14,7 +14,7 @@ export function CustomCursor() {
     const hide = () => {
       root.classList.remove("warden-cursor-active");
       if (cursor.current) cursor.current.hidden = true;
-      burst.current?.getAnimations().forEach((animation) => animation.cancel());
+      burst.current?.getAnimations?.().forEach((animation) => animation.cancel());
     };
     const move = (event: PointerEvent) => {
       const element = cursor.current;
