@@ -14,11 +14,12 @@ export function CustomCursor() {
     const hide = () => {
       root.classList.remove("warden-cursor-active");
       if (cursor.current) cursor.current.hidden = true;
+      burst.current?.getAnimations().forEach((animation) => animation.cancel());
     };
     const move = (event: PointerEvent) => {
       const element = cursor.current;
       const target = event.target;
-      if (!element || !finePointer.matches || event.pointerType !== "mouse" || !(target instanceof Element)) {
+      if (root.dataset.customPointer === "false" || !element || !finePointer.matches || event.pointerType !== "mouse" || !(target instanceof Element)) {
         hide();
         return;
       }
@@ -51,6 +52,7 @@ export function CustomCursor() {
     document.addEventListener("pointerout", leave);
     document.addEventListener("visibilitychange", visibility);
     window.addEventListener("blur", hide);
+    window.addEventListener("custom-pointer-change", hide);
     finePointer.addEventListener("change", hide);
     return () => {
       hide();
@@ -59,6 +61,7 @@ export function CustomCursor() {
       document.removeEventListener("pointerout", leave);
       document.removeEventListener("visibilitychange", visibility);
       window.removeEventListener("blur", hide);
+      window.removeEventListener("custom-pointer-change", hide);
       finePointer.removeEventListener("change", hide);
     };
   }, []);

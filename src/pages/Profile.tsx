@@ -26,7 +26,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { roleLabel, type AppRole } from "@/lib/roles";
 import { userProfilePath } from "@/lib/userSlug";
-import { discardAppearancePreview, normalizePalette, normalizeTheme, previewAppearance, saveAppearance, THEME_PALETTES, DEFAULT_PREFS, type UserPreferences } from "@/lib/preferences";
+import { discardAppearancePreview, normalizeCustomPointer, normalizePalette, normalizeTheme, previewAppearance, saveAppearance, THEME_PALETTES, DEFAULT_PREFS, type UserPreferences } from "@/lib/preferences";
 import { toast } from "sonner";
 import { Bell, ExternalLink, Loader2, Lock, MessageCircle, Palette, Unlink } from "lucide-react";
 import OrganizationsCard from "@/components/site/OrganizationsCard";
@@ -127,9 +127,9 @@ const Profile = () => {
       setAvatarUrl(p?.avatar_url ?? "");
       setRoles(((r ?? []) as { role: AppRole }[]).map((x) => x.role));
       const stored = ((privateRow as any)?.preferences as UserPreferences) ?? {};
-      const loaded = { ...DEFAULT_PREFS, ...stored, theme: normalizeTheme(stored.theme), palette: normalizePalette(stored.palette), custom_theme: normalizeCustomTheme(stored.custom_theme) };
+      const loaded = { ...DEFAULT_PREFS, ...stored, theme: normalizeTheme(stored.theme), palette: normalizePalette(stored.palette), custom_theme: normalizeCustomTheme(stored.custom_theme), custom_pointer: normalizeCustomPointer(stored.custom_pointer) };
       setPrefs(loaded);
-      saveAppearance(loaded.theme, loaded.palette, loaded.custom_theme);
+      saveAppearance(loaded.theme, loaded.palette, loaded.custom_theme, loaded.custom_pointer);
       setLoading(false);
     })();
   }, [user, authLoading, navigate]);
@@ -137,7 +137,7 @@ const Profile = () => {
   const updatePref = <K extends keyof Required<UserPreferences>>(key: K, value: Required<UserPreferences>[K]) => {
     setPrefs((p) => {
       const next = { ...p, [key]: value };
-      if (key === "theme" || key === "palette" || key === "custom_theme") previewAppearance(next.theme, next.palette, next.custom_theme);
+      if (key === "theme" || key === "palette" || key === "custom_theme" || key === "custom_pointer") previewAppearance(next.theme, next.palette, next.custom_theme, next.custom_pointer);
       return next;
     });
   };
@@ -173,7 +173,7 @@ const Profile = () => {
     setSaving(false);
     if (error) return toast.error(error.message);
     if (prefError) return toast.error(prefError.message);
-    saveAppearance(prefs.theme, prefs.palette, prefs.custom_theme);
+    saveAppearance(prefs.theme, prefs.palette, prefs.custom_theme, prefs.custom_pointer);
     setAvatarUrl(nextAvatar);
     setAvatarFile(null);
     setAvatarPreview(null);
@@ -188,7 +188,7 @@ const Profile = () => {
     const { error } = await supabase.rpc("set_my_preferences", { _prefs: prefs });
     setSaving(false);
     if (error) return toast.error(error.message);
-    saveAppearance(prefs.theme, prefs.palette, prefs.custom_theme);
+    saveAppearance(prefs.theme, prefs.palette, prefs.custom_theme, prefs.custom_pointer);
     toast.success("Preferences saved");
   };
 
@@ -447,6 +447,10 @@ const Profile = () => {
                   <SelectItem value="system">System</SelectItem>
                 </SelectContent>
               </Select>
+            </div>
+            <div className="flex items-center justify-between gap-4 mt-5">
+              <Label htmlFor="custom-pointer" className="text-sm font-medium">Custom mouse pointer</Label>
+              <Switch id="custom-pointer" checked={prefs.custom_pointer} onCheckedChange={(value) => updatePref("custom_pointer", value)} disabled={saving} />
             </div>
           </div>
 

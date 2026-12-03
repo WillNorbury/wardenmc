@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import { Session, User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
-import { DEFAULT_PREFS, normalizePalette, normalizeTheme, saveAppearance, type UserPreferences } from "@/lib/preferences";
+import { DEFAULT_PREFS, normalizeCustomPointer, normalizePalette, normalizeTheme, saveAppearance, type UserPreferences } from "@/lib/preferences";
 import { normalizeCustomTheme } from "@/lib/theme-colors";
 import { forgetAccountSession, saveAccountSession } from "@/lib/account-sessions";
 import { useQueryClient } from "@tanstack/react-query";
@@ -102,7 +102,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       if (!active || error) return;
       const row = Array.isArray(data) ? data[0] : null;
       const prefs = row?.preferences as UserPreferences | undefined;
-      saveAppearance(normalizeTheme(prefs?.theme), normalizePalette(prefs?.palette), normalizeCustomTheme(prefs?.custom_theme));
+      saveAppearance(normalizeTheme(prefs?.theme), normalizePalette(prefs?.palette), normalizeCustomTheme(prefs?.custom_theme), normalizeCustomPointer(prefs?.custom_pointer));
     });
     return () => { active = false; };
   }, [session?.user.id, loading]);

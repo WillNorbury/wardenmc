@@ -24,6 +24,7 @@ export type UserPreferences = {
   palette?: ThemePalette;
   custom_theme?: CustomTheme;
   intro_seen?: boolean;
+  custom_pointer?: boolean;
   notify_news?: boolean;
   notify_updates?: boolean;
   notify_tickets?: boolean;
@@ -35,6 +36,7 @@ export const DEFAULT_PREFS: Required<UserPreferences> = {
   palette: "default",
   custom_theme: DEFAULT_CUSTOM_THEME,
   intro_seen: false,
+  custom_pointer: true,
   notify_news: true,
   notify_updates: true,
   notify_tickets: true,
@@ -43,6 +45,20 @@ export const DEFAULT_PREFS: Required<UserPreferences> = {
 
 let previewActive = false;
 let activeCustomTheme = DEFAULT_CUSTOM_THEME;
+
+export function normalizeCustomPointer(value: unknown): boolean {
+  return value !== false;
+}
+
+export function readSavedCustomPointer(): boolean {
+  try { return localStorage.getItem("zy-custom-pointer") !== "false"; }
+  catch { return DEFAULT_PREFS.custom_pointer; }
+}
+
+function applyCustomPointer(enabled: boolean) {
+  document.documentElement.dataset.customPointer = String(enabled);
+  window.dispatchEvent(new Event("custom-pointer-change"));
+}
 
 export function readSavedCustomTheme(): CustomTheme {
   try { return normalizeCustomTheme(JSON.parse(localStorage.getItem("zy-custom-theme") ?? "null")); }
@@ -78,18 +94,22 @@ export function applyTheme(theme: ThemePref, palette: ThemePalette = normalizePa
   } catch {}
 }
 
-export function previewAppearance(theme: ThemePref, palette: ThemePalette, customTheme: CustomTheme = activeCustomTheme) {
+export function previewAppearance(theme: ThemePref, palette: ThemePalette, customTheme: CustomTheme = activeCustomTheme, customPointer = readSavedCustomPointer()) {
   previewActive = true;
+  applyCustomPointer(customPointer);
   applyTheme(theme, palette, false, customTheme);
 }
 
-export function saveAppearance(theme: ThemePref, palette: ThemePalette, customTheme: CustomTheme = DEFAULT_CUSTOM_THEME) {
+export function saveAppearance(theme: ThemePref, palette: ThemePalette, customTheme: CustomTheme = DEFAULT_CUSTOM_THEME, customPointer = DEFAULT_PREFS.custom_pointer) {
   previewActive = false;
+  applyCustomPointer(customPointer);
+  try { localStorage.setItem("zy-custom-pointer", String(customPointer)); } catch {}
   applyTheme(theme, palette, true, customTheme);
 }
 
 export function discardAppearancePreview() {
   previewActive = false;
+  applyCustomPointer(readSavedCustomPointer());
   const saved = readSavedAppearance();
   applyTheme(saved.theme, saved.palette, false, readSavedCustomTheme());
 }

@@ -1,9 +1,38 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { bootstrapTheme, discardAppearancePreview, previewAppearance, readSavedAppearance, readSavedCustomTheme, saveAppearance } from "@/lib/preferences";
+import { bootstrapTheme, DEFAULT_PREFS, discardAppearancePreview, normalizeCustomPointer, previewAppearance, readSavedAppearance, readSavedCustomPointer, readSavedCustomTheme, saveAppearance } from "@/lib/preferences";
 import { DEFAULT_CUSTOM_THEME, normalizeCustomTheme, readableForeground } from "@/lib/theme-colors";
 
 describe("profile theme saving", () => {
   beforeEach(() => { localStorage.clear(); bootstrapTheme(); });
+
+  it("keeps the custom pointer enabled for accounts without a saved choice", () => {
+    expect(DEFAULT_PREFS.custom_pointer).toBe(true);
+    expect(normalizeCustomPointer(undefined)).toBe(true);
+    expect(normalizeCustomPointer(false)).toBe(false);
+  });
+
+  it("saves the disabled pointer and restores it after reload", () => {
+    saveAppearance("dark", "default", DEFAULT_CUSTOM_THEME, false);
+    bootstrapTheme();
+    expect(readSavedCustomPointer()).toBe(false);
+    expect(document.documentElement.dataset.customPointer).toBe("false");
+  });
+
+  it("does not save an unsaved pointer change", () => {
+    saveAppearance("dark", "default", DEFAULT_CUSTOM_THEME, true);
+    previewAppearance("dark", "default", DEFAULT_CUSTOM_THEME, false);
+    expect(document.documentElement.dataset.customPointer).toBe("false");
+    expect(readSavedCustomPointer()).toBe(true);
+    discardAppearancePreview();
+    expect(document.documentElement.dataset.customPointer).toBe("true");
+  });
+
+  it("restores the next account's pointer choice instead of leaking a disabled setting", () => {
+    saveAppearance("dark", "default", DEFAULT_CUSTOM_THEME, false);
+    saveAppearance("dark", "default");
+    expect(readSavedCustomPointer()).toBe(true);
+    expect(document.documentElement.dataset.customPointer).toBe("true");
+  });
 
   it("saves user-created colors and restores them after an unsaved edit", () => {
     const custom = { ...DEFAULT_CUSTOM_THEME, primary: "#ffbb22", sidebar: "#123456" };
