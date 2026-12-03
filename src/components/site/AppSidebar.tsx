@@ -49,10 +49,13 @@ import { Button } from "@/components/ui/button";
 type NavItem = { to: string; label: string; icon?: typeof Home; image?: string; external?: boolean };
 type NavGroup = { id: string; label: string; items: NavItem[]; defaultOpen?: boolean };
 
-const linksGroup: NavGroup = {
-  id: "links",
-  label: "Links",
-  items: [{ to: "https://spectorclient.com", label: "SpectorClient", image: spectorLogo, external: true }],
+const spectorclientGroup: NavGroup = {
+  id: "spectorclient",
+  label: "SpectorClient",
+  items: [
+    { to: "https://spectorclient.com", label: "Download", image: spectorLogo, external: true },
+    { to: "https://modrinth.com/organization/spectordev", label: "Modrinth Org", image: spectorLogo, external: true },
+  ],
 };
 
 const mainGroup: NavGroup = {
@@ -224,7 +227,7 @@ export function AppSidebar() {
   };
 
   const groups: NavGroup[] = [
-    linksGroup,
+    spectorclientGroup,
     mainGroup,
     browseGroup,
     communityGroup,
