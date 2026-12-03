@@ -1,4 +1,5 @@
 import { applyCustomThemeColors, DEFAULT_CUSTOM_THEME, normalizeCustomTheme, type CustomTheme } from "./theme-colors";
+import { normalizePointerImage } from "./pointer-image";
 
 export type ThemePref = "dark" | "light" | "system";
 export const THEME_PALETTES = [
@@ -25,6 +26,7 @@ export type UserPreferences = {
   custom_theme?: CustomTheme;
   intro_seen?: boolean;
   custom_pointer?: boolean;
+  pointer_image?: string;
   notify_news?: boolean;
   notify_updates?: boolean;
   notify_tickets?: boolean;
@@ -37,6 +39,7 @@ export const DEFAULT_PREFS: Required<UserPreferences> = {
   custom_theme: DEFAULT_CUSTOM_THEME,
   intro_seen: false,
   custom_pointer: true,
+  pointer_image: "",
   notify_news: true,
   notify_updates: true,
   notify_tickets: true,
@@ -55,8 +58,13 @@ export function readSavedCustomPointer(): boolean {
   catch { return DEFAULT_PREFS.custom_pointer; }
 }
 
-function applyCustomPointer(enabled: boolean) {
+export function readSavedPointerImage(): string {
+  try { return normalizePointerImage(localStorage.getItem("zy-pointer-image")); } catch { return ""; }
+}
+
+function applyCustomPointer(enabled: boolean, image: string) {
   document.documentElement.dataset.customPointer = String(enabled);
+  document.documentElement.dataset.pointerImage = image;
   window.dispatchEvent(new Event("custom-pointer-change"));
 }
 
@@ -94,22 +102,24 @@ export function applyTheme(theme: ThemePref, palette: ThemePalette = normalizePa
   } catch {}
 }
 
-export function previewAppearance(theme: ThemePref, palette: ThemePalette, customTheme: CustomTheme = activeCustomTheme, customPointer = readSavedCustomPointer()) {
+export function previewAppearance(theme: ThemePref, palette: ThemePalette, customTheme: CustomTheme = activeCustomTheme, customPointer = readSavedCustomPointer(), pointerImage = readSavedPointerImage()) {
   previewActive = true;
-  applyCustomPointer(customPointer);
+  applyCustomPointer(customPointer, pointerImage.startsWith("blob:") ? pointerImage : normalizePointerImage(pointerImage));
   applyTheme(theme, palette, false, customTheme);
 }
 
-export function saveAppearance(theme: ThemePref, palette: ThemePalette, customTheme: CustomTheme = DEFAULT_CUSTOM_THEME, customPointer = DEFAULT_PREFS.custom_pointer) {
+export function saveAppearance(theme: ThemePref, palette: ThemePalette, customTheme: CustomTheme = DEFAULT_CUSTOM_THEME, customPointer = DEFAULT_PREFS.custom_pointer, pointerImage = "") {
   previewActive = false;
-  applyCustomPointer(customPointer);
+  const image = normalizePointerImage(pointerImage);
+  applyCustomPointer(customPointer, image);
+  try { localStorage.setItem("zy-pointer-image", image); } catch {}
   try { localStorage.setItem("zy-custom-pointer", String(customPointer)); } catch {}
   applyTheme(theme, palette, true, customTheme);
 }
 
 export function discardAppearancePreview() {
   previewActive = false;
-  applyCustomPointer(readSavedCustomPointer());
+  applyCustomPointer(readSavedCustomPointer(), readSavedPointerImage());
   const saved = readSavedAppearance();
   applyTheme(saved.theme, saved.palette, false, readSavedCustomTheme());
 }

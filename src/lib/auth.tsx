@@ -102,7 +102,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       if (!active || error) return;
       const row = Array.isArray(data) ? data[0] : null;
       const prefs = row?.preferences as UserPreferences | undefined;
-      saveAppearance(normalizeTheme(prefs?.theme), normalizePalette(prefs?.palette), normalizeCustomTheme(prefs?.custom_theme), normalizeCustomPointer(prefs?.custom_pointer));
+      saveAppearance(normalizeTheme(prefs?.theme), normalizePalette(prefs?.palette), normalizeCustomTheme(prefs?.custom_theme), normalizeCustomPointer(prefs?.custom_pointer), prefs?.pointer_image);
     });
     return () => { active = false; };
   }, [session?.user.id, loading]);

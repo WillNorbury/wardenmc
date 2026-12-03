@@ -5,6 +5,26 @@ import { DEFAULT_CUSTOM_THEME, normalizeCustomTheme, readableForeground } from "
 describe("profile theme saving", () => {
   beforeEach(() => { localStorage.clear(); bootstrapTheme(); });
 
+  it("previews a PNG pointer without persisting it and restores the default on exit", () => {
+    previewAppearance("dark", "default", DEFAULT_CUSTOM_THEME, true, "blob:local-png-preview");
+    expect(document.documentElement.dataset.pointerImage).toBe("blob:local-png-preview");
+    expect(localStorage.getItem("zy-pointer-image")).toBeNull();
+    discardAppearancePreview();
+    expect(document.documentElement.dataset.pointerImage).toBe("");
+  });
+
+  it("restores the saved PNG after reload and resets it for the next account", () => {
+    const image = `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/plugin-screenshots/account-id/pointer-test.png`;
+    saveAppearance("dark", "default", DEFAULT_CUSTOM_THEME, true, image);
+    bootstrapTheme();
+    expect(document.documentElement.dataset.pointerImage).toBe(image);
+    previewAppearance("dark", "default", DEFAULT_CUSTOM_THEME, true, "blob:other-png");
+    discardAppearancePreview();
+    expect(document.documentElement.dataset.pointerImage).toBe(image);
+    saveAppearance("dark", "default");
+    expect(document.documentElement.dataset.pointerImage).toBe("");
+  });
+
   it("keeps the custom pointer enabled for accounts without a saved choice", () => {
     expect(DEFAULT_PREFS.custom_pointer).toBe(true);
     expect(normalizeCustomPointer(undefined)).toBe(true);

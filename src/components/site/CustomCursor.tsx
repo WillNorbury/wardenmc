@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import wardenIcon from "@/assets/warden-network-icon.png";
 
@@ -6,6 +6,13 @@ import wardenIcon from "@/assets/warden-network-icon.png";
 export function CustomCursor() {
   const cursor = useRef<HTMLDivElement>(null);
   const burst = useRef<HTMLDivElement>(null);
+  const [image, setImage] = useState(() => document.documentElement.dataset.pointerImage || wardenIcon);
+
+  useEffect(() => {
+    const update = () => setImage(document.documentElement.dataset.pointerImage || wardenIcon);
+    window.addEventListener("custom-pointer-change", update);
+    return () => window.removeEventListener("custom-pointer-change", update);
+  }, []);
 
   useEffect(() => {
     const finePointer = window.matchMedia("(any-hover: hover) and (any-pointer: fine)");
@@ -68,7 +75,7 @@ export function CustomCursor() {
 
   return createPortal(<>
     <div ref={cursor} className="warden-cursor" aria-hidden="true" hidden>
-      <img src={wardenIcon} alt="" draggable={false} />
+      <img key={image} src={image} alt="" draggable={false} onError={() => setImage(wardenIcon)} />
     </div>
     <div ref={burst} className="warden-cursor-burst" aria-hidden="true" />
   </>, document.body);

@@ -37,6 +37,8 @@ import AvatarFilePicker from "@/components/profile/AvatarFilePicker";
 import { uploadAvatar } from "@/lib/avatarUpload";
 import BusinessProfileCard from "@/components/profile/BusinessProfileCard";
 import CustomThemeEditor from "@/components/profile/CustomThemeEditor";
+import PointerSettings from "@/components/profile/PointerSettings";
+import { normalizePointerImage, uploadPointerImage } from "@/lib/pointer-image";
 import TwitchAccountCard from "@/components/profile/TwitchAccountCard";
 import { normalizeCustomTheme } from "@/lib/theme-colors";
 
@@ -47,6 +49,9 @@ const Profile = () => {
   const [mcUsername, setMcUsername] = useState("");
   const [avatarUrl, setAvatarUrl] = useState("");
   const [avatarFile, setAvatarFile] = useState<File | null>(null);
+  const [pointerFile, setPointerFile] = useState<File | null>(null);
+  const [pointerPreview, setPointerPreview] = useState("");
+  useEffect(() => () => { if (pointerPreview) URL.revokeObjectURL(pointerPreview); }, [pointerPreview]);
   const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
   const [roles, setRoles] = useState<AppRole[]>([]);
   const [prefs, setPrefs] = useState<Required<UserPreferences>>(DEFAULT_PREFS);
@@ -127,9 +132,9 @@ const Profile = () => {
       setAvatarUrl(p?.avatar_url ?? "");
       setRoles(((r ?? []) as { role: AppRole }[]).map((x) => x.role));
       const stored = ((privateRow as any)?.preferences as UserPreferences) ?? {};
-      const loaded = { ...DEFAULT_PREFS, ...stored, theme: normalizeTheme(stored.theme), palette: normalizePalette(stored.palette), custom_theme: normalizeCustomTheme(stored.custom_theme), custom_pointer: normalizeCustomPointer(stored.custom_pointer) };
+      const loaded = { ...DEFAULT_PREFS, ...stored, theme: normalizeTheme(stored.theme), palette: normalizePalette(stored.palette), custom_theme: normalizeCustomTheme(stored.custom_theme), custom_pointer: normalizeCustomPointer(stored.custom_pointer), pointer_image: normalizePointerImage(stored.pointer_image) };
       setPrefs(loaded);
-      saveAppearance(loaded.theme, loaded.palette, loaded.custom_theme, loaded.custom_pointer);
+      saveAppearance(loaded.theme, loaded.palette, loaded.custom_theme, loaded.custom_pointer, loaded.pointer_image);
       setLoading(false);
     })();
   }, [user, authLoading, navigate]);
@@ -137,9 +142,20 @@ const Profile = () => {
   const updatePref = <K extends keyof Required<UserPreferences>>(key: K, value: Required<UserPreferences>[K]) => {
     setPrefs((p) => {
       const next = { ...p, [key]: value };
-      if (key === "theme" || key === "palette" || key === "custom_theme" || key === "custom_pointer") previewAppearance(next.theme, next.palette, next.custom_theme, next.custom_pointer);
+      if (key === "theme" || key === "palette" || key === "custom_theme" || key === "custom_pointer" || key === "pointer_image") previewAppearance(next.theme, next.palette, next.custom_theme, next.custom_pointer, pointerPreview || next.pointer_image);
       return next;
     });
+  };
+
+  const persistPreferences = async () => {
+    if (!user) throw new Error("Sign in to save your pointer.");
+    const next = { ...prefs, pointer_image: pointerFile ? await uploadPointerImage(user.id, pointerFile) : prefs.pointer_image };
+    const { error } = await supabase.rpc("set_my_preferences", { _prefs: next });
+    if (error) throw error;
+    saveAppearance(next.theme, next.palette, next.custom_theme, next.custom_pointer, next.pointer_image);
+    setPrefs(next);
+    setPointerFile(null);
+    setPointerPreview("");
   };
 
   const save = async () => {
@@ -169,11 +185,10 @@ const Profile = () => {
         avatar_url: nextAvatar || null,
       })
       .eq("id", user.id);
-    const { error: prefError } = await (supabase as any).rpc("set_my_preferences", { _prefs: prefs });
+    if (error) { setSaving(false); return toast.error(error.message); }
+    try { await persistPreferences(); }
+    catch (error) { setSaving(false); return toast.error(error instanceof Error ? error.message : "Could not save preferences."); }
     setSaving(false);
-    if (error) return toast.error(error.message);
-    if (prefError) return toast.error(prefError.message);
-    saveAppearance(prefs.theme, prefs.palette, prefs.custom_theme, prefs.custom_pointer);
     setAvatarUrl(nextAvatar);
     setAvatarFile(null);
     setAvatarPreview(null);
@@ -185,11 +200,9 @@ const Profile = () => {
   const savePreferences = async () => {
     if (!user) return;
     setSaving(true);
-    const { error } = await supabase.rpc("set_my_preferences", { _prefs: prefs });
-    setSaving(false);
-    if (error) return toast.error(error.message);
-    saveAppearance(prefs.theme, prefs.palette, prefs.custom_theme, prefs.custom_pointer);
-    toast.success("Preferences saved");
+    try { await persistPreferences(); toast.success("Preferences saved"); }
+    catch (error) { toast.error(error instanceof Error ? error.message : "Could not save preferences."); }
+    finally { setSaving(false); }
   };
 
   const unlinkMinecraft = async () => {
@@ -448,10 +461,15 @@ const Profile = () => {
                 </SelectContent>
               </Select>
             </div>
-            <div className="flex items-center justify-between gap-4 mt-5">
-              <Label htmlFor="custom-pointer" className="text-sm font-medium">Custom mouse pointer</Label>
-              <Switch id="custom-pointer" checked={prefs.custom_pointer} onCheckedChange={(value) => updatePref("custom_pointer", value)} disabled={saving} />
-            </div>
+            <PointerSettings enabled={prefs.custom_pointer} image={pointerPreview || prefs.pointer_image} disabled={saving}
+              onToggle={(value) => updatePref("custom_pointer", value)}
+              onImage={(file, preview) => {
+                setPointerFile(file);
+                setPointerPreview(preview);
+                const next = { ...prefs, pointer_image: file ? prefs.pointer_image : "" };
+                setPrefs(next);
+                previewAppearance(next.theme, next.palette, next.custom_theme, next.custom_pointer, preview);
+              }} />
           </div>
 
           <Separator />
