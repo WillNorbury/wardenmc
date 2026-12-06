@@ -1,6 +1,6 @@
 // Only channels presented by the website may use the public Twitch lookup.
 const allowedLogins = new Set([
-  "will_norbury", "spectordev", "kidgamerprottv",
+  "will_norbury", "spectordev", "kidgamerprottv", "itz_graytop"
   "kaicenat", "ibai", "ninja", "auronplay", "rubius",
 ]);
 
