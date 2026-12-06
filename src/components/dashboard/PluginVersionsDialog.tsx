@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { getJarDownloadUrl } from "@/lib/plugin-files";
+import { getJarDownloadUrl, openPluginDownload } from "@/lib/plugin-files";
 import {
   Dialog,
   DialogContent,
@@ -184,7 +184,7 @@ export default function PluginVersionsDialog({
       toast.error("Could not create a download link");
       return;
     }
-    window.open(url, "_blank", "noopener");
+    openPluginDownload(url, v.jar_filename || `${pluginName}-${v.version}.jar`);
   };
 
   return (

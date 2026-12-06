@@ -15,6 +15,21 @@ function downloadResult(data: unknown): string | null {
   return null;
 }
 
+/** Save authorized in-memory bytes with their filename; external links open normally. */
+export function openPluginDownload(url: string, filename: string): void {
+  if (!url.startsWith("blob:")) {
+    window.open(url, "_blank", "noopener");
+    return;
+  }
+
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = filename;
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+}
+
 export function isInternalJarUrl(url: string | null | undefined): boolean {
   if (!url) return false;
   return url.includes("/storage/v1/object/") && url.includes("/plugin-jars/");
