@@ -9,6 +9,7 @@ import { MessageSquare, Radio, Tv, Users } from "lucide-react";
 const CHANNELS: { tab: string; login: string; label: string; role: string }[] = [
   { tab: "WillNorbury", login: "will_norbury", label: "WillNorbury", role: "Founder" },
   { tab: "SpectorDev", login: "spectordev", label: "SpectorDev", role: "Founder" },
+  { tab: "Graytop", login: "itz_graytop", label: "Graytop", role: "Founder" },
   { tab: "KidGamerProTTV", login: "KidGamerProTTV", label: "KidGamerProTTV", role: "Manager" },
 ];
 
