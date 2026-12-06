@@ -1,7 +1,14 @@
 // Only channels presented by the website may use the public Twitch lookup.
 const allowedLogins = new Set([
-  "will_norbury", "spectordev", "kidgamerprottv", "itz_graytop"
-  "kaicenat", "ibai", "ninja", "auronplay", "rubius",
+  "will_norbury",
+  "spectordev",
+  "kidgamerprottv",
+  "itz_graytop",
+  "kaicenat",
+  "ibai",
+  "ninja",
+  "auronplay",
+  "rubius",
 ]);
 
 export function isAllowedTwitchLogin(login: string): boolean {
