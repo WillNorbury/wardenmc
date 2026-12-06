@@ -17,6 +17,7 @@ import logo from "@/assets/warden-network-icon.png";
 import { Link } from "react-router-dom";
 import { SEO } from "@/components/site/SEO";
 import { Recaptcha, type RecaptchaHandle } from "@/components/site/Recaptcha";
+import { isValidSignupVerificationCode, SIGNUP_VERIFICATION_CODE_LENGTH } from "@/lib/signup-verification";
 
 import {
   Mail,
@@ -210,7 +211,7 @@ const Auth = () => {
   };
 
   const handleVerifyOtp = async () => {
-    if (otp.length !== 6) {
+    if (!isValidSignupVerificationCode(otp)) {
       toast.error("Enter the 6-digit code from your email");
       return;
     }
@@ -384,16 +385,16 @@ const Auth = () => {
               </p>
             </div>
             <div className="flex justify-center">
-              <InputOTP maxLength={6} value={otp} onChange={setOtp}>
+              <InputOTP maxLength={SIGNUP_VERIFICATION_CODE_LENGTH} value={otp} onChange={setOtp}>
                 <InputOTPGroup>
-                  {[0, 1, 2, 3, 4, 5].map((i) => (
+                  {Array.from({ length: SIGNUP_VERIFICATION_CODE_LENGTH }, (_, i) => (
                     <InputOTPSlot key={i} index={i} />
                   ))}
                 </InputOTPGroup>
               </InputOTP>
             </div>
             <div className="space-y-3">
-              <Button className="w-full" onClick={handleVerifyOtp} disabled={verifying || otp.length !== 6}>
+              <Button className="w-full" onClick={handleVerifyOtp} disabled={verifying || !isValidSignupVerificationCode(otp)}>
                 {verifying ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
                 Verify email
               </Button>

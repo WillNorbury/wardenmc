@@ -19,6 +19,7 @@ interface SignupEmailProps {
   siteUrl: string
   recipient: string
   confirmationUrl: string
+  token: string
 }
 
 export const SignupEmail = ({
@@ -26,6 +27,7 @@ export const SignupEmail = ({
   siteUrl,
   recipient,
   confirmationUrl,
+  token,
 }: SignupEmailProps) => (
   <Html lang="en" dir="ltr">
     <Head />
@@ -41,12 +43,14 @@ export const SignupEmail = ({
           !
         </Text>
         <Text style={text}>
-          Please confirm your email address (
+          Enter this 6-digit code on the {siteName} sign-up screen to confirm{' '}
           <Link href={`mailto:${recipient}`} style={link}>
             {recipient}
           </Link>
-          ) by clicking the button below:
+          :
         </Text>
+        <Text style={codeStyle}>{token}</Text>
+        <Text style={text}>You can also confirm your email by clicking the button below:</Text>
         <Button style={button} href={confirmationUrl}>
           Verify Email
         </Button>
@@ -75,6 +79,13 @@ const text = {
   margin: '0 0 25px',
 }
 const link = { color: 'inherit', textDecoration: 'underline' }
+const codeStyle = {
+  fontSize: '32px',
+  letterSpacing: '8px',
+  fontWeight: 'bold' as const,
+  color: '#111111',
+  margin: '0 0 25px',
+}
 const button = {
   backgroundColor: '#000000',
   color: '#ffffff',
