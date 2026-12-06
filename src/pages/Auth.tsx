@@ -383,6 +383,9 @@ const Auth = () => {
               <p className="text-sm text-muted-foreground">
                 We sent a 6-digit code to <span className="text-foreground font-medium">{email}</span>.
               </p>
+              <p className="text-xs text-muted-foreground">
+                Look for the email titled “Confirm your signup”. An 8-digit “Confirm this sign-in” code is for a different screen and won't work here.
+              </p>
             </div>
             <div className="flex justify-center">
               <InputOTP maxLength={SIGNUP_VERIFICATION_CODE_LENGTH} value={otp} onChange={setOtp}>
