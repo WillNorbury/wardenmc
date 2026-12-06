@@ -121,3 +121,4 @@
 - [x] Add an owner-only per-version plugin manifest editor; show the latest manifest on Plugin Detail. Owner saving, public read-back and anonymous version reads verified; 15 tests and build pass; changelog ec6b2440-94d5-483b-a2d1-c4765efb678b published.
 - [ ] Click through the manifest editor with a verified owner session — the temporary test account was blocked by device verification; owner data saving and public display were verified separately.
 - [ ] Email manifest changelog ec6b2440-94d5-483b-a2d1-c4765efb678b — notify-changelog returned 401 because no staff preview session was available.
+- [x] Send the manifest changelog and two earlier missed entries through the existing private Discord webhook; three delivered, none remaining, no duplicates; temporary test access removed.
