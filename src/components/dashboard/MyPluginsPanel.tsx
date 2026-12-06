@@ -35,6 +35,7 @@ import {
   X,
   Search,
   History,
+  FileCog,
 } from "lucide-react";
 import PluginVersionsDialog from "./PluginVersionsDialog";
 import { MultiTagInput } from "@/components/ui/multi-tag-input";
@@ -454,6 +455,11 @@ export default function MyPluginsPanel({ userId }: { userId: string }) {
                 )}
                 <Button size="icon" variant="ghost" onClick={() => setVersionsFor(p)} aria-label="Versions" title="Manage versions">
                   <History className="h-4 w-4" />
+                </Button>
+                <Button asChild size="icon" variant="ghost" aria-label="Edit manifest" title="Edit version manifests">
+                  <Link to={`/plugin/${p.slug ?? p.short_id}/manifest`}>
+                    <FileCog className="h-4 w-4" />
+                  </Link>
                 </Button>
                 <Button size="icon" variant="ghost" onClick={() => openEdit(p)} aria-label="Edit">
                   <Pencil className="h-4 w-4" />

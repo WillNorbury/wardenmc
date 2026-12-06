@@ -2517,39 +2517,48 @@ export type Database = {
       }
       plugin_versions: {
         Row: {
+          authors: string[] | null
           changelog: string | null
           created_at: string
           created_by: string | null
+          description: string | null
           download_url: string | null
           id: string
           jar_filename: string | null
           jar_path: string | null
           jar_size: number | null
+          name: string | null
           plugin_id: string
           version: string
         }
         ComputedFields: never
         Insert: {
+          authors?: string[] | null
           changelog?: string | null
           created_at?: string
           created_by?: string | null
+          description?: string | null
           download_url?: string | null
           id?: string
           jar_filename?: string | null
           jar_path?: string | null
           jar_size?: number | null
+          name?: string | null
           plugin_id: string
           version: string
         }
         Update: {
+          authors?: string[] | null
           changelog?: string | null
           created_at?: string
           created_by?: string | null
+          description?: string | null
           download_url?: string | null
           id?: string
           jar_filename?: string | null
           jar_path?: string | null
           jar_size?: number | null
+          name?: string | null
           plugin_id?: string
           version?: string
         }

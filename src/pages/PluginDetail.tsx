@@ -4,7 +4,8 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeRaw from "rehype-raw";
 import { useAuth } from "@/lib/auth";
-import { Pencil } from "lucide-react";
+import { FileCog, Pencil } from "lucide-react";
+import { resolvePluginManifest } from "@/lib/plugin-manifest";
 import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import PageLoader from "@/components/site/PageLoader";
@@ -128,6 +129,9 @@ type Tab = "description" | "gallery" | "versions" | "reviews";
 
 type PluginVersion = {
   id: string;
+  name: string | null;
+  description: string | null;
+  authors: string[] | null;
   version: string;
   changelog: string | null;
   jar_filename: string | null;
@@ -177,8 +181,8 @@ const PluginDetail = () => {
         const [vsRes, dlRes, favRes, myFavRes]: any = await Promise.all([
           (supabase.from("plugin_versions" as any) as any)
             .select(user
-              ? "id, version, changelog, jar_filename, jar_size, jar_path, download_url, created_at"
-              : "id, version, changelog, jar_size, download_url, created_at")
+              ? "id, name, description, authors, version, changelog, jar_filename, jar_size, jar_path, download_url, created_at"
+              : "id, name, description, authors, version, changelog, jar_size, download_url, created_at")
             .eq("plugin_id", p.id)
             .order("created_at", { ascending: false }),
           supabase.rpc("get_plugin_download_counts" as any, { _plugin_ids: [p.id] }),
@@ -246,6 +250,10 @@ const PluginDetail = () => {
     plugin?.jar_path ||
     plugin?.download_url ||
     (versions.length > 0 ? resolveVersionUrl(versions[0]) : null);
+
+  const displayManifest = plugin
+    ? resolvePluginManifest(plugin, versions[0])
+    : { name: "", description: "", authors: [] as string[], version: "" };
 
 
   const copyLink = async () => {
@@ -393,14 +401,14 @@ const PluginDetail = () => {
                 <div className="flex-1 min-w-0">
                   <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/40 bg-orange-500/10 px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-widest text-orange-300 mb-2">
                     <Puzzle className="h-3 w-3" /> Plugin
-                    {plugin.version && <span className="text-orange-200/70">· v{plugin.version}</span>}
+                    {displayManifest.version && <span className="text-orange-200/70">· v{displayManifest.version}</span>}
                   </div>
                   <h1 className="text-3xl md:text-5xl font-display font-black leading-[1.05] tracking-tight">
-                    {plugin.name}
+                    {displayManifest.name}
                   </h1>
-                  {plugin.description && (
+                  {displayManifest.description && (
                     <p className="text-sm md:text-base text-muted-foreground mt-2 line-clamp-2 max-w-2xl">
-                      {plugin.description}
+                      {displayManifest.description}
                     </p>
                   )}
                   <div className="flex items-center gap-4 mt-4 text-sm text-muted-foreground flex-wrap">
@@ -419,17 +427,24 @@ const PluginDetail = () => {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="flex items-center justify-end gap-2 shrink-0 flex-wrap">
                   {plugin && user && (isOwner || isAdmin) && (
-                    <Button
-                      asChild
-                      variant="outline"
-                      className="rounded-full px-5 border-emerald-500/50 text-emerald-300 hover:bg-emerald-500/10 hover:text-emerald-200"
-                    >
-                      <Link to={`/plugin/${plugin.slug ?? plugin.short_id}/settings`}>
-                        <Pencil className="h-4 w-4 mr-1.5" /> Edit
-                      </Link>
-                    </Button>
+                    <>
+                      <Button asChild variant="outline" className="rounded-full px-4">
+                        <Link to={`/plugin/${plugin.slug ?? plugin.short_id}/manifest`}>
+                          <FileCog className="h-4 w-4 mr-1.5" /> Manifest
+                        </Link>
+                      </Button>
+                      <Button
+                        asChild
+                        variant="outline"
+                        className="rounded-full px-5 border-emerald-500/50 text-emerald-300 hover:bg-emerald-500/10 hover:text-emerald-200"
+                      >
+                        <Link to={`/plugin/${plugin.slug ?? plugin.short_id}/settings`}>
+                          <Pencil className="h-4 w-4 mr-1.5" /> Edit
+                        </Link>
+                      </Button>
+                    </>
                   )}
                   {latestDownloadSource ? (
                     <Button
@@ -587,14 +602,28 @@ const PluginDetail = () => {
                           return (
                             <div key={v.id} className="flex items-start justify-between p-3 rounded-md border border-border gap-3">
                               <div className="min-w-0">
-                                <div className="flex items-center gap-2 flex-wrap">
-                                  <span className="font-medium text-sm">v{v.version}</span>
-                                  {i === 0 && <Badge>Latest</Badge>}
-                                  <span className="text-xs text-muted-foreground">{timeAgo(v.created_at)}</span>
-                                </div>
+                                {(() => {
+                                  const versionManifest = resolvePluginManifest(plugin, v);
+                                  return (
+                                    <>
+                                      <div className="flex items-center gap-2 flex-wrap">
+                                        <span className="font-medium text-sm">{versionManifest.name}</span>
+                                        <Badge variant="outline">v{versionManifest.version}</Badge>
+                                        {i === 0 && <Badge>Latest</Badge>}
+                                        <span className="text-xs text-muted-foreground">{timeAgo(v.created_at)}</span>
+                                      </div>
+                                      {versionManifest.authors.length > 0 && (
+                                        <div className="text-xs text-muted-foreground mt-1">By {versionManifest.authors.join(", ")}</div>
+                                      )}
+                                      {versionManifest.description && (
+                                        <p className="text-sm text-muted-foreground mt-1.5">{versionManifest.description}</p>
+                                      )}
+                                    </>
+                                  );
+                                })()}
                                 {v.jar_filename && (
-                                  <div className="text-xs text-muted-foreground mt-0.5">
-                                    {v.jar_filename}
+                                  <div className="text-xs text-muted-foreground/70 font-mono mt-1.5">
+                                    File: {v.jar_filename}
                                     {v.jar_size ? ` · ${formatSize(v.jar_size)}` : ""}
                                   </div>
                                 )}
@@ -707,17 +736,21 @@ const PluginDetail = () => {
                   </Card>
                 )}
 
-                {plugin.author && (
+                {displayManifest.authors.length > 0 && (
                   <Card className="p-5">
                     <h3 className="font-bold mb-3">Creators</h3>
-                    <div className="flex items-center gap-3">
-                      <div className="h-9 w-9 rounded-md bg-muted flex items-center justify-center">
-                        <User className="h-5 w-5 text-muted-foreground" />
-                      </div>
-                      <div>
-                        <div className="text-sm font-semibold">{plugin.author}</div>
-                        <div className="text-xs text-muted-foreground">Author</div>
-                      </div>
+                    <div className="space-y-3">
+                      {displayManifest.authors.map((author) => (
+                        <div key={author} className="flex items-center gap-3">
+                          <div className="h-9 w-9 rounded-md bg-muted flex items-center justify-center">
+                            <User className="h-5 w-5 text-muted-foreground" />
+                          </div>
+                          <div>
+                            <div className="text-sm font-semibold">{author}</div>
+                            <div className="text-xs text-muted-foreground">Author</div>
+                          </div>
+                        </div>
+                      ))}
                     </div>
                   </Card>
                 )}
@@ -725,9 +758,9 @@ const PluginDetail = () => {
                 <Card className="p-5">
                   <h3 className="font-bold mb-3">Details</h3>
                   <div className="space-y-2 text-sm">
-                    {plugin.version && (
+                    {displayManifest.version && (
                       <div className="flex items-center gap-2 text-muted-foreground">
-                        <Package className="h-4 w-4" /> Version {plugin.version}
+                        <Package className="h-4 w-4" /> Version {displayManifest.version}
                       </div>
                     )}
                     {plugin.created_at && (

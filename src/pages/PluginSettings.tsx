@@ -28,6 +28,7 @@ import {
   AlignLeft,
   GitBranch,
   FileText,
+  FileCog,
   Image as ImageIcon,
   Link as LinkIcon,
   Users,
@@ -503,11 +504,18 @@ const PluginSettings = () => {
               <span className="font-display font-bold text-lg">Settings</span>
             </div>
           </div>
-          <Button asChild variant="outline" size="sm">
-            <Link to="/profile">
-              <LayoutGrid className="h-4 w-4 mr-1.5" /> Your plugins
-            </Link>
-          </Button>
+          <div className="flex items-center gap-2">
+            <Button asChild variant="outline" size="sm">
+              <Link to={`/plugin/${plugin.slug ?? plugin.short_id}/manifest`}>
+                <FileCog className="h-4 w-4 mr-1.5" /> Manifest
+              </Link>
+            </Button>
+            <Button asChild variant="outline" size="sm">
+              <Link to="/profile">
+                <LayoutGrid className="h-4 w-4 mr-1.5" /> Your plugins
+              </Link>
+            </Button>
+          </div>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-[240px_1fr]">

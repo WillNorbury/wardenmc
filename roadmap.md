@@ -118,3 +118,6 @@
 - [x] WardenMC theme on main public pages (admin/dashboard pages later)
 - [x] Live page channel picker is now a plain row of push buttons (name only, selected one highlighted); three buttons verified in a test browser, clicking switches the stream, phone layout wraps cleanly, build OK; changelog d4413dcd-8902-4c64-b114-c68f0557eeff emailed to 33 subscribers, none failed.
 - [x] reCAPTCHA on sign-in/sign-up
+- [x] Add an owner-only per-version plugin manifest editor; show the latest manifest on Plugin Detail. Owner saving, public read-back and anonymous version reads verified; 15 tests and build pass; changelog ec6b2440-94d5-483b-a2d1-c4765efb678b published.
+- [ ] Click through the manifest editor with a verified owner session — the temporary test account was blocked by device verification; owner data saving and public display were verified separately.
+- [ ] Email manifest changelog ec6b2440-94d5-483b-a2d1-c4765efb678b — notify-changelog returned 401 because no staff preview session was available.

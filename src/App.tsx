@@ -40,6 +40,7 @@ import PluginCategories from "./pages/PluginCategories.tsx";
 import PluginDevelopers from "./pages/PluginDevelopers.tsx";
 import PluginDetail from "./pages/PluginDetail.tsx";
 import PluginSettings from "./pages/PluginSettings.tsx";
+import PluginManifest from "./pages/PluginManifest.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import ApplicationStatus from "./pages/ApplicationStatus.tsx";
 import Apply from "./pages/Apply.tsx";
@@ -145,6 +146,8 @@ const Shell = () => {
               <Route path="/plugins/:slug" element={<PluginDetail />} />
               <Route path="/plugin/:slug/settings" element={<PluginSettings />} />
               <Route path="/plugins/:slug/settings" element={<PluginSettings />} />
+              <Route path="/plugin/:slug/manifest" element={<PluginManifest />} />
+              <Route path="/plugins/:slug/manifest" element={<PluginManifest />} />
 
               <Route path="/apply" element={<Apply />} />
               <Route path="/apply/:slug" element={<Apply />} />
