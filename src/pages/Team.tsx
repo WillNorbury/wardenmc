@@ -54,12 +54,6 @@ const Team = () => {
     <div className="flex min-h-screen flex-col">
       <Navbar />
       <main className="container max-w-[1000px] flex-1 pt-28 pb-20">
-        <nav className="mb-6 text-sm text-muted-foreground">
-          <Link to="/" className="hover:text-foreground">
-            Home
-          </Link>{" "}
-          / <span className="text-foreground">Our team</span>
-        </nav>
         <h1 className="font-display text-6xl leading-none tracking-wide md:text-7xl">
           The people <span className="text-gradient">behind Warden</span>
         </h1>
@@ -69,10 +63,7 @@ const Team = () => {
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {TEAM.map((m) => (
-            <article
-              key={m.name}
-              className="glass flex flex-col gap-5 rounded-2xl p-6"
-            >
+            <article key={m.name} className="glass flex flex-col gap-5 rounded-2xl p-6">
               <div className="flex aspect-square w-full shrink-0 items-center justify-center rounded-2xl bg-primary/15 font-display text-7xl text-primary">
                 {m.icon ? (
                   <img src={m.icon} alt={`${m.name} logo`} className="h-full w-full object-contain p-6" />
