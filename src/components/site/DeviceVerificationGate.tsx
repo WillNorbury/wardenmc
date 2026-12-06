@@ -194,6 +194,7 @@ export const DeviceVerificationGate = ({ children }: { children: ReactNode }) =>
             <p className="text-sm text-muted-foreground">
               Enter the 6-digit code from your authenticator app to finish signing in.
             </p>
+<p className="text-xs text-muted-foreground">This code comes from your authenticator app, not from an email.</p>
           </CardHeader>
           <CardContent className="space-y-5">
             <div className="flex justify-center">

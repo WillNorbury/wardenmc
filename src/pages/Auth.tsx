@@ -423,6 +423,7 @@ const Auth = () => {
             <div className="space-y-2">
               <h2 className="text-xl font-semibold">Two-factor authentication</h2>
               <p className="text-sm text-muted-foreground">Enter the 6-digit code from your authenticator app.</p>
+<p className="text-xs text-muted-foreground">This code comes from your authenticator app, not from an email.</p>
             </div>
             <div className="flex justify-center">
               <InputOTP maxLength={6} value={mfaCode} onChange={setMfaCode}>
