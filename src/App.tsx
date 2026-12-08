@@ -125,7 +125,7 @@ const Shell = () => {
               <Route path="/servers/:slug" element={<ServerDetail />} />
               <Route path="/server" element={<Discord />} />
               <Route path="/posts" element={<Posts />} />
-              <Route path="/post" element={<PostCompose />} />
+              <Route path="/posts/new" element={<PostCompose />} />
               <Route path="/rules" element={<Rules />} />
               <Route path="/faq" element={<Faq />} />
 
@@ -136,8 +136,8 @@ const Shell = () => {
               <Route path="/organization/:slug/settings" element={<OrganizationSettings />} />
               <Route path="/org/:slug" element={<Organization />} />
               <Route path="/org/:slug/settings" element={<OrganizationSettings />} />
-              <Route path="/user/:slug" element={<UserProfile />} />
-              <Route path="/user/:slug/:tab" element={<UserProfile />} />
+              <Route path="/@:slug" element={<UserProfile />} />
+              <Route path="/@:slug/:tab" element={<UserProfile />} />
 
               <Route path="/plugins" element={<Plugins />} />
               <Route path="/plugins/categories" element={<PluginCategories />} />
