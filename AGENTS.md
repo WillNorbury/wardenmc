@@ -11,7 +11,7 @@
 - Mount the custom pointer once at app level through a body portal, with theme-token effects and native fallbacks for touch and text editing, so it cannot block clicks or disappear behind dialogs.
 - Warning execution passes an explicit outcome to the shared log/visibility classifier, because the warning success symbol is also used for usage errors and cannot determine success alone.
 - The public bot directory and moderation registration consume the browser-safe Discord command catalog, so command names, options and permission metadata stay consistent without exposing server credentials.
-- Slash commands defer privately; public results post a follow-up then delete the private original (Discord can't change ephemeral state; errors stay private).
+- Slash commands defer privately; public results post a follow-up and delete the private original (ephemeral state is fixed).
 - Live announcement drafts are client-only Admin tools with per-account explicit browser saves and escaped HTML exports; never route them through app email sending because stream announcements are marketing.
 - Discord status panels are service-only per-channel records; signed Manage Server interactions configure a validated Minecraft address, fetched only via the fixed mcsrvstat provider and refreshed by the authenticated presence keepalive without a new polling job; NULL addresses preserve legacy website panels.
 - Support uses the existing private ticket and message tables and Admin ticket inbox; a dedicated authenticated submission function validates, saves and sends one fixed owner notification, while database triggers validate and rate-limit all insert paths.
@@ -21,7 +21,7 @@
 - Discord rules messages and slash-command replies share one formatter and read published website rule sections, so both channels stay consistent.
 
 - Profile photo uploads use the existing public `plugin-screenshots` media bucket under each authenticated user ID; storage ownership rules already restrict writes to that folder, and public profile images need public URLs.
-- WebM selections become a still PNG frame before upload because profile photos throughout the app are rendered as images.
+- WebM profile photos become a still PNG frame before upload (photos render as images).
 - Organization membership management policies use `is_org_owner(org_id)` rather than directly reading `organizations`, so ownership checks remain valid when organization table permissions are restricted.
 - Organization directory, profiles and owner settings reuse `organizations` and `organization_members`; canonical links use `/organization/:slug` with `/org/:slug` aliases, so existing project and member links remain valid without parallel storage.
 - Server-side notifiers call `send-app-email` with the project's own key, and that function trusts an exact match of it as well as a `service_role` JWT claim, because newer API keys are not JWTs and the JWT-only check silently rejected every bulk send.
@@ -38,4 +38,4 @@
 - The welcome intro video mounts inside the site shell below the device-verification gate, so it can never cover the sign-in screens or the Admin console; its watched flag lives in the member's private preferences merged over their saved object, because the preference writer replaces the whole object.
 - Profiles use `/@name` via `/:handle` routes (Router can't match `@` mid-segment); UserProfile 404s non-`@` handles; `/user/:slug` redirects.
 - Admin verification reuses profiles.verified and its protected trigger; save reads back the flag so denied changes cannot appear successful.
-- Creator-supplied external plugin download links open only through `openExternalPluginLink`, which allows http(s) only and asks the visitor to confirm the outside site, so a plugin page can never silently send downloaders elsewhere.
+- External plugin download links open only via `openExternalPluginLink` (http(s) + visitor confirmation) so pages never silently send downloaders offsite.
