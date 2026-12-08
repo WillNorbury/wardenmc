@@ -29,13 +29,31 @@ describe("openPluginDownload", () => {
     expect(open).not.toHaveBeenCalled();
   });
 
-  it("keeps opening external download links without renaming them", () => {
+  it("opens external download links only after confirmation, without renaming them", () => {
+    vi.spyOn(window, "confirm").mockReturnValue(true);
     const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
     const open = vi.spyOn(window, "open").mockImplementation(() => null);
 
     openPluginDownload("https://modrinth.com/plugin/example", "Example.jar");
 
-    expect(open).toHaveBeenCalledWith("https://modrinth.com/plugin/example", "_blank", "noopener");
+    expect(open).toHaveBeenCalledWith("https://modrinth.com/plugin/example", "_blank", "noopener,noreferrer");
     expect(click).not.toHaveBeenCalled();
+  });
+});
+
+describe("openExternalPluginLink", () => {
+  it("does not open an outside link unless the visitor confirms", async () => {
+    const { openExternalPluginLink } = await import("@/lib/plugin-files");
+    const open = vi.spyOn(window, "open").mockImplementation(() => null);
+    expect(openExternalPluginLink("https://evil.example/x.jar", () => false)).toBe(false);
+    expect(open).not.toHaveBeenCalled();
+    expect(openExternalPluginLink("https://good.example/x.jar", () => true)).toBe(true);
+    expect(open).toHaveBeenCalledTimes(1);
+  });
+  it("rejects non-web links", async () => {
+    const { openExternalPluginLink } = await import("@/lib/plugin-files");
+    const open = vi.spyOn(window, "open").mockImplementation(() => null);
+    expect(openExternalPluginLink("javascript:alert(1)", () => true)).toBe(false);
+    expect(open).not.toHaveBeenCalled();
   });
 });

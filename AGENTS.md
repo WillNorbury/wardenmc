@@ -38,3 +38,4 @@
 - The welcome intro video mounts inside the site shell below the device-verification gate, so it can never cover the sign-in screens or the Admin console; its watched flag lives in the member's private preferences merged over their saved object, because the preference writer replaces the whole object.
 - Profiles use `/@name` via `/:handle` routes (Router can't match `@` mid-segment); UserProfile 404s non-`@` handles; `/user/:slug` redirects.
 - Admin verification reuses profiles.verified and its protected trigger; save reads back the flag so denied changes cannot appear successful.
+- Creator-supplied external plugin download links open only through `openExternalPluginLink`, which allows http(s) only and asks the visitor to confirm the outside site, so a plugin page can never silently send downloaders elsewhere.

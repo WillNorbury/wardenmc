@@ -15,10 +15,31 @@ function downloadResult(data: unknown): string | null {
   return null;
 }
 
-/** Save authorized in-memory bytes with their filename; external links open normally. */
+/**
+ * Creator-supplied external download links are never opened silently: only
+ * http(s) links are allowed, and the visitor must confirm the destination site.
+ * Returns true when the link was opened.
+ */
+export function openExternalPluginLink(url: string, confirmFn: (msg: string) => boolean = (m) => window.confirm(m)): boolean {
+  let parsed: URL;
+  try {
+    parsed = new URL(url);
+  } catch {
+    return false;
+  }
+  if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return false;
+  const ok = confirmFn(
+    `This download is hosted outside Warden Network on ${parsed.hostname}.\n\nOnly continue if you trust this site. Open it?`,
+  );
+  if (!ok) return false;
+  window.open(parsed.toString(), "_blank", "noopener,noreferrer");
+  return true;
+}
+
+/** Save authorized in-memory bytes with their filename; external links need confirmation. */
 export function openPluginDownload(url: string, filename: string): void {
   if (!url.startsWith("blob:")) {
-    window.open(url, "_blank", "noopener");
+    openExternalPluginLink(url);
     return;
   }
 

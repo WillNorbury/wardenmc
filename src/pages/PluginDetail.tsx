@@ -9,7 +9,7 @@ import { resolvePluginManifest } from "@/lib/plugin-manifest";
 import Footer from "@/components/site/Footer";
 import PageLoader from "@/components/site/PageLoader";
 import { supabase } from "@/integrations/supabase/client";
-import { getPluginJarDownloadUrl, getVersionJarDownloadUrl } from "@/lib/plugin-files";
+import { getPluginJarDownloadUrl, getVersionJarDownloadUrl, openExternalPluginLink } from "@/lib/plugin-files";
 import { toast } from "sonner";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -303,7 +303,8 @@ const PluginDetail = () => {
       a.remove();
       URL.revokeObjectURL(blobUrl);
     } catch {
-      window.open(url, "_blank", "noopener");
+      if (url.startsWith("blob:")) window.open(url, "_blank", "noopener");
+      else if (!openExternalPluginLink(url)) return;
     }
     trackDownload();
   };
@@ -331,7 +332,8 @@ const PluginDetail = () => {
       a.remove();
       URL.revokeObjectURL(url);
     } catch {
-      window.open(latestDownloadUrl, "_blank", "noopener");
+      if (latestDownloadUrl.startsWith("blob:")) window.open(latestDownloadUrl, "_blank", "noopener");
+      else if (!openExternalPluginLink(latestDownloadUrl)) return;
     }
     trackDownload();
   };

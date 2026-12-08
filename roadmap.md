@@ -3,7 +3,8 @@
 - [ ] Confirm the workspace email allowance — sends are being rate limited (rate_limited events at 03:30, 03:33, 03:35 and 03:56 UTC on 2026-12-08); retry a Direct send after the wait and confirm it reaches a member.
 - [ ] Confirm this change's changelog email delivery — notify-changelog has timed out or returned 401 on earlier entries; do not resend without checking delivery.
 - [x] Fix selected private staff-status lookup finding: applied scoped function; real staff self-check passes, ordinary-member and anonymous denial integration tests pass, build OK; marked only that finding fixed. Temporary roles removed. Changelog 99fa2def-c882-422f-87cc-944773ca25b2 delivered to Discord.
-- [ ] Fix three selected external-plugin navigation findings — awaiting approval to require uploaded plugin files instead of external download links.
+- [x] Two plugin-page external download findings fixed: outside links now need visitor confirmation showing the destination site. The related server finding (external link returned by the file lookup) stays open.
+- [ ] Make the ~20 remaining screens show the real server error reason instead of the vague one.
 - [ ] Fix selected arbitrary admin-email finding — awaiting approval to make custom emails to arbitrary recipients owner-only, retaining automatic transactional notifications.
 - [ ] Confirm privacy-fix changelog 99fa2def-c882-422f-87cc-944773ca25b2 email delivery — notification timed out; do not resend without checking delivery.
 - [x] Set SkywarsSMP address to skywarsmp.warden.rip in server directory and joining-guide default; saved guide already matched. Seven tests and build pass; both pages display it and copy button clipboard matches. Changelog de14441e-c730-4697-9a6b-07340ad135fc delivered to Discord; temporary access removed.
