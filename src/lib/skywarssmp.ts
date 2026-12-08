@@ -12,7 +12,7 @@ export type SkywarsSMPContent = {
 };
 
 export const DEFAULT_SKYWARSSMP_CONTENT: SkywarsSMPContent = {
-  server_ip: "play.warden.rip",
+  server_ip: "skywarsmp.warden.rip",
   join_command: "/joinqueue SkywarsSMP",
   tagline: "SkywarsSMP on Warden Network",
   description: "Connect to Warden Network, then enter the SkywarsSMP queue to start playing.",

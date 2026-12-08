@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { ADMIN_SECTIONS, SECTION_PERMISSIONS, resolveAdminSection } from "@/components/admin/AdminLayout";
+import { getGamemode } from "@/lib/network-servers";
 import {
   DEFAULT_SKYWARSSMP_CONTENT,
   parseSkywarsSMPContent,
@@ -13,8 +14,12 @@ const SITEMAP = readFileSync("scripts/generate-sitemap.ts", "utf8");
 const PUBLIC_CONTENT_MIGRATION = readFileSync("drizzle/migrations/0028_public_skywarssmp_content.sql", "utf8");
 
 describe("SkywarsSMP joining page", () => {
-  it("uses the confirmed Warden Network address and SkywarsSMP queue command", () => {
-    expect(DEFAULT_SKYWARSSMP_CONTENT.server_ip).toBe("play.warden.rip");
+  it("uses the confirmed SkywarsSMP address", () => {
+    expect(DEFAULT_SKYWARSSMP_CONTENT.server_ip).toBe("skywarsmp.warden.rip");
+    expect(getGamemode("skywarssmp")?.ip).toBe("skywarsmp.warden.rip");
+  });
+
+  it("preserves the existing SkywarsSMP queue command", () => {
     expect(DEFAULT_SKYWARSSMP_CONTENT.join_command).toBe("/joinqueue SkywarsSMP");
   });
 

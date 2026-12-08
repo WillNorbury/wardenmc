@@ -51,6 +51,7 @@ export const GAMEMODES: Gamemode[] = [
     slug: "skywarssmp", name: "SkywarsSMP", tagline: "Sky islands survival multiplayer.",
     about: "Survival multiplayer up in the sky.",
     ...base("SkywarsSMP", "skywarssmp"),
+    ip: "skywarsmp.warden.rip",
     gameplay: [], howToPlay: [], features: [],
   },
   {
