@@ -153,7 +153,7 @@ const Posts = () => {
             <p className="font-semibold mb-1">No posts yet</p>
             <p className="text-muted-foreground text-sm mb-4">Be the first to say something.</p>
             <Button asChild>
-              <Link to="/post">Write a post</Link>
+              <Link to="/posts/new">Write a post</Link>
             </Button>
           </Card>
         ) : (
