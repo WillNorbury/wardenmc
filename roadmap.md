@@ -1,4 +1,8 @@
 # Roadmap
+- [x] Fix selected private staff-status lookup finding: applied scoped function; real staff self-check passes, ordinary-member and anonymous denial integration tests pass, build OK; marked only that finding fixed. Temporary roles removed. Changelog 99fa2def-c882-422f-87cc-944773ca25b2 delivered to Discord.
+- [ ] Fix three selected external-plugin navigation findings — awaiting approval to require uploaded plugin files instead of external download links.
+- [ ] Fix selected arbitrary admin-email finding — awaiting approval to make custom emails to arbitrary recipients owner-only, retaining automatic transactional notifications.
+- [ ] Confirm privacy-fix changelog 99fa2def-c882-422f-87cc-944773ca25b2 email delivery — notification timed out; do not resend without checking delivery.
 - [x] Set SkywarsSMP address to skywarsmp.warden.rip in server directory and joining-guide default; saved guide already matched. Seven tests and build pass; both pages display it and copy button clipboard matches. Changelog de14441e-c730-4697-9a6b-07340ad135fc delivered to Discord; temporary access removed.
 - [ ] Confirm server-address changelog de14441e-c730-4697-9a6b-07340ad135fc email delivery — notification request timed out; do not resend without checking delivery.
 - [x] Add Admin → Users → Edit member manual verification switch using existing protected profile flag; 5 tests pass, build OK, real temporary admin saved true/false and ordinary member self-verification remained false. Test admin access removed. Changelog a2ba0610-7c69-4dca-9ec2-e88bdd45f87d published and Discord delivery confirmed.
