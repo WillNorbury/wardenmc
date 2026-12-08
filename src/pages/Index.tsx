@@ -24,9 +24,10 @@ import {
   Search,
   ShoppingBag,
   Swords,
-  PaintBucket,
-  Sprout,
-  Pickaxe,
+  Copy,
+  Cloud,
+  Gem,
+  Moon,
   BookOpen,
   ClipboardList,
   Download,
@@ -40,10 +41,11 @@ import {
 import DiscordMark from "@/components/site/DiscordMark";
 
 const EXPLORE = [
+  { to: "/4dupe", icon: Copy, title: "4Dupe", text: "Duplication-enabled survival." },
+  { to: "/skywarssmp", icon: Cloud, title: "SkywarsSMP", text: "Sky islands survival multiplayer." },
   { to: "/lifesteal", icon: Swords, title: "Lifesteal", text: "Hearts, clans, and PvP." },
-  { to: "/skyblock", icon: PaintBucket, title: "Skyblock", text: "Islands, farms, and trading." },
-  { to: "/survival", icon: Sprout, title: "Survival", text: "Land claims and towns." },
-  { to: "/prison", icon: Pickaxe, title: "Prison", text: "Mines, ranks, and pickaxe upgrades." },
+  { to: "/roxxmc", icon: Gem, title: "RoxxMC", text: "The RoxxMC network server." },
+  { to: "/eclipsesmp", icon: Moon, title: "EclipseSMP", text: "Survival multiplayer under the eclipse." },
 ];
 
 const COMMUNITY = [
