@@ -1,5 +1,5 @@
 // Checks which linked Twitch channels are currently live, via the twitch-status
-// edge function (mode=live). Only logins saved on member profiles are honoured.
+// edge function (mode=live). Returns the live subset of the given logins.
 export async function fetchLiveTwitchLogins(logins: (string | null | undefined)[]): Promise<Set<string>> {
   const unique = [...new Set(logins.map((l) => (l ?? "").trim().toLowerCase()).filter(Boolean))].slice(0, 50);
   if (unique.length === 0) return new Set();

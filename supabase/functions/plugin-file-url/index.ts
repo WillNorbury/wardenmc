@@ -127,7 +127,8 @@ Deno.serve(async (req) => {
     let allowed = plugin.published === true && Number(plugin.price ?? 0) === 0;
 
     if (!allowed && userId) {
-      if (plugin.user_id === userId) {
+      // Creators of organization plugins keep access only while still members.
+      if (plugin.user_id === userId && !plugin.org_id) {
         allowed = true;
       } else {
         const [{ data: adminRole }, { data: member }] = await Promise.all([

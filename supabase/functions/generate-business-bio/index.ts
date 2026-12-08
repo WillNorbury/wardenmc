@@ -21,8 +21,11 @@ Deno.serve(async (req) => {
   });
   const { data: claims, error: authErr } = await supabase.auth.getClaims(auth.slice(7));
   if (authErr || !claims?.claims?.sub) return json({ error: "Please sign in." }, 401);
-  const { data: profile } = await supabase.from("profiles").select("account_type").eq("id", claims.claims.sub).maybeSingle();
+  const { data: profile } = await supabase.from("profiles").select("account_type, verified").eq("id", claims.claims.sub).maybeSingle();
+  // account_type is self-selected, so AI use also needs staff verification
+  // (the verified flag can only be changed by admins).
   if (profile?.account_type !== "business") return json({ error: "Only business accounts can generate a bio." }, 403);
+  if (profile?.verified !== true) return json({ error: "The AI bio writer is available once staff verify your business account." }, 403);
 
   let body: Record<string, unknown> = {};
   try { body = await req.json(); } catch { /* empty */ }

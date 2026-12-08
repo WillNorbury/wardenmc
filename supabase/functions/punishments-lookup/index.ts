@@ -362,7 +362,7 @@ Deno.serve(async (req) => {
     return json({
       player: { uuid: uuidDashed, username },
       counts: Object.fromEntries(kinds.map(k => [k, result[k]?.length ?? 0])),
-      ...result,
+      ...Object.fromEntries(kinds.map(k => [k, (result[k] ?? []).map(publicRecord)])),
     })
   } catch (e) {
     const failure = punishmentFailure(e, true)
@@ -406,4 +406,21 @@ function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
     status, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
   })
+}
+
+// Public player lookups show only what a public punishment page needs; staff
+// identifiers, IP-ban flags, removal notes and server scope stay admin-only.
+function publicRecord(r: ReturnType<typeof normalize>) {
+  return {
+    id: r.id,
+    uuid: r.uuid,
+    reason: r.reason,
+    issued_by: r.issued_by,
+    removed_by: r.removed_by,
+    removed_at: r.removed_at,
+    issued_at: r.issued_at,
+    expires_at: r.expires_at,
+    permanent: r.permanent,
+    active: r.active,
+  }
 }

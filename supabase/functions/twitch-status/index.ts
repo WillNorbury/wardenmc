@@ -1,5 +1,4 @@
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
-import { createClient } from "npm:@supabase/supabase-js@2";
 import { isAllowedTwitchLogin, parseLiveLogins } from "./channels.ts";
 
 const GATEWAY_URL = "https://connector-gateway.lovable.dev/twitch";
@@ -48,10 +47,9 @@ Deno.serve(async (req) => {
     if ((url.searchParams.get("mode") ?? "status") === "live") {
       const requested = parseLiveLogins(url.searchParams.get("logins"));
       if (requested.length === 0) return json({ live: [] });
-      const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-      const { data: rows, error: dbError } = await sb.from("profiles").select("twitch_login").in("twitch_login", requested);
-      if (dbError) throw dbError;
-      const linked = [...new Set((rows ?? []).map((r) => String(r.twitch_login ?? "").toLowerCase()).filter(Boolean))];
+      // Live status is public Twitch data; never consult member profiles here,
+      // so the response cannot reveal which accounts are linked.
+      const linked = requested;
       if (linked.length === 0) return json({ live: [] });
       const qs = linked.map((l) => `user_login=${encodeURIComponent(l)}`).join("&");
       const streamsRes = await twitchGet(`/streams?${qs}`, {});

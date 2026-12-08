@@ -91,7 +91,10 @@ Deno.serve(async (req) => {
       .select('id,user_id,content')
       .eq('id', post.reply_to)
       .maybeSingle()
-    if (parent && parent.user_id !== post.user_id) {
+    // Only fresh replies notify, and at most one reply email per replier and
+    // recipient per day (enforced by the idempotency key below).
+    const isFresh = Date.now() - new Date(post.created_at).getTime() < 10 * 60 * 1000
+    if (parent && parent.user_id !== post.user_id && isFresh) {
       const parentEmail = await emailOf(parent.user_id)
       if (parentEmail) {
         const parentProfile = await profileOf(parent.user_id)
@@ -101,7 +104,7 @@ Deno.serve(async (req) => {
           reply: post.content,
           originalContent: parent.content,
           postUrl: `${SITE_BASE}/posts`,
-        }, `post-reply-${post.id}`)
+        }, `post-reply-${post.user_id}-${parent.user_id}-${new Date().toISOString().slice(0, 10)}`)
       }
     }
   }
