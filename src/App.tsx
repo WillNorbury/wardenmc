@@ -73,6 +73,8 @@ import StatusIncident from "./pages/StatusIncident.tsx";
 import StatusUnsubscribe from "./pages/StatusUnsubscribe.tsx";
 import GameModeDetail from "./pages/GameModeDetail.tsx";
 import SkywarsSMP from "./pages/SkywarsSMP";
+import Gamemode from "./pages/Gamemode";
+import Connect from "./pages/Connect";
 import SkywarsDiscord from "./pages/SkywarsDiscord";
 import Team from "./pages/Team";
 import Servers from "./pages/Servers.tsx";
@@ -161,6 +163,11 @@ const Shell = () => {
 
               <Route path="/apply" element={<Apply />} />
               <Route path="/apply/:slug" element={<Apply />} />
+              <Route path="/4dupe" element={<Gamemode slug="4dupe" />} />
+              <Route path="/lifesteal" element={<Gamemode slug="lifesteal" />} />
+              <Route path="/roxxmc" element={<Gamemode slug="roxxmc" />} />
+              <Route path="/eclipsesmp" element={<Gamemode slug="eclipsesmp" />} />
+              <Route path="/connect" element={<Connect />} />
               <Route path="/skywarssmp" element={<SkywarsSMP />} />
               <Route path="/skywarssmp/apply" element={<SkywarsSMPApply />} />
               <Route path="/skywarssmp/discord" element={<SkywarsDiscord />} />
