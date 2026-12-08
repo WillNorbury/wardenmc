@@ -27,7 +27,7 @@ type Review = {
 };
 
 const authorPath = (r: Review) =>
-  `/user/${toUserSlug(r.author_mc_username) ?? toUserSlug(r.author_name) ?? r.author_ref}`;
+  `/@${toUserSlug(r.author_mc_username) ?? toUserSlug(r.author_name) ?? r.author_ref}`;
 
 const Stars = ({
   value,

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import Navbar from "@/components/site/Navbar";
+import NotFound from "./NotFound";
 import Footer from "@/components/site/Footer";
 import { VerifiedBadge } from "@/components/site/VerifiedBadge";
 import AffiliatesCard from "@/components/site/AffiliatesCard";
@@ -120,7 +121,9 @@ const timeAgo = (iso: string | null) => {
 };
 
 const UserProfile = () => {
-  const { slug, tab } = useParams<{ slug: string; tab?: string }>();
+  const { handle, tab } = useParams<{ handle: string; tab?: string }>();
+  const isHandle = !!handle && handle.startsWith("@") && handle.length > 1;
+  const slug = isHandle ? handle.slice(1) : undefined;
   const validTabs = ["posts", "projects", "stats", "affiliates", "organizations"];
   const activeTab = tab && validTabs.includes(tab) ? tab : "posts";
   const { user } = useAuth();
@@ -210,7 +213,7 @@ const UserProfile = () => {
       }
       const canonicalSlug = userProfileSlug(p);
       if (canonicalSlug !== slug.trim().toLowerCase()) {
-        navigate(`/user/${canonicalSlug}`, { replace: true });
+        navigate(`/@${canonicalSlug}`, { replace: true });
       }
       document.title = `${p.display_name ?? "Player"} — Warden Network`;
 
@@ -700,14 +703,14 @@ const UserProfile = () => {
             <div className="flex items-center gap-x-5 gap-y-1 flex-wrap mt-3 text-sm">
               <span><strong className="text-foreground">{followingCount}</strong> <span className="text-muted-foreground">Following</span></span>
               <span><strong className="text-foreground">{followerCount}</strong> <span className="text-muted-foreground">Followers</span></span>
-              <Link to={`/user/${slug}/affiliates`} className="hover:underline"><strong className="text-foreground">{affiliateCount}</strong> <span className="text-muted-foreground">Affiliates</span></Link>
+              <Link to={`/@${slug}/affiliates`} className="hover:underline"><strong className="text-foreground">{affiliateCount}</strong> <span className="text-muted-foreground">Affiliates</span></Link>
             </div>
           </div>
         </div>
 
         <Tabs
           value={activeTab}
-          onValueChange={(v) => navigate(v === "posts" ? `/user/${slug}` : `/user/${slug}/${v}`)}
+          onValueChange={(v) => navigate(v === "posts" ? `/@${slug}` : `/@${slug}/${v}`)}
           className="mt-5"
         >
           <TabsList className="w-full justify-start overflow-x-auto rounded-none border-b border-border bg-transparent p-0 h-auto">
@@ -903,4 +906,11 @@ const UserProfile = () => {
   );
 };
 
-export default UserProfile;
+// Single-segment paths that don't start with "@" aren't profiles.
+const UserProfileRoute = () => {
+  const { handle } = useParams<{ handle: string }>();
+  if (!handle?.startsWith("@") || handle.length < 2) return <NotFound />;
+  return <UserProfile />;
+};
+
+export default UserProfileRoute;

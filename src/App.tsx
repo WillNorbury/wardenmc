@@ -42,6 +42,13 @@ import PluginDetail from "./pages/PluginDetail.tsx";
 import PluginSettings from "./pages/PluginSettings.tsx";
 import PluginManifest from "./pages/PluginManifest.tsx";
 import NotFound from "./pages/NotFound.tsx";
+import { useParams } from "react-router-dom";
+
+// Old /user/:slug links keep working by forwarding to /@slug.
+const LegacyUserRedirect = () => {
+  const { slug, tab } = useParams();
+  return <Navigate to={`/@${slug}${tab ? `/${tab}` : ""}`} replace />;
+};
 import ApplicationStatus from "./pages/ApplicationStatus.tsx";
 import Apply from "./pages/Apply.tsx";
 import SkywarsSMPApply from "./pages/SkywarsSMPApply.tsx";
@@ -136,8 +143,11 @@ const Shell = () => {
               <Route path="/organization/:slug/settings" element={<OrganizationSettings />} />
               <Route path="/org/:slug" element={<Organization />} />
               <Route path="/org/:slug/settings" element={<OrganizationSettings />} />
-              <Route path="/@:slug" element={<UserProfile />} />
-              <Route path="/@:slug/:tab" element={<UserProfile />} />
+              {/* Profiles live at /@name; the router can't match "@" inside a segment, so UserProfile checks it. */}
+              <Route path="/:handle" element={<UserProfile />} />
+              <Route path="/:handle/:tab" element={<UserProfile />} />
+              <Route path="/user/:slug" element={<LegacyUserRedirect />} />
+              <Route path="/user/:slug/:tab" element={<LegacyUserRedirect />} />
 
               <Route path="/plugins" element={<Plugins />} />
               <Route path="/plugins/categories" element={<PluginCategories />} />

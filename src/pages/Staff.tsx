@@ -173,7 +173,7 @@ const Staff = () => {
                                 </div>
                               </Link>
                               <Link
-                                to={`/user/${slug}/affiliates`}
+                                to={`/@${slug}/affiliates`}
                                 className="mt-3 inline-block text-sm text-muted-foreground hover:underline"
                               >
                                 <strong className="text-foreground">{m.affiliate_count}</strong> Affiliate

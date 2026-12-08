@@ -20,7 +20,7 @@ export const toUserSlug = (value: string | null | undefined) => {
 export const userProfileSlug = (profile: UserSlugProfile) =>
   toUserSlug(profile.mc_username) ?? toUserSlug(profile.display_name) ?? profile.id.slice(0, 8).toLowerCase();
 
-export const userProfilePath = (profile: UserSlugProfile) => `/user/${userProfileSlug(profile)}`;
+export const userProfilePath = (profile: UserSlugProfile) => `/@${userProfileSlug(profile)}`;
 
 export const matchesUserSlug = (profile: UserSlugProfile, slug: string) => {
   const normalized = toUserSlug(slug);

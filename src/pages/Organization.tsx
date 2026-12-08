@@ -56,7 +56,7 @@ export default function Organization() {
         </header>
         {error && <p role="alert" className="mt-4 text-destructive">{error}</p>}
         <section className="py-8"><h2 className="font-display text-2xl font-bold mb-4">Plugins</h2>{plugins.length ? <div className="grid gap-3 sm:grid-cols-2">{plugins.map(p => <Link className="rounded-lg border border-border p-4 hover:border-primary" key={p.id} to={`/plugin/${p.slug || p.id}`}>{p.name}</Link>)}</div> : <p className="text-muted-foreground">No published plugins yet.</p>}</section>
-        <section className="border-t border-border pt-8"><h2 className="font-display text-2xl font-bold mb-4">Members</h2><ul className="divide-y divide-border">{members.map(m => <li key={m.user_id} className="flex items-center justify-between gap-3 py-3"><Link className="break-words hover:text-primary" to={`/user/${m.user_id}`}>{m.name}</Link><Badge variant="secondary" className="capitalize">{m.role}</Badge></li>)}</ul></section>
+        <section className="border-t border-border pt-8"><h2 className="font-display text-2xl font-bold mb-4">Members</h2><ul className="divide-y divide-border">{members.map(m => <li key={m.user_id} className="flex items-center justify-between gap-3 py-3"><Link className="break-words hover:text-primary" to={`/@${m.user_id}`}>{m.name}</Link><Badge variant="secondary" className="capitalize">{m.role}</Badge></li>)}</ul></section>
       </>}
     </main><Footer /></div>;
 }
