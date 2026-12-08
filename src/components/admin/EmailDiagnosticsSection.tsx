@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { AlertTriangle, CheckCircle2, Loader2, RefreshCw, ShieldCheck, XCircle } from "lucide-react";
+import { edgeFunctionError } from "@/lib/edge-function-error";
 
 type Candidate = {
   input: string;
@@ -85,7 +86,12 @@ export const EmailDiagnosticsSection = () => {
         },
       });
       if (error || !res?.ok) {
-        setTestResult({ ok: false, msg: res?.error || error?.message || "Send failed" });
+        setTestResult({
+          ok: false,
+          msg: error
+            ? await edgeFunctionError(error, "Send failed")
+            : res?.error || "Send failed",
+        });
       } else {
         setTestResult({
           ok: true,

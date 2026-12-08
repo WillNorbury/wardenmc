@@ -23,6 +23,35 @@ const formatFrom = (email: string, displayName: string | null) => {
   return `${safeDn} <${e}>`
 }
 
+// The email service's own reason (for example a rate limit) lives in the
+// response body; the thrown error's message is only a generic status line.
+const describeInvokeError = async (error: any): Promise<string> => {
+  const context = error?.context
+  if (context instanceof Response) {
+    try {
+      const body = await context.json()
+      const reason = body?.error ?? body?.reason ?? body?.message
+      if (typeof reason === 'string' && reason.trim()) return reason.trim()
+    } catch (_) { /* the body was not JSON */ }
+  }
+  return typeof error?.message === 'string' && error.message.trim() ? error.message : 'Send failed'
+}
+
+// Addresses of confirmed site accounts. Direct sends and BCC copies may only
+// target these, so the app never mails an outsider from the brand's domain.
+const listConfirmedAccountEmails = async (admin: any): Promise<Set<string>> => {
+  const known = new Set<string>()
+  let page = 1
+  while (true) {
+    const { data, error } = await admin.auth.admin.listUsers({ page, perPage: 1000 })
+    if (error) throw new Error(String(error.message ?? 'Could not load site accounts'))
+    const users = data?.users ?? []
+    for (const u of users) if (u.email && u.email_confirmed_at) known.add(String(u.email).toLowerCase())
+    if (users.length < 1000 || ++page > 50) break
+  }
+  return known
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders })
 
@@ -130,8 +159,14 @@ Deno.serve(async (req) => {
       if (!testEmail) return json({ ok: false, error: 'testEmail required for test category' }, 400)
       const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
       if (!emailRe.test(testEmail)) return json({ ok: false, error: 'invalid testEmail' }, 400)
-      if (testEmail !== (userData.user.email ?? '').trim().toLowerCase())
-        return json({ ok: false, error: 'Test emails can only be sent to your own address' }, 403)
+      let accounts: Set<string>
+      try {
+        accounts = await listConfirmedAccountEmails(admin)
+      } catch (e) {
+        return json({ ok: false, error: (e as Error).message }, 500)
+      }
+      if (!accounts.has(testEmail))
+        return json({ ok: false, error: `That address is not a confirmed site account: ${testEmail}` }, 400)
       list = [testEmail]
     } else if (category === 'owners' || category === 'admins') {
       const targetRoles = category === 'owners' ? ['owner'] : ['admin', 'owner']
@@ -180,14 +215,11 @@ Deno.serve(async (req) => {
 
     // BCC recipients get their own hidden copy — restricted to confirmed site accounts
     if (bccList.length > 0) {
-      const known = new Set<string>()
-      let page = 1
-      while (true) {
-        const { data, error } = await admin.auth.admin.listUsers({ page, perPage: 1000 })
-        if (error) return json({ ok: false, error: 'Could not verify BCC recipients' }, 500)
-        const users = data?.users ?? []
-        for (const u of users) if (u.email && u.email_confirmed_at) known.add(u.email.toLowerCase())
-        if (users.length < 1000 || ++page > 50) break
+      let known: Set<string>
+      try {
+        known = await listConfirmedAccountEmails(admin)
+      } catch (_) {
+        return json({ ok: false, error: 'Could not verify BCC recipients' }, 500)
       }
       const unknown = bccList.find((e) => !known.has(e))
       if (unknown) return json({ ok: false, error: `BCC address is not a registered account: ${unknown}` }, 400)
@@ -237,7 +269,7 @@ Deno.serve(async (req) => {
             },
           },
         })
-        if (error) errors.push(`${email}: ${error.message}`)
+        if (error) errors.push(`${email}: ${await describeInvokeError(error)}`)
         else queued += 1
       } catch (e) {
         errors.push(`${email}: ${(e as Error).message}`)

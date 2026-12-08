@@ -10,6 +10,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Loader2, Mail, Send, ShieldAlert, History, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
+import { edgeFunctionError } from "@/lib/edge-function-error";
 import {
   AllowedFromAddressesAdminSection,
   formatFromAddress,
@@ -118,7 +119,9 @@ export const SendEmailAdminSection = ({ isOwner }: { isOwner: boolean }) => {
     setSending(false);
 
     if (error || !data?.ok) {
-      const msg = (data as any)?.error || error?.message || "Failed to send";
+      const msg = error
+        ? await edgeFunctionError(error, "Failed to send")
+        : (data as any)?.error || "Failed to send";
       setResult({ ok: false, msg });
       toast.error(
         category === "test" ? `Failed to send to ${testEmail}` : "Failed to send email",
@@ -134,14 +137,21 @@ export const SendEmailAdminSection = ({ isOwner }: { isOwner: boolean }) => {
         setResult({ ok: true, msg });
         toast.success(msg, { description: `Subject: ${subject.trim()}` });
       } else {
-        const msg = `${testEmail} is suppressed or could not be queued`;
+        const reason = Array.isArray(data?.errors) && data.errors.length ? String(data.errors[0]) : "";
+        const msg = reason || `${testEmail} is suppressed or could not be queued`;
         setResult({ ok: false, msg });
         toast.error("Email not sent", { description: msg });
       }
     } else {
-      const ok = `Queued ${queuedN}/${totalN} (${data.category})`;
-      setResult({ ok: true, msg: ok });
-      toast.success(ok);
+      const firstError = Array.isArray(data?.errors) && data.errors.length ? String(data.errors[0]) : "";
+      if (queuedN === 0 && firstError) {
+        setResult({ ok: false, msg: firstError });
+        toast.error("Email not sent", { description: firstError });
+      } else {
+        const ok = `Queued ${queuedN}/${totalN} (${data.category})`;
+        setResult({ ok: true, msg: ok });
+        toast.success(ok);
+      }
     }
     loadLogs();
   };
@@ -190,7 +200,7 @@ export const SendEmailAdminSection = ({ isOwner }: { isOwner: boolean }) => {
           <div className="space-y-2">
             <Label>Recipient email</Label>
             <Input type="email" value={testEmail} onChange={(e) => setTestEmail(e.target.value)} placeholder="person@example.com" />
-            <p className="text-xs text-muted-foreground">Sends a normal email to this one address — not flagged as a test.</p>
+            <p className="text-xs text-muted-foreground">Sends a normal email to this one address — not flagged as a test. The address must belong to a confirmed site account.</p>
           </div>
         )}
 

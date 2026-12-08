@@ -1,2 +1,4 @@
 # Broadcast and draft rules
 - Gmail draft mode uses the existing exact-owner email RPC guard and the confirmed-account/suppression filters; return recipients without sending or adding a sent audit record, because recipient export is private and opening a draft is not delivery.
+- Direct (single-recipient) sends and BCC copies may only target confirmed site accounts through the one shared account lookup, because the app must never mail an outsider from the brand's domain.
+- Report a failed send with the email service's own reason from the response body, never the generic status line, so the sender can tell a rate limit from a bad address.
