@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { Input } from "@/components/ui/input";
+import wardenLogo from "@/assets/warden-network-icon.png";
 import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { Button } from "@/components/ui/button";
@@ -13,7 +15,15 @@ import { changelogSlug } from "@/lib/changelog-slug";
 import { userProfilePath } from "@/lib/userSlug";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
+  ArrowDown,
   ArrowRight,
+  Gavel,
+  LifeBuoy,
+  MessageSquare,
+  Newspaper,
+  Search,
+  ShoppingBag,
+  Swords,
   BookOpen,
   ClipboardList,
   Download,
@@ -26,14 +36,22 @@ import {
 } from "lucide-react";
 import DiscordMark from "@/components/site/DiscordMark";
 
-const TILES = [
-  { to: "/plugins", icon: Package, title: "Plugins", text: "Browse and download community plugins.", big: true },
-  { to: "/posts", icon: MessageCircle, title: "Posts", text: "See what members are sharing." },
-  { to: "/staff", icon: Shield, title: "Staff", text: "Meet the team behind WardenMC." },
-  { to: "/rules", icon: BookOpen, title: "Rules", text: "How we keep things fair." },
-  { to: "/faq", icon: HelpCircle, title: "FAQ", text: "Quick answers to common questions." },
-  { to: "/discord", icon: DiscordMark, title: "Discord", text: "Join the conversation." },
-  { to: "/yapin", icon: MessageCircle, title: "Yapin", text: "Join the Yapin conversation." },
+const EXPLORE = [
+  { to: "/plugins", icon: Package, title: "Plugins", text: "Browse and download community plugins." },
+  { to: "/skywarssmp", icon: Swords, title: "SkywarsSMP", text: "Our survival multiplayer world." },
+  { to: "/store", icon: ShoppingBag, title: "Store", text: "Ranks and perks for the server." },
+  { to: "/forums", icon: MessageSquare, title: "Forums", text: "Discussions, guides and help." },
+];
+
+const COMMUNITY = [
+  { to: "/discord", icon: DiscordMark, title: "Discord" },
+  { to: "/changelog", icon: Newspaper, title: "Server updates" },
+  { to: "/staff", icon: Shield, title: "Staff" },
+  { to: "/rules", icon: BookOpen, title: "Rules" },
+  { to: "/posts", icon: MessageCircle, title: "Posts" },
+  { to: "/faq", icon: HelpCircle, title: "FAQ" },
+  { to: "/support", icon: LifeBuoy, title: "Support" },
+  { to: "/punishments", icon: Gavel, title: "Punishments" },
 ];
 
 type Plugin = { id: string; name: string; slug: string | null; short_id: string; description: string | null };
@@ -70,6 +88,8 @@ const Index = () => {
   const [members, setMembers] = useState<Member[]>([]);
   const [counts, setCounts] = useState({ plugins: 0, members: 0, posts: 0, downloads: 0 });
   const [loading, setLoading] = useState(true);
+  const [playerQuery, setPlayerQuery] = useState("");
+  const navigate = useNavigate();
 
   useEffect(() => {
     document.title = "WardenMC — Minecraft Community & Plugin Directory";
@@ -138,69 +158,109 @@ const Index = () => {
     <div className="flex min-h-screen flex-col">
       <Navbar />
       <main className="flex-1">
-        <section className="aurora relative overflow-hidden pt-40 pb-28">
-          <div className="container max-w-[1400px]">
-            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.3em] text-accent">
-              Minecraft · Plugins · Community
-            </p>
-            <h1 className="font-display text-[clamp(4.5rem,13vw,11rem)] leading-[0.85] tracking-wide">
-              GUARD THE
-              <br />
-              <span className="text-gradient">REALM.</span>
-            </h1>
-            <p className="mt-6 max-w-xl text-lg text-muted-foreground md:text-xl">
-              WardenMC is home to a Minecraft community, a growing plugin directory and the people who build it.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button asChild size="lg" className="rounded-full px-8 text-base glow">
-                <Link to="/plugins">
-                  Explore plugins <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
-              <Button asChild size="lg" variant="outline" className="rounded-full px-8 text-base">
-                <Link to="/discord">
-                  <DiscordMark className="mr-2 h-5 w-5" /> Join Discord
-                </Link>
-              </Button>
-            </div>
-          </div>
-        </section>
-
-        <section className="container max-w-[1400px]">
-          <div className="grid auto-rows-[180px] gap-4 md:grid-cols-4">
-            {TILES.map((t) => (
-              <Link
-                key={t.to}
-                to={t.to}
-                className={`glass group flex flex-col justify-between rounded-2xl p-6 transition-all hover:-translate-y-1 hover:border-primary/50 ${
-                  t.big ? "md:col-span-2" : ""
-                }`}
-              >
-                <t.icon className="h-7 w-7 text-primary transition-colors group-hover:text-accent" />
+        {/* Hero — server identity and join card */}
+        <section className="aurora relative overflow-hidden border-b border-border/60 pt-32 pb-14">
+          <div className="container grid max-w-[1400px] items-center gap-10 lg:grid-cols-2">
+            <div>
+              <div className="flex items-center gap-4">
+                <img src={wardenLogo} alt="WardenMC logo" className="h-20 w-20 drop-shadow-[0_0_24px_hsl(var(--primary)/0.45)] md:h-24 md:w-24" />
                 <div>
-                  <h2 className="font-display text-4xl tracking-wide">{t.title}</h2>
-                  <p className="text-muted-foreground">{t.text}</p>
+                  <h1 className="font-display text-6xl leading-none tracking-wide md:text-7xl">WARDENMC</h1>
+                  <p className="mt-1 text-sm text-muted-foreground">Minecraft · Plugins · Community</p>
                 </div>
-              </Link>
-            ))}
+              </div>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <Button asChild size="lg" className="px-7 glow">
+                  <Link to="/status">
+                    Join server <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+                <Button asChild size="lg" variant="ghost">
+                  <a href="#explore">
+                    Explore <ArrowDown className="ml-2 h-4 w-4" />
+                  </a>
+                </Button>
+              </div>
+            </div>
+            <div>
+              <ServerStatusWidget compact />
+              <p className="mt-3 text-sm text-muted-foreground">Free to join. No mods or whitelist required.</p>
+            </div>
           </div>
         </section>
 
-        {/* Live server + stats */}
-        <section className="container mt-20 max-w-[1400px]">
-          <div className="grid gap-4 lg:grid-cols-3">
-            <ServerStatusWidget className="lg:col-span-1" />
-            <div className="grid grid-cols-2 gap-4 lg:col-span-2">
-              {stats.map((s) => (
-                <div key={s.label} className="glass flex flex-col justify-center rounded-2xl p-6">
-                  <s.icon className="mb-3 h-6 w-6 text-primary" />
-                  <p className="font-display text-4xl tracking-wide md:text-5xl">
-                    {loading ? "—" : <AnimatedCounter to={s.value} />}
-                  </p>
-                  <p className="text-sm uppercase tracking-widest text-muted-foreground">{s.label}</p>
-                </div>
-              ))}
+        {/* Explore + community */}
+        <section id="explore" className="container mt-16 max-w-[1400px] scroll-mt-28">
+          <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+            <div>
+              <div className="mb-4 flex items-end justify-between">
+                <h2 className="font-display text-4xl tracking-wide">EXPLORE</h2>
+                <Link to="/status" className="text-sm text-muted-foreground hover:text-foreground">
+                  Server status <ArrowRight className="ml-1 inline h-3.5 w-3.5" />
+                </Link>
+              </div>
+              <div className="divide-y divide-border/60 border-y border-border/60">
+                {EXPLORE.map((t) => (
+                  <Link key={t.to} to={t.to} className="group flex items-center gap-5 px-2 py-5 transition-colors hover:bg-primary/5">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                      <t.icon className="h-6 w-6 text-primary" />
+                    </span>
+                    <span className="flex-1">
+                      <span className="block font-display text-2xl tracking-wide">{t.title}</span>
+                      <span className="text-sm text-muted-foreground">{t.text}</span>
+                    </span>
+                    <ArrowRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-foreground" />
+                  </Link>
+                ))}
+              </div>
             </div>
+            <div>
+              <h2 className="mb-5 font-display text-4xl tracking-wide">COMMUNITY</h2>
+              <div className="grid grid-cols-2 gap-x-6 gap-y-4">
+                {COMMUNITY.map((t) => (
+                  <Link key={t.to} to={t.to} className="flex items-center gap-2.5 text-sm text-muted-foreground transition-colors hover:text-foreground">
+                    <t.icon className="h-4 w-4" /> {t.title}
+                  </Link>
+                ))}
+              </div>
+              <h2 className="mb-4 mt-12 font-display text-4xl tracking-wide">FIND A PLAYER</h2>
+              <form
+                className="flex gap-2"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const name = playerQuery.trim();
+                  if (name) navigate(`/@${encodeURIComponent(name)}`);
+                }}
+              >
+                <div className="relative flex-1">
+                  <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                  <Input
+                    value={playerQuery}
+                    onChange={(e) => setPlayerQuery(e.target.value)}
+                    placeholder="Minecraft username..."
+                    aria-label="Minecraft username"
+                    className="pl-9"
+                    maxLength={32}
+                  />
+                </div>
+                <Button type="submit">Search</Button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        {/* Stats */}
+        <section className="container mt-20 max-w-[1400px]">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+            {stats.map((s) => (
+              <div key={s.label} className="glass flex flex-col justify-center rounded-2xl p-6">
+                <s.icon className="mb-3 h-6 w-6 text-primary" />
+                <p className="font-display text-4xl tracking-wide md:text-5xl">
+                  {loading ? "—" : <AnimatedCounter to={s.value} />}
+                </p>
+                <p className="text-sm uppercase tracking-widest text-muted-foreground">{s.label}</p>
+              </div>
+            ))}
           </div>
         </section>
 
