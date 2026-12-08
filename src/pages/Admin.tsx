@@ -71,6 +71,7 @@ import { StatCard } from "@/components/admin/StatCard";
 import { CustomRolesManager, type CustomRole } from "@/components/admin/CustomRolesManager";
 import { ALL_ROLES, roleLabel, isStaffRole, type AppRole } from "@/lib/roles";
 import { usePermissions } from "@/lib/usePermissions";
+import { canManageMemberVerification, saveAdminMemberProfile } from "@/lib/member-verification";
 import { FeaturesTab } from "@/components/admin/FeaturesTab";
 import { RulesTab } from "@/components/admin/RulesTab";
 import { NewsAnnouncementsTab } from "@/pages/AdminNews";
@@ -127,7 +128,7 @@ import { AdminSkriptsSection } from "@/components/admin/AdminSkriptsSection";
 import { DiscordConfigSection } from "@/components/admin/DiscordConfigSection";
 import { LiveAnnouncementDraftSection } from "@/components/admin/LiveAnnouncementDraftSection";
 
-type Profile = { id: string; display_name: string | null; mc_username: string | null; created_at: string };
+type Profile = { id: string; display_name: string | null; mc_username: string | null; created_at: string; verified?: boolean };
 type RoleRow = { id: string; user_id: string; role: AppRole };
 type News = {
   id: string;
@@ -514,6 +515,8 @@ const DashboardSection = ({ onNavigate }: { onNavigate: (s: AdminSection) => voi
 };
 
 const UsersTab = () => {
+  const { roles: currentRoles } = usePermissions();
+  const canVerify = canManageMemberVerification(currentRoles);
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [roles, setRoles] = useState<RoleRow[]>([]);
   const [creating, setCreating] = useState(false);
@@ -528,7 +531,7 @@ const UsersTab = () => {
   const [search, setSearch] = useState("");
   const [staffOnly, setStaffOnly] = useState(false);
   const [editing, setEditing] = useState<Profile | null>(null);
-  const [editForm, setEditForm] = useState({ display_name: "", mc_username: "", email: "" });
+  const [editForm, setEditForm] = useState({ display_name: "", mc_username: "", email: "", verified: false });
   const [originalEmail, setOriginalEmail] = useState("");
   const [loadingEmail, setLoadingEmail] = useState(false);
   const [savingEdit, setSavingEdit] = useState(false);
@@ -536,7 +539,7 @@ const UsersTab = () => {
 
   const openEdit = async (p: Profile) => {
     setEditing(p);
-    setEditForm({ display_name: p.display_name ?? "", mc_username: p.mc_username ?? "", email: "" });
+    setEditForm({ display_name: p.display_name ?? "", mc_username: p.mc_username ?? "", email: "", verified: p.verified ?? false });
     setOriginalEmail("");
     setLoadingEmail(true);
     try {
@@ -558,16 +561,11 @@ const UsersTab = () => {
   const saveEdit = async () => {
     if (!editing) return;
     setSavingEdit(true);
-    const { error } = await supabase
-      .from("profiles")
-      .update({
-        display_name: editForm.display_name.trim() || null,
-        mc_username: editForm.mc_username.trim() || null,
-      })
-      .eq("id", editing.id);
-    if (error) {
+    try {
+      await saveAdminMemberProfile(editing.id, editForm, canVerify);
+    } catch (error) {
       setSavingEdit(false);
-      toast.error(error.message);
+      toast.error(error instanceof Error ? error.message : "Failed to update profile");
       return;
     }
     const newEmail = editForm.email.trim().toLowerCase();
@@ -594,7 +592,7 @@ const UsersTab = () => {
     const [{ data: p }, { data: r }] = await Promise.all([
       supabase
         .from("profiles")
-        .select("id, display_name, mc_username, created_at")
+        .select("id, display_name, mc_username, created_at, verified")
         .order("created_at", { ascending: false }),
       supabase.from("user_roles").select("id, user_id, role"),
     ]);
@@ -818,9 +816,26 @@ const UsersTab = () => {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Edit member</DialogTitle>
-            <DialogDescription>Update profile details or the account email.</DialogDescription>
+            <DialogDescription>Update profile details, verification or the account email.</DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
+            {canVerify && (
+              <div className="flex items-center justify-between gap-4 border-b border-border pb-3">
+                <div className="min-w-0 space-y-1">
+                  <Label htmlFor="member-verified">Verified account</Label>
+                  <p id="member-verified-description" className="text-xs text-muted-foreground">
+                    Manual verification for this member or business. Staff, media and accounts with 1,000+ followers may still have an automatic checkmark.
+                  </p>
+                </div>
+                <Switch
+                  id="member-verified"
+                  aria-describedby="member-verified-description"
+                  checked={editForm.verified}
+                  onCheckedChange={(verified) => setEditForm((form) => ({ ...form, verified }))}
+                  disabled={savingEdit}
+                />
+              </div>
+            )}
             <div>
               <Label>Display Name</Label>
               <Input
