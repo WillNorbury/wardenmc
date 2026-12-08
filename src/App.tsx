@@ -98,7 +98,7 @@ const AdminTabRedirect = () => {
 const Shell = () => {
   const { pathname } = useLocation();
   // The Admin console has its own navigation sidebar — hide the site sidebar there.
-  const isBlankPage = ["/famous-streamers", "/hall-of-fame", "/creator-hub"].includes(pathname);
+  const isBlankPage = ["/hall-of-fame", "/creator-hub"].includes(pathname);
   const hideSidebar = pathname.startsWith("/admin") || isBlankPage;
   return (
     <MaintenanceGate>
