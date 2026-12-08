@@ -177,7 +177,7 @@ const Index = () => {
                 </Button>
                 <Button asChild size="lg" variant="ghost">
                   <a href="#explore">
-                    Explore <ArrowDown className="ml-2 h-4 w-4" />
+                    Gamemodes <ArrowDown className="ml-2 h-4 w-4" />
                   </a>
                 </Button>
               </div>
@@ -194,7 +194,7 @@ const Index = () => {
           <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
             <div>
               <div className="mb-4 flex items-end justify-between">
-                <h2 className="font-display text-4xl tracking-wide">EXPLORE</h2>
+                <h2 className="font-display text-4xl tracking-wide">GAMEMODES</h2>
                 <Link to="/status" className="text-sm text-muted-foreground hover:text-foreground">
                   Server status <ArrowRight className="ml-1 inline h-3.5 w-3.5" />
                 </Link>
