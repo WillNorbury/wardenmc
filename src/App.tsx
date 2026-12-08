@@ -71,6 +71,7 @@ import Punishments from "./pages/Punishments";
 import Status from "./pages/Status.tsx";
 import StatusIncident from "./pages/StatusIncident.tsx";
 import StatusUnsubscribe from "./pages/StatusUnsubscribe.tsx";
+import EmailSubscription from "./pages/EmailSubscription.tsx";
 import GameModeDetail from "./pages/GameModeDetail.tsx";
 import SkywarsSMP from "./pages/SkywarsSMP";
 import Gamemode from "./pages/Gamemode";
@@ -204,6 +205,8 @@ const Shell = () => {
               <Route path="/clips" element={<Clips />} />
               <Route path="/status" element={<Status />} />
               <Route path="/status/unsubscribe" element={<StatusUnsubscribe />} />
+              <Route path="/subscribe" element={<EmailSubscription mode="subscribe" />} />
+              <Route path="/unsubscribe" element={<EmailSubscription mode="unsubscribe" />} />
               <Route path="/status/:number" element={<StatusIncident />} />
               <Route path="/gamemodes" element={<GameModes />} />
               <Route path="/gamemodes/:slug" element={<GameModeDetail />} />

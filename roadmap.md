@@ -5,6 +5,8 @@
 - [x] Fix selected private staff-status lookup finding: applied scoped function; real staff self-check passes, ordinary-member and anonymous denial integration tests pass, build OK; marked only that finding fixed. Temporary roles removed. Changelog 99fa2def-c882-422f-87cc-944773ca25b2 delivered to Discord.
 - [x] Two plugin-page external download findings fixed: outside links now need visitor confirmation showing the destination site. The related server finding (external link returned by the file lookup) stays open.
 - [ ] Post changelog 73e7a496-9c0a-44d3-bfd6-15a2d72a04e7 to Discord and email — both senders refused without a staff session this turn.
+- [x] Rebuilt /subscribe and /unsubscribe pages (signed-in, one click; sitemap updated). Signed-out view verified in browser; signed-in click not exercised (device verification).
+- [ ] Post the subscribe-pages changelog entry to Discord and email — needs a staff session.
 - [ ] Make the ~20 remaining screens show the real server error reason instead of the vague one.
 - [ ] Fix selected arbitrary admin-email finding — awaiting approval to make custom emails to arbitrary recipients owner-only, retaining automatic transactional notifications.
 - [ ] Confirm privacy-fix changelog 99fa2def-c882-422f-87cc-944773ca25b2 email delivery — notification timed out; do not resend without checking delivery.

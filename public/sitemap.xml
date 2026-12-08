@@ -41,6 +41,16 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://warden.rip/subscribe</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://warden.rip/unsubscribe</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://warden.rip/partners</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -159,30 +169,5 @@
     <loc>https://warden.rip/status</loc>
     <changefreq>hourly</changefreq>
     <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://warden.rip/4dupe</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://warden.rip/lifesteal</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://warden.rip/roxxmc</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://warden.rip/eclipsesmp</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://warden.rip/connect</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
 </urlset>

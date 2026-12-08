@@ -23,6 +23,8 @@ export const entries: SitemapEntry[] = [
   { path: "/gamemodes", changefreq: "weekly", priority: "0.8" },
   { path: "/servers", changefreq: "daily", priority: "0.8" },
   { path: "/posts", changefreq: "daily", priority: "0.7" },
+  { path: "/subscribe", changefreq: "yearly", priority: "0.3" },
+  { path: "/unsubscribe", changefreq: "yearly", priority: "0.3" },
   { path: "/partners", changefreq: "weekly", priority: "0.7" },
   { path: "/staff", changefreq: "monthly", priority: "0.6" },
   { path: "/users", changefreq: "daily", priority: "0.5" },

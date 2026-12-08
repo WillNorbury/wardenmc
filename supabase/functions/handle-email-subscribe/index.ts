@@ -55,6 +55,7 @@ Deno.serve(async (req) => {
 
   const prefs = {
     ...(profile?.preferences as Record<string, unknown> | null ?? {}),
+    email_subscribed: true,
     notify_news: true,
     notify_updates: true,
     notify_tickets: true,
