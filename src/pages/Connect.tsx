@@ -4,7 +4,7 @@ import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { SEO } from "@/components/site/SEO";
 import { IpCopyButton, PageHero } from "@/components/site/ui-kit";
-import { GAMEMODES } from "@/lib/gamemodes";
+import { GAMEMODES } from "@/lib/network-servers";
 
 const Connect = () => (
   <div className="min-h-screen flex flex-col bg-background">

@@ -5,7 +5,7 @@ import Footer from "@/components/site/Footer";
 import { SEO } from "@/components/site/SEO";
 import { Button } from "@/components/ui/button";
 import { IpCopyButton, PageHero } from "@/components/site/ui-kit";
-import { getGamemode } from "@/lib/gamemodes";
+import { getGamemode } from "@/lib/network-servers";
 import NotFound from "./NotFound";
 
 const Gamemode = ({ slug }: { slug: string }) => {
