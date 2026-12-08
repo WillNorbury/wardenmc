@@ -40,10 +40,10 @@ import {
 import DiscordMark from "@/components/site/DiscordMark";
 
 const EXPLORE = [
-  { to: "/status", icon: Swords, title: "Lifesteal", text: "Hearts, clans, and PvP." },
-  { to: "/status", icon: PaintBucket, title: "Skyblock", text: "Islands, farms, and trading." },
-  { to: "/status", icon: Sprout, title: "Survival", text: "Land claims and towns." },
-  { to: "/status", icon: Pickaxe, title: "Prison", text: "Mines, ranks, and pickaxe upgrades." },
+  { to: "/lifesteal", icon: Swords, title: "Lifesteal", text: "Hearts, clans, and PvP." },
+  { to: "/skyblock", icon: PaintBucket, title: "Skyblock", text: "Islands, farms, and trading." },
+  { to: "/survival", icon: Sprout, title: "Survival", text: "Land claims and towns." },
+  { to: "/prison", icon: Pickaxe, title: "Prison", text: "Mines, ranks, and pickaxe upgrades." },
 ];
 
 const COMMUNITY = [
@@ -198,8 +198,8 @@ const Index = () => {
             <div>
               <div className="mb-4 flex items-end justify-between">
                 <h2 className="font-display text-4xl tracking-wide">GAMEMODES</h2>
-                <Link to="/status" className="text-sm text-muted-foreground hover:text-foreground">
-                  Server status <ArrowRight className="ml-1 inline h-3.5 w-3.5" />
+                <Link to="/connect" className="text-sm text-muted-foreground hover:text-foreground">
+                  Server addresses <ArrowRight className="ml-1 inline h-3.5 w-3.5" />
                 </Link>
               </div>
               <div className="divide-y divide-border/60 border-y border-border/60">
