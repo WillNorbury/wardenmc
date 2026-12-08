@@ -103,7 +103,9 @@ const Posts = () => {
         <div className="flex items-end justify-between gap-3 mb-8">
           <div>
             <p className="mb-2 text-sm font-semibold uppercase tracking-[0.3em] text-accent">Community</p>
-            <h1 className="font-display text-7xl leading-none md:text-8xl">THE <span className="text-gradient">FEED</span></h1>
+            <h1 className="font-display text-7xl leading-none md:text-8xl">
+              THE <span className="text-gradient">FEED</span>
+            </h1>
             <p className="text-muted-foreground">What's happening across WardenMC.</p>
           </div>
           <div className="flex items-center gap-2">
@@ -111,7 +113,7 @@ const Posts = () => {
               <RefreshCw className="h-4 w-4" />
             </Button>
             <Button asChild className="rounded-full glow">
-              <Link to="/post">
+              <Link to="/posts/new">
                 <PenSquare className="h-4 w-4 mr-2" /> New post
               </Link>
             </Button>
@@ -121,9 +123,7 @@ const Posts = () => {
         {!user ? (
           <Card className="glass rounded-2xl p-10 text-center">
             <p className="font-semibold mb-1">Sign in to view posts</p>
-            <p className="text-muted-foreground text-sm mb-4">
-              The community feed is only visible to members.
-            </p>
+            <p className="text-muted-foreground text-sm mb-4">The community feed is only visible to members.</p>
             <Button asChild>
               <Link to="/auth">Sign in</Link>
             </Button>
