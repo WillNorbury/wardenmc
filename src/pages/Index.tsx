@@ -24,6 +24,9 @@ import {
   Search,
   ShoppingBag,
   Swords,
+  PaintBucket,
+  Sprout,
+  Pickaxe,
   BookOpen,
   ClipboardList,
   Download,
@@ -37,10 +40,10 @@ import {
 import DiscordMark from "@/components/site/DiscordMark";
 
 const EXPLORE = [
-  { to: "/plugins", icon: Package, title: "Plugins", text: "Browse and download community plugins." },
-  { to: "/skywarssmp", icon: Swords, title: "SkywarsSMP", text: "Our survival multiplayer world." },
-  { to: "/store", icon: ShoppingBag, title: "Store", text: "Ranks and perks for the server." },
-  { to: "/forums", icon: MessageSquare, title: "Forums", text: "Discussions, guides and help." },
+  { to: "/status", icon: Swords, title: "Lifesteal", text: "Hearts, clans, and PvP." },
+  { to: "/status", icon: PaintBucket, title: "Skyblock", text: "Islands, farms, and trading." },
+  { to: "/status", icon: Sprout, title: "Survival", text: "Land claims and towns." },
+  { to: "/status", icon: Pickaxe, title: "Prison", text: "Mines, ranks, and pickaxe upgrades." },
 ];
 
 const COMMUNITY = [
@@ -201,7 +204,7 @@ const Index = () => {
               </div>
               <div className="divide-y divide-border/60 border-y border-border/60">
                 {EXPLORE.map((t) => (
-                  <Link key={t.to} to={t.to} className="group flex items-center gap-5 px-2 py-5 transition-colors hover:bg-primary/5">
+                  <Link key={t.title} to={t.to} className="group flex items-center gap-5 px-2 py-5 transition-colors hover:bg-primary/5">
                     <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/10">
                       <t.icon className="h-6 w-6 text-primary" />
                     </span>
