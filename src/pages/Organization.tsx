@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -45,8 +44,8 @@ export default function Organization() {
     })();
     return () => { active = false; };
   }, [slug]);
-  return <div className="flex min-h-screen flex-col"><Navbar />
-    <main className="container max-w-5xl flex-1 pt-28 pb-16">
+  return <div className="flex min-h-screen flex-col">
+    <main className="container max-w-5xl flex-1 pt-10 pb-16">
       <Button asChild variant="ghost" className="mb-6"><Link to="/organizations"><ArrowLeft className="mr-2 h-4 w-4" />Organizations</Link></Button>
       {loading ? <Loader2 className="h-6 w-6 animate-spin text-primary" /> : !org ? <h1 className="font-display text-3xl">{error || "Organization not found"}</h1> : <>
         <header className="flex flex-wrap items-center gap-5 border-b border-border pb-8">

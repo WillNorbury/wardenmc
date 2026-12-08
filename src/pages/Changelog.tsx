@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { SEO } from "@/components/site/SEO";
 import { GlassCard, PageHero, Reveal } from "@/components/site/ui-kit";
@@ -68,8 +67,8 @@ const Changelog = () => {
           title={e ? `#${n} ${e.title} — Changelog` : "Changelog — Warden Network"}
           description={e ? e.content.slice(0, 155) : "Warden Network update"}
         />
-        <Navbar />
-        <main className="flex-1 container max-w-3xl pt-28 pb-24">
+        
+        <main className="flex-1 container max-w-3xl pt-10 pb-24">
           <Button asChild variant="ghost" className="mb-6 px-2">
             <Link to="/changelog"><ArrowLeft className="h-4 w-4 mr-1" /> All updates</Link>
           </Button>
@@ -119,7 +118,7 @@ const Changelog = () => {
         title="Changelog — Warden Network"
         description="Every update, fix and new feature on Warden Network, in order."
       />
-      <Navbar />
+      
       <main className="flex-1">
         <PageHero
           eyebrow={

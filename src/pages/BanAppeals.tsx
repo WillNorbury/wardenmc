@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Gavel, Send, Loader2, RefreshCw, CheckCircle2 } from "lucide-react";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { SEO } from "@/components/site/SEO";
 import { Button } from "@/components/ui/button";
@@ -52,8 +51,8 @@ export default function BanAppeals() {
     finally { setBusy(false); }
   }
   return <div className="flex min-h-screen flex-col bg-background">
-    <Navbar /><SEO title="Ban Appeals — Warden Network" description="Submit a ban appeal to the Warden Network team and follow staff responses." path="/ban-appeals" />
-    <main className="container max-w-5xl flex-1 pb-16 pt-28 sm:pt-32">
+    <SEO title="Ban Appeals — Warden Network" description="Submit a ban appeal to the Warden Network team and follow staff responses." path="/ban-appeals" />
+    <main className="container max-w-5xl flex-1 pb-16 pt-10 sm:pt-12">
       <header className="border-b border-border pb-8"><Gavel className="mb-4 h-9 w-9 text-primary" /><p className="text-sm font-semibold text-primary">WARDEN NETWORK</p><h1 className="mt-3 font-display text-5xl sm:text-6xl">Ban Appeals</h1><p className="mt-4 max-w-2xl text-muted-foreground">Ask the team to review your ban. Include what happened and why you believe it should be reconsidered.</p></header>
       <div className="mt-9 grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(220px,0.7fr)]">
         <section className="min-w-0"><h2 className="mb-6 text-xl font-semibold">Submit an appeal</h2>

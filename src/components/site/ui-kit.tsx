@@ -200,7 +200,7 @@ export const PageHero = ({
   children?: ReactNode;
   className?: string;
 }) => (
-  <div className={cn("pt-24", className)}>
+  <div className={cn("pt-10", className)}>
   <section className="relative overflow-hidden border-b border-border/70 bg-card/30 mb-8">
     {banner && (
       <>

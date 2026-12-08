@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -58,8 +57,8 @@ const PostCompose = () => {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <Navbar />
-      <main className="flex-1 container max-w-2xl pt-28 pb-16">
+      
+      <main className="flex-1 container max-w-2xl pt-10 pb-16">
         <Button variant="ghost" size="sm" asChild className="mb-4 -ml-2">
           <Link to="/posts">
             <ArrowLeft className="h-4 w-4 mr-1" /> Back to posts

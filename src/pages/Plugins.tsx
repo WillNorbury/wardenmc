@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowRight, ChevronLeft, ChevronRight, PackageSearch, Sparkles } from "lucide-react";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { SEO } from "@/components/site/SEO";
 import { Button } from "@/components/ui/button";
@@ -126,8 +125,8 @@ export default function Plugins() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SEO title="Plugin Directory — WardenMC" description="Discover plugins built for Minecraft servers, networks, and communities." path="/plugins" />
-      <Navbar />
-      <main className="pb-20 pt-24">
+      
+      <main className="pb-20 pt-10">
         <section className="aurora border-b border-border/60">
           <div className="container max-w-[1400px] py-10 md:py-14">
             <DirectoryNav active="plugins" />

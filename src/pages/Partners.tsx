@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { SEO } from "@/components/site/SEO";
 import { GlassCard, PageHero, Reveal } from "@/components/site/ui-kit";
@@ -78,7 +77,7 @@ const Partners = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <SEO title="Partners — Warden Network" description="Our partner Minecraft servers and communities." />
-      <Navbar />
+      
       <main className="flex-1">
         <PageHero
           eyebrow={<><Handshake className="h-3 w-3 mr-1" /> Partners</>}

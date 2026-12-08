@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -62,7 +61,7 @@ const Users = () => {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <Navbar />
+      
       <main className="flex-1">
         <PageHero
           eyebrow={<><UsersIcon className="h-3 w-3 mr-1" /> Community</>}

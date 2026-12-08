@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Search, Shield, Loader2, RefreshCw } from "lucide-react";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { SEO } from "@/components/site/SEO";
 import { Button } from "@/components/ui/button";
@@ -53,8 +52,8 @@ export default function Punishments() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SEO title="Punishments — Warden Network" description="Minecraft player bans, mutes, warnings and kicks on Warden Network." path={player ? `/punishments/${encodeURIComponent(player)}` : "/punishments"} />
-      <Navbar />
-      <main className="container max-w-5xl pt-28 pb-16 space-y-8">
+      
+      <main className="container max-w-5xl pt-10 pb-16 space-y-8">
         <header className="border-b border-border pb-6">
           <Shield className="h-8 w-8 text-primary mb-3" />
           <h1 className="font-display text-3xl font-bold">Punishments</h1>

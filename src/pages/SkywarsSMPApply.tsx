@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -107,8 +106,8 @@ const SkywarsSMPApply = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <SEO title="Apply for SkywarsSMP Staff" description="Apply to join the SkywarsSMP staff team." path={PATH} />
-      <Navbar />
-      <main className="flex-1 pt-24 pb-16">
+      
+      <main className="flex-1 pt-10 pb-16">
         <form onSubmit={submit} className="container max-w-3xl space-y-6">
           <div>
             <h1 className="font-display text-3xl font-bold">Apply for Staff</h1>

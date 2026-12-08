@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { SEO } from "@/components/site/SEO";
 import { Button } from "@/components/ui/button";
@@ -58,8 +57,8 @@ const PartnerDetail = () => {
         title={`${partner?.label ?? "Partner"} — Warden Network`}
         description={partner?.description ?? "Partner Minecraft server."}
       />
-      <Navbar />
-      <main className="min-h-[calc(100vh-8rem)] px-4 pt-28 pb-10 bg-background">
+      
+      <main className="min-h-[calc(100vh-8rem)] px-4 pt-10 pb-10 bg-background">
         <div className="max-w-3xl mx-auto">
           <Link
             to="/partners"

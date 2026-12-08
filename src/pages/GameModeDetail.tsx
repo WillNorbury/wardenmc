@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { SEO } from "@/components/site/SEO";
 import { Badge } from "@/components/ui/badge";
@@ -36,8 +35,8 @@ const GameModeDetail = () => {
   if (loading) {
     return (
       <div className="min-h-screen flex flex-col bg-background">
-        <Navbar />
-        <main className="flex-1 container pt-32 pb-20">
+        
+        <main className="flex-1 container pt-12 pb-20">
           <div className="h-64 rounded-2xl bg-card/50 animate-pulse" />
         </main>
         <Footer />
@@ -49,8 +48,8 @@ const GameModeDetail = () => {
     return (
       <div className="min-h-screen flex flex-col bg-background">
         <SEO title="Game mode not found — Warden Network" description="This game mode does not exist." path={`/gamemodes/${slug}`} />
-        <Navbar />
-        <main className="flex-1 container pt-32 pb-20 text-center">
+        
+        <main className="flex-1 container pt-12 pb-20 text-center">
           <h1 className="font-display text-3xl font-black mb-3">Game mode not found</h1>
           <p className="text-muted-foreground mb-6">It may have been unpublished or renamed.</p>
           <Button asChild>
@@ -73,10 +72,10 @@ const GameModeDetail = () => {
         image={mode.banner_url ?? undefined}
         type="article"
       />
-      <Navbar />
+      
       <main className="flex-1">
         {/* Banner */}
-        <section className="relative overflow-hidden pt-28 pb-14">
+        <section className="relative overflow-hidden pt-10 pb-14">
           {mode.banner_url ? (
             <>
               <img src={mode.banner_url} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-35" />

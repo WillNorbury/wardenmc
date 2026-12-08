@@ -1,4 +1,4 @@
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import {
   Sidebar,
   SidebarContent,
@@ -10,6 +10,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarTrigger,
   useSidebar,
 } from "@/components/ui/sidebar";
 import { useAuth } from "@/lib/auth";
@@ -31,7 +32,6 @@ import {
   FileText,
   User as UserIcon,
   Shield,
-  LogIn,
   Activity,
   Headset,
   Bot,
@@ -44,7 +44,7 @@ import {
   ShoppingCart,
   Compass,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import AccountControls from "./AccountControls";
 
 type NavItem = { to: string; label: string; icon?: typeof Home; image?: string; external?: boolean };
 type NavGroup = { id: string; label: string; items: NavItem[]; defaultOpen?: boolean };
@@ -165,7 +165,6 @@ export function AppSidebar() {
   const collapsed = state === "collapsed" && !isMobile;
   const { pathname } = useLocation();
   const { user, isAdmin } = useAuth();
-  const nav = useNavigate();
 
   const isActive = (path: string) => pathname === path;
   const isExternal = (path: string) => /^https?:\/\//.test(path);
@@ -248,14 +247,20 @@ export function AppSidebar() {
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader>
-        <Link to="/" className="flex items-center gap-2 px-2 py-1 group">
-          <img src={logo} alt="WardenMC" className="h-8 w-8 transition-transform group-hover:scale-110" />
-          {!collapsed && (
-            <span className="font-display font-bold text-base tracking-wider">
-              WARDEN<span className="text-gradient">MC</span>
-            </span>
-          )}
-        </Link>
+        <div className="flex items-center gap-2 px-2 py-1">
+          <Link to="/" className="flex items-center gap-2 group">
+            <img src={logo} alt="WardenMC" className="h-8 w-8 transition-transform group-hover:scale-110" />
+            {!collapsed && (
+              <span className="font-display font-bold text-base tracking-wider">
+                WARDEN<span className="text-gradient">MC</span>
+              </span>
+            )}
+          </Link>
+          <SidebarTrigger
+            aria-label="Toggle sidebar"
+            className="ml-auto h-8 w-8 text-muted-foreground hover:text-foreground"
+          />
+        </div>
       </SidebarHeader>
 
       <SidebarContent
@@ -266,17 +271,7 @@ export function AppSidebar() {
       </SidebarContent>
 
       <SidebarFooter className="shrink-0 border-t border-sidebar-border bg-sidebar p-2">
-        {user ? (
-          <Button variant="outline" size="sm" onClick={() => nav("/profile")} className="w-full justify-start">
-            <UserIcon className="h-4 w-4" />
-            {!collapsed && <span className="ml-1">Profile</span>}
-          </Button>
-        ) : (
-          <Button size="sm" onClick={() => nav("/auth")} className="w-full justify-start">
-            <LogIn className="h-4 w-4" />
-            {!collapsed && <span className="ml-1">Sign in</span>}
-          </Button>
-        )}
+        <AccountControls collapsed={collapsed} />
       </SidebarFooter>
     </Sidebar>
   );

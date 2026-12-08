@@ -1,6 +1,5 @@
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, MessageSquare, Pin, UserRound } from "lucide-react";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { SEO } from "@/components/site/SEO";
 import { Button } from "@/components/ui/button";
@@ -13,9 +12,9 @@ export default function Forums() {
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <Navbar />
+      
       <SEO title={`${topic?.title ?? "Forums"} — Warden Network`} description={topic?.summary ?? "Warden Network community forums and staff application guides."} path={slug ? `/forums/${slug}` : "/forums"} type={topic ? "article" : "website"} />
-      <main className="container max-w-5xl flex-1 pb-16 pt-28 sm:pt-32">
+      <main className="container max-w-5xl flex-1 pb-16 pt-10 sm:pt-12">
         {slug ? (
           <>
             <Button asChild variant="ghost" className="mb-6"><Link to="/forums"><ArrowLeft className="mr-2 h-4 w-4" />Forums</Link></Button>

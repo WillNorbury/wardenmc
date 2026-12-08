@@ -24,7 +24,6 @@ import {
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -443,7 +442,7 @@ const Status = () => {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <Navbar />
+      
 
       {/* Hero */}
       <section className="aurora relative overflow-hidden pt-36 pb-16">

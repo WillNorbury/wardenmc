@@ -1,6 +1,18 @@
 import { Link } from "react-router-dom";
+import type { LucideIcon } from "lucide-react";
 import logo from "@/assets/warden-network-icon.png";
-import { NAV_LINKS } from "./Navbar";
+import DiscordMark from "./DiscordMark";
+
+export const NAV_LINKS: { to: string; label: string; icon?: LucideIcon }[] = [
+  { to: "/plugins", label: "Plugins" },
+  { to: "/posts", label: "Posts" },
+  { to: "/staff", label: "Staff" },
+  { to: "/rules", label: "Rules" },
+  { to: "/faq", label: "FAQ" },
+  { to: "/discord", label: "", icon: DiscordMark },
+  { to: "/partners", label: "Partners" },
+  { to: "/apply", label: "Apply" },
+];
 
 const Footer = () => (
   <footer className="relative mt-24 border-t border-border/60">

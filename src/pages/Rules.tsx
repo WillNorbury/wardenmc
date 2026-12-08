@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import Particles from "@/components/site/Particles";
 import { Card } from "@/components/ui/card";
@@ -38,9 +37,9 @@ const Rules = () => {
         description="WardenMC Network rules for community conduct, chat, advertising, content safety, and staff enforcement."
         path="/rules"
       />
-      <Navbar />
+      
       <main className="flex-1">
-        <section className="relative pt-28 pb-14 overflow-hidden">
+        <section className="relative pt-10 pb-14 overflow-hidden">
           <Particles count={20} />
           <div className="absolute inset-0 bg-grid opacity-[0.08]" />
           <div className="container relative text-center">

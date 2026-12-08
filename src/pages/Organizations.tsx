@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import OrganizationsCard from "@/components/site/OrganizationsCard";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -24,8 +23,8 @@ export default function Organizations() {
   }, []);
   const filtered = rows.filter(row => `${row.name} ${row.description}`.toLowerCase().includes(query.toLowerCase()));
   return <div className="flex min-h-screen flex-col">
-    <Navbar />
-    <main className="container max-w-5xl flex-1 pt-28 pb-16">
+    
+    <main className="container max-w-5xl flex-1 pt-10 pb-16">
       <h1 className="font-display text-4xl font-bold">Organizations</h1>
       <Input className="my-6 max-w-md" aria-label="Search organizations" placeholder="Search organizations…" value={query} onChange={e => setQuery(e.target.value)} />
       {loading ? <Loader2 className="h-6 w-6 animate-spin text-primary" /> : error ? <p role="alert" className="text-destructive">{error}</p> : filtered.length === 0 ? <p className="text-muted-foreground">No organizations found.</p> : <div className="grid gap-4 sm:grid-cols-2">

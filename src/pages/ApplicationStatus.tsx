@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { GlassCard, PageHero } from "@/components/site/ui-kit";
 import { Badge } from "@/components/ui/badge";
@@ -52,7 +51,7 @@ export default function ApplicationStatus() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <Navbar />
+      
       <main className="flex-1">
         <PageHero
           eyebrow={<><ClipboardCheck className="h-3 w-3 mr-1" /> Applications</>}

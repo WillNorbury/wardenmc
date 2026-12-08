@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -81,7 +80,7 @@ const Bot = () => {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <Navbar />
+      
       <main className="flex-1">
         <section className="aurora relative overflow-hidden pt-36 pb-20">
           <div className="container max-w-[1100px] text-center">

@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import * as Icons from "lucide-react";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { SEO } from "@/components/site/SEO";
 import { GlassCard, PageHero, Reveal } from "@/components/site/ui-kit";
@@ -92,16 +91,16 @@ const ContentPage = ({ slug }: { slug: string }) => {
         description={page?.seo_description || "Warden Network Minecraft network."}
         path={`/${slug}`}
       />
-      <Navbar />
+      
       <main className="flex-1">
         {loading ? (
-          <div className="container pt-28 pb-24 space-y-6">
+          <div className="container pt-10 pb-24 space-y-6">
             <Skeleton className="h-12 w-2/3" />
             <Skeleton className="h-40 w-full" />
             <Skeleton className="h-40 w-full" />
           </div>
         ) : !page ? (
-          <div className="container pt-32 pb-24 text-center">
+          <div className="container pt-12 pb-24 text-center">
             <h1 className="font-display text-4xl font-black mb-3">Page not found</h1>
             <p className="text-muted-foreground mb-6">This page hasn't been published yet.</p>
             <Link to="/" className="text-primary underline underline-offset-4">

@@ -3,7 +3,6 @@ import { ArrowLeft, ExternalLink, FileCog, Loader2, Save, Upload } from "lucide-
 import { Link, useParams } from "react-router-dom";
 import { toast } from "sonner";
 import Footer from "@/components/site/Footer";
-import Navbar from "@/components/site/Navbar";
 import PageLoader from "@/components/site/PageLoader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -116,8 +115,8 @@ const PluginManifest = () => {
   if (!plugin) {
     return (
       <div className="min-h-screen bg-background text-foreground">
-        <Navbar />
-        <main className="container max-w-3xl pb-20 pt-28 text-center">
+        
+        <main className="container max-w-3xl pb-20 pt-10 text-center">
           <h1 className="font-display text-2xl font-bold">Plugin not found</h1>
           <p className="mt-2 text-muted-foreground">This plugin does not exist or is not available to your account.</p>
           <Button asChild variant="outline" className="mt-5">
@@ -135,8 +134,8 @@ const PluginManifest = () => {
   if (!isOwner) {
     return (
       <div className="min-h-screen bg-background text-foreground">
-        <Navbar />
-        <main className="container max-w-3xl pb-20 pt-28 text-center">
+        
+        <main className="container max-w-3xl pb-20 pt-10 text-center">
           <h1 className="font-display text-2xl font-bold">Access denied</h1>
           <p className="mt-2 text-muted-foreground">Only the plugin owner or staff administrators can edit its manifest.</p>
           <Button asChild variant="outline" className="mt-5">
@@ -218,8 +217,8 @@ const PluginManifest = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Navbar />
-      <main className="container max-w-4xl pb-20 pt-28">
+      
+      <main className="container max-w-4xl pb-20 pt-10">
         <Button asChild variant="ghost" size="sm" className="mb-5 -ml-3">
           <Link to={pluginPath}>
             <ArrowLeft className="mr-1.5 h-4 w-4" /> Back to plugin

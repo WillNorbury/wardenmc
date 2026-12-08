@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { SEO } from "@/components/site/SEO";
 import { CategoryCard, DirectoryNav } from "@/components/plugins/PluginDirectoryComponents";
@@ -17,8 +16,8 @@ export default function PluginCategories() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SEO title="Plugin Categories — WardenMC" description="Browse WardenMC plugins by category." path="/plugins/categories" />
-      <Navbar />
-      <main className="pb-20 pt-24">
+      
+      <main className="pb-20 pt-10">
         <section className="border-b border-border/70 bg-card/30"><div className="container max-w-[1400px] py-10 md:py-14"><DirectoryNav active="categories" /><div className="max-w-3xl py-9"><div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase text-primary"><Boxes className="h-4 w-4" /> Plugin discovery</div><h1 className="font-display text-4xl font-black md:text-5xl">Plugin Categories</h1><p className="mt-3 text-base text-muted-foreground md:text-lg">Browse WardenMC plugins by category.</p></div></div></section>
         <div className="container max-w-[1400px] py-10">
           {!loading && plugins.length > 0 && <section className="mb-12"><div className="mb-4 flex items-center gap-2"><TrendingUp className="h-4 w-4 text-orange-400" /><h2 className="font-display text-lg font-bold">Popular Categories</h2></div><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{popular.map(({ category, count }) => <CategoryCard key={category} category={category} count={count} />)}</div></section>}

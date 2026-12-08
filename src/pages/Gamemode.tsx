@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Gamepad2 } from "lucide-react";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { SEO } from "@/components/site/SEO";
 import { Button } from "@/components/ui/button";
@@ -31,8 +30,8 @@ const Gamemode = ({ slug }: { slug: string }) => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <SEO title={`${m.name} — Warden Network`} description={m.about} path={`/${m.slug}`} />
-      <Navbar />
-      <main className="flex-1 pt-24">
+      
+      <main className="flex-1 pt-10">
         <section className="container grid gap-10 py-16 md:grid-cols-2 md:items-center">
           <div>
             <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary"><Gamepad2 className="h-3.5 w-3.5" /> Minecraft {m.name} Server</p>

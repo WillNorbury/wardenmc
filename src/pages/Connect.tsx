@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Server } from "lucide-react";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { SEO } from "@/components/site/SEO";
 import { IpCopyButton, PageHero } from "@/components/site/ui-kit";
@@ -9,8 +8,8 @@ import { GAMEMODES } from "@/lib/network-servers";
 const Connect = () => (
   <div className="min-h-screen flex flex-col bg-background">
     <SEO title="Server addresses — Warden Network" description="Every Warden Network server and how to join." path="/connect" />
-    <Navbar />
-    <main className="flex-1 pt-24">
+    
+    <main className="flex-1 pt-10">
       <PageHero
         eyebrow={<><Server className="h-3.5 w-3.5" /> Connect</>}
         title="Server"

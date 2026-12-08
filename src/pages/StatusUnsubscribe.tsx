@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { CheckCircle2, XCircle, Loader2, ArrowLeft } from "lucide-react";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -46,7 +45,7 @@ export default function StatusUnsubscribe() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#0a0a0f] text-slate-100">
-      <Navbar />
+      
       <main className="flex-1 flex items-center justify-center px-4 py-16">
         <div className="w-full max-w-md bg-[#1a1a24] border border-white/10 p-8">
           <h1 className="font-['Space_Grotesk'] text-3xl font-bold tracking-tight italic mb-1">

@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -57,7 +56,7 @@ export default function OrganizationSettings() {
     const { error } = await supabase.from("organization_members").delete().eq("org_id", org.id).eq("user_id", id).select("user_id").single();
     setBusy(false); if (error) toast.error(error.message); else { toast.success("Member removed"); await loadMembers(org.id); }
   };
-  return <div className="flex min-h-screen flex-col"><Navbar /><main className="container max-w-3xl flex-1 pt-28 pb-16">
+  return <div className="flex min-h-screen flex-col"><main className="container max-w-3xl flex-1 pt-10 pb-16">
     <Button asChild variant="ghost" className="mb-6"><Link to={`/organization/${slug}`}><ArrowLeft className="mr-2 h-4 w-4" />Back to organization</Link></Button>
     {loading || authLoading ? <Loader2 className="h-6 w-6 animate-spin text-primary" /> : !org ? <h1>{error || "Organization not found"}</h1> : !allowed ? <><h1 className="font-display text-3xl">Owner access required</h1>{!user && <Button asChild className="mt-4"><Link to="/auth">Sign in</Link></Button>}</> : <>
       <h1 className="font-display text-3xl font-bold mb-8">Organization settings</h1>

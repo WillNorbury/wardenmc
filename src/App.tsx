@@ -82,7 +82,7 @@ import ServerDetail from "./pages/ServerDetail.tsx";
 import Organizations from "./pages/Organizations.tsx";
 import Organization from "./pages/Organization.tsx";
 import OrganizationSettings from "./pages/OrganizationSettings.tsx";
-import { SidebarProvider } from "@/components/ui/sidebar";
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/site/AppSidebar";
 
 const queryClient = new QueryClient();
@@ -107,6 +107,12 @@ const Shell = () => {
           {!hideSidebar && <AppSidebar />}
           <div className="flex min-h-svh w-full min-w-0 flex-1 flex-col">
             <VersionChecker />
+            {!hideSidebar && (
+              <SidebarTrigger
+                aria-label="Open menu"
+                className="fixed left-3 top-3 z-50 h-10 w-10 touch-manipulation bg-background/85 text-muted-foreground backdrop-blur hover:text-foreground md:hidden"
+              />
+            )}
             {!isBlankPage && <IntroVideoGate />}
             <Routes>
               <Route path="/" element={<Index />} />

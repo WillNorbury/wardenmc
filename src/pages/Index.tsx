@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Input } from "@/components/ui/input";
 import wardenLogo from "@/assets/warden-network-icon.png";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -161,10 +160,10 @@ const Index = () => {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <Navbar />
+      
       <main className="flex-1">
         {/* Hero — server identity and join card */}
-        <section className="aurora relative overflow-hidden border-b border-border/60 pt-32 pb-14">
+        <section className="aurora relative overflow-hidden border-b border-border/60 pt-12 pb-14">
           <div className="container grid max-w-[1400px] items-center gap-10 lg:grid-cols-2">
             <div>
               <div className="flex items-center gap-4">

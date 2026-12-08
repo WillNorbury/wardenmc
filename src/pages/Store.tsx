@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Crown, Loader2, ShoppingCart, Sparkles } from "lucide-react";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { SEO } from "@/components/site/SEO";
 import { Button } from "@/components/ui/button";
@@ -49,8 +48,8 @@ function StoreCatalog() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <SEO title="Store — Warden Network" description="VIP and custom ranks for Warden Network members." path="/store" />
-      <Navbar />
-      <main className="flex-1 pt-28 pb-16">
+      
+      <main className="flex-1 pt-10 pb-16">
         <div className="container max-w-5xl">
           <div className="relative overflow-hidden border-b border-border min-h-64 sm:min-h-80">
             <img src={crowns} alt="Diamond and emerald voxel rank crowns" width={1536} height={768} className="absolute inset-0 h-full w-full object-cover" />

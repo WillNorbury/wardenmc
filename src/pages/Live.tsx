@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import TwitchLiveWidget from "@/components/site/TwitchLiveWidget";
 import TwitchClipsGallery from "@/components/site/TwitchClipsGallery";
@@ -81,7 +80,7 @@ export default function Live() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
-      <Navbar />
+      
       <main className="flex-1 w-full">
         {/* Hero */}
         <section className="relative overflow-hidden border-b border-border">
@@ -93,7 +92,7 @@ export default function Live() {
                 "radial-gradient(60% 80% at 20% 0%, hsl(var(--primary) / 0.18), transparent 70%), radial-gradient(50% 70% at 90% 20%, hsl(var(--accent) / 0.14), transparent 70%)",
             }}
           />
-          <div className="container relative max-w-[1400px] pt-32 pb-14">
+          <div className="container relative max-w-[1400px] pt-12 pb-14">
             <span className="font-mono text-xs tracking-[0.3em] uppercase text-primary flex items-center gap-2">
               <Radio className="h-3.5 w-3.5" /> Twitch · Live streams
             </span>

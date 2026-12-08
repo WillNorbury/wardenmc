@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -244,7 +243,7 @@ const Profile = () => {
   if (authLoading || loading) {
     return (
       <div className="min-h-screen flex flex-col">
-        <Navbar />
+        
         <div className="flex-1 flex items-center justify-center">
           <Loader2 className="h-6 w-6 animate-spin text-primary" />
         </div>
@@ -259,8 +258,8 @@ const Profile = () => {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Navbar />
-      <main className="flex-1 container mx-auto px-4 pt-28 pb-12 max-w-3xl">
+      
+      <main className="flex-1 container mx-auto px-4 pt-10 pb-12 max-w-3xl">
         <div className="flex items-center justify-between mb-8 flex-wrap gap-4">
           <div>
             <h1 className="text-4xl font-display font-bold text-glow">My Profile</h1>

@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -99,8 +98,8 @@ const StatusIncident = () => {
   if (loading) {
     return (
       <div className="min-h-screen bg-background flex flex-col">
-        <Navbar />
-        <main className="flex-1 pt-24 pb-16">
+        
+        <main className="flex-1 pt-10 pb-16">
           <div className="container max-w-3xl px-4 text-center text-muted-foreground">Loading…</div>
         </main>
         <Footer />
@@ -110,8 +109,8 @@ const StatusIncident = () => {
   if (notFound || !incident) {
     return (
       <div className="min-h-screen bg-background flex flex-col">
-        <Navbar />
-        <main className="flex-1 pt-24 pb-16">
+        
+        <main className="flex-1 pt-10 pb-16">
           <div className="container max-w-3xl px-4 text-center">
             <h1 className="font-display text-3xl font-bold mb-2">Incident not found</h1>
             <p className="text-muted-foreground mb-6">No incident matches #{number}.</p>
@@ -133,8 +132,8 @@ const StatusIncident = () => {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <Navbar />
-      <main className="flex-1 pt-24 pb-16">
+      
+      <main className="flex-1 pt-10 pb-16">
         <div className="container max-w-3xl px-4">
           <Button asChild variant="ghost" size="sm" className="mb-4">
             <Link to="/status">

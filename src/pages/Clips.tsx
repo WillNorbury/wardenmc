@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Film, Upload, Search, Loader2, Trash2, Link2, Play } from "lucide-react";
 import { toast } from "sonner";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import ClipPlayer from "@/components/site/ClipPlayer";
 import { ClipComments, ClipLikeButton } from "@/components/site/ClipSocial";
@@ -101,8 +100,8 @@ export default function Clips() {
   }
 
   const filtered = clips.filter(clip => (!mine || clip.user_id === user?.id) && `${clip.title} ${clip.description}`.toLowerCase().includes(query.toLowerCase()));
-  return <div className="flex min-h-screen flex-col"><Navbar />
-    <main className="container flex-1 max-w-6xl pt-28 pb-16">
+  return <div className="flex min-h-screen flex-col">
+    <main className="container flex-1 max-w-6xl pt-10 pb-16">
       <header className="flex flex-wrap items-end justify-between gap-5 border-b border-border pb-8">
         <div><div className="mb-3 flex items-center gap-2 text-primary"><Film className="h-5 w-5" /><span className="text-sm font-semibold uppercase">Community</span></div><h1 className="font-display text-4xl font-bold">Clips</h1></div>
         {user ? <Button onClick={() => setUploadOpen(true)}><Upload className="mr-2 h-4 w-4" />Upload clip</Button> : <Button asChild><Link to="/auth"><Upload className="mr-2 h-4 w-4" />Sign in to upload</Link></Button>}

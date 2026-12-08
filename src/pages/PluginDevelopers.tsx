@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { SEO } from "@/components/site/SEO";
 import { DeveloperCard, DirectoryNav, PluginSearch } from "@/components/plugins/PluginDirectoryComponents";
@@ -32,8 +31,8 @@ export default function PluginDevelopers() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SEO title="Plugin Developers — WardenMC" description="Meet the developers building plugins for the WardenMC community." path="/plugins/developers" />
-      <Navbar />
-      <main className="pb-20 pt-24">
+      
+      <main className="pb-20 pt-10">
         <section className="border-b border-border/70 bg-card/30"><div className="container max-w-[1400px] py-10 md:py-14"><DirectoryNav active="developers" /><div className="max-w-3xl py-9"><div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase text-primary"><Code2 className="h-4 w-4" /> Creator network</div><h1 className="font-display text-4xl font-black md:text-5xl">Plugin Developers</h1><p className="mt-3 text-base text-muted-foreground md:text-lg">Meet the developers building plugins for the WardenMC community.</p></div></div></section>
         <div className="container max-w-[1400px] py-10">
           <div className="flex flex-col gap-3 border-b border-border/70 pb-6 md:flex-row"><PluginSearch value={query} onChange={setQuery} placeholder="Search developers..." /><Select value={sort} onValueChange={(value) => setSort(value as DeveloperSort)}><SelectTrigger className="h-12 w-full md:w-52"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="plugins">Most Plugins</SelectItem><SelectItem value="downloads">Most Downloads</SelectItem><SelectItem value="rating">Highest Rated</SelectItem><SelectItem value="active">Recently Active</SelectItem><SelectItem value="name">A–Z</SelectItem></SelectContent></Select></div>

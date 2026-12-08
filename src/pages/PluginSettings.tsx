@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import PageLoader from "@/components/site/PageLoader";
 import { supabase } from "@/integrations/supabase/client";
@@ -272,8 +271,8 @@ const PluginSettings = () => {
   if (!plugin) {
     return (
       <>
-        <Navbar />
-        <main className="container max-w-4xl pt-28 pb-16 text-center">
+        
+        <main className="container max-w-4xl pt-10 pb-16 text-center">
           <h1 className="font-display text-2xl font-bold mb-2">Plugin not found</h1>
           <Button asChild variant="outline" className="mt-4">
             <Link to="/plugins">Browse plugins</Link>
@@ -289,8 +288,8 @@ const PluginSettings = () => {
   if (!isOwner) {
     return (
       <>
-        <Navbar />
-        <main className="container max-w-4xl pt-28 pb-16 text-center">
+        
+        <main className="container max-w-4xl pt-10 pb-16 text-center">
           <h1 className="font-display text-2xl font-bold mb-2">Access denied</h1>
           <p className="text-muted-foreground">You don't have permission to edit this plugin.</p>
           <Button asChild variant="outline" className="mt-4">
@@ -477,7 +476,7 @@ const PluginSettings = () => {
 
   return (
     <>
-      <Navbar />
+      
       <main className="container max-w-6xl py-8">
         {/* Header */}
         <div className="flex items-center justify-between flex-wrap gap-3 mb-6">

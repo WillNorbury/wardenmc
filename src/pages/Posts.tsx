@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -98,8 +97,8 @@ const Posts = () => {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <Navbar />
-      <main className="flex-1 container max-w-2xl pt-32 pb-16">
+      
+      <main className="flex-1 container max-w-2xl pt-12 pb-16">
         <div className="flex items-end justify-between gap-3 mb-8">
           <div>
             <p className="mb-2 text-sm font-semibold uppercase tracking-[0.3em] text-accent">Community</p>

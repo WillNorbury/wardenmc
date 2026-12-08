@@ -6,7 +6,6 @@ import rehypeRaw from "rehype-raw";
 import { useAuth } from "@/lib/auth";
 import { FileCog, Pencil } from "lucide-react";
 import { resolvePluginManifest } from "@/lib/plugin-manifest";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import PageLoader from "@/components/site/PageLoader";
 import { supabase } from "@/integrations/supabase/client";
@@ -355,8 +354,8 @@ const PluginDetail = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <PageLoader loading={loading} label="Loading plugin" />
-      <Navbar />
-      <main className="pb-20 pt-24">
+      
+      <main className="pb-20 pt-10">
         <section className="border-b border-border/70 bg-card/30">
           <div className="container max-w-[1400px] py-10 md:py-14">
             <DirectoryNav active="plugins" />

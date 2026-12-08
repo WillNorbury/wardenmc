@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { SEO } from "@/components/site/SEO";
 import { Button } from "@/components/ui/button";
@@ -41,8 +40,8 @@ const Checkout = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO title="Checkout — WardenMC" description="Review and place your WardenMC order." path="/checkout" />
-      <Navbar />
-      <main className="container mx-auto max-w-4xl px-4 pb-16 pt-28">
+      
+      <main className="container mx-auto max-w-4xl px-4 pb-16 pt-10">
         <Link to="/cart" className="mb-4 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft className="h-4 w-4" /> Back to cart
         </Link>

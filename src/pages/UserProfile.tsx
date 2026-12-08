@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
-import Navbar from "@/components/site/Navbar";
 import NotFound from "./NotFound";
 import Footer from "@/components/site/Footer";
 import { VerifiedBadge } from "@/components/site/VerifiedBadge";
@@ -411,7 +410,7 @@ const UserProfile = () => {
   if (loading) {
     return (
       <div className="min-h-screen flex flex-col">
-        <Navbar />
+        
         <div className="flex-1 flex items-center justify-center">
           <Loader2 className="h-6 w-6 animate-spin text-primary" />
         </div>
@@ -424,8 +423,8 @@ const UserProfile = () => {
     const ign = ignStats?.player_name ?? (slug ?? "");
     return (
       <div className="min-h-screen flex flex-col">
-        <Navbar />
-        <main className="flex-1 container mx-auto px-4 pt-24 pb-16 max-w-3xl">
+        
+        <main className="flex-1 container mx-auto px-4 pt-10 pb-16 max-w-3xl">
           {ignStats ? (
             <>
               <div className="flex items-center gap-5 pb-6 border-b border-border">
@@ -498,7 +497,7 @@ const UserProfile = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
-      <Navbar />
+      
       <main className="flex-1 w-full max-w-[640px] mx-auto border-x border-border min-w-0 pt-[88px] md:pt-16">
         <div className="min-w-0">
         <div className="h-14 px-3 flex items-center gap-5 bg-background/95 border-b border-border sticky top-0 z-20 backdrop-blur-sm">

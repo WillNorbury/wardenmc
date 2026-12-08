@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { Button } from "@/components/ui/button";
 import skywarsLogo from "@/assets/skywarssmp-logo.png";
@@ -52,8 +51,8 @@ const Team = () => {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <Navbar />
-      <main className="container max-w-[1000px] flex-1 pt-28 pb-20">
+      
+      <main className="container max-w-[1000px] flex-1 pt-10 pb-20">
         <h1 className="font-display text-6xl leading-none tracking-wide md:text-7xl">
           The people <span className="text-gradient">behind Warden</span>
         </h1>

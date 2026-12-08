@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ClipboardList, Copy, Gamepad2, ListOrdered, MessageCircle, Server, Terminal } from "lucide-react";
 import { toast } from "sonner";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { SEO } from "@/components/site/SEO";
 import { Badge } from "@/components/ui/badge";
@@ -43,7 +42,7 @@ const SkywarsSMP = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <SEO title="SkywarsSMP — How to Join" description={content.description} path="/skywarssmp" />
-      <Navbar />
+      
       <main className="flex-1">
         <PageHero
           eyebrow={

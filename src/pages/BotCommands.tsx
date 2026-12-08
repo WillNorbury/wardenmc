@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -29,8 +28,8 @@ export default function BotCommands() {
   const [category, setCategory] = useState("all");
   useEffect(() => { document.title = "WardenBot Commands — Warden Network"; }, []);
   const visible = commands.filter(c => (category === "all" || c.category === category) && `${c.name} ${c.description} ${c.permission}`.toLowerCase().includes(query.toLowerCase()));
-  return <div className="flex min-h-screen flex-col"><Navbar /><main className="flex-1">
-    <header className="container max-w-6xl pt-32 pb-10">
+  return <div className="flex min-h-screen flex-col"><main className="flex-1">
+    <header className="container max-w-6xl pt-12 pb-10">
       <Button asChild variant="ghost" size="sm"><Link to="/bot"><ArrowLeft className="mr-2 h-4 w-4" />WardenBot</Link></Button>
       <div className="mt-6 flex items-center gap-5"><img src={logo} alt="Warden Network" className="h-16 w-16 shrink-0 object-contain" /><div><p className="text-sm text-primary">WARDENBOT</p><h1 className="font-display text-4xl sm:text-6xl">Command directory</h1></div></div>
     </header>

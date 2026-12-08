@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { SEO } from "@/components/site/SEO";
 import { Button } from "@/components/ui/button";
@@ -51,8 +50,8 @@ const Cart = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO title="Your Cart — WardenMC" description="Review the items in your WardenMC cart." path="/cart" />
-      <Navbar />
-      <main className="container mx-auto max-w-5xl px-4 pb-16 pt-28">
+      
+      <main className="container mx-auto max-w-5xl px-4 pb-16 pt-10">
         <h1 className="mb-6 flex items-center gap-2 font-display text-3xl font-bold">
           <ShoppingCart className="h-7 w-7 text-primary" /> Your cart
           <span className="text-base font-normal text-muted-foreground">({cart.count} {cart.count === 1 ? "item" : "items"})</span>

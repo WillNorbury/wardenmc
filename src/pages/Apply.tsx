@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -62,8 +61,8 @@ const getIcon = (name: string) => {
 
 const Shell = ({ children }: { children: React.ReactNode }) => (
   <div className="min-h-screen flex flex-col bg-background">
-    <Navbar />
-    <main className="flex-1 pt-24 pb-16">{children}</main>
+    
+    <main className="flex-1 pt-10 pb-16">{children}</main>
     <Footer />
   </div>
 );

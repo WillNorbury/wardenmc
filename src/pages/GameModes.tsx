@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { SEO } from "@/components/site/SEO";
 import { Badge } from "@/components/ui/badge";
@@ -35,7 +34,7 @@ const GameModes = () => {
         description="Explore every Warden Network game mode: Survival, Lifesteal, 4Dupe and Hub-2. Features, gameplay details and how to join each world."
         path="/gamemodes"
       />
-      <Navbar />
+      
       <main className="flex-1">
         <PageHero
           eyebrow={

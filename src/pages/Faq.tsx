@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -161,9 +160,9 @@ const Faq = () => {
           })}</script>
         </Helmet>
       )}
-      <Navbar />
+      
       <main className="flex-1">
-        <section className="relative pt-28 pb-10">
+        <section className="relative pt-10 pb-10">
           <div className="absolute inset-0 bg-grid opacity-[0.06]" />
           <div className="container relative text-center">
             <Badge variant="secondary" className="mb-4 text-primary border-primary/40">

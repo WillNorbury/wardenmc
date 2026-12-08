@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { SEO } from "@/components/site/SEO";
 import { GlassCard, PageHero, Reveal } from "@/components/site/ui-kit";
@@ -42,7 +41,7 @@ const LegalPage = ({ doc }: { doc: LegalDoc }) => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <SEO title={`${doc.title} ${doc.highlight} — Warden Network`} description={doc.seoDescription} path={doc.path} />
-      <Navbar />
+      
       <main className="flex-1">
         <PageHero
           eyebrow={

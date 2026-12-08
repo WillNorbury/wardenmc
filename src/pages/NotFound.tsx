@@ -1,6 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
 import { useEffect } from "react";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { SEO } from "@/components/site/SEO";
 import { Button } from "@/components/ui/button";
@@ -28,8 +27,8 @@ const NotFound = () => {
         description="This Warden Network page doesn't exist. Jump back to the homepage, game modes, server status, or support."
         path={location.pathname}
       />
-      <Navbar />
-      <main className="flex-1 flex items-center justify-center px-4 pt-28 pb-20">
+      
+      <main className="flex-1 flex items-center justify-center px-4 pt-10 pb-20">
         <div className="w-full max-w-2xl text-center">
           <p className="eyebrow text-primary mb-4">Error 404</p>
           <h1 className="font-display text-6xl sm:text-8xl font-black tracking-tight text-gradient mb-4">

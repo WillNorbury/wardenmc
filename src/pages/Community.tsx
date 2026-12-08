@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { Button } from "@/components/ui/button";
 import { ArrowUpRight, Bot, Headset, Radio, Sparkles, Users, Handshake, MessageSquare } from "lucide-react";
@@ -18,8 +17,8 @@ const destinations = [
 ];
 export default function Community() {
   useEffect(() => { document.title = "Community — Warden Network"; }, []);
-  return <div className="flex min-h-screen flex-col"><Navbar /><main className="flex-1">
-    <header className="container max-w-5xl pt-32 pb-10">
+  return <div className="flex min-h-screen flex-col"><main className="flex-1">
+    <header className="container max-w-5xl pt-12 pb-10">
       <img src={logo} alt="Warden Network" className="mb-8 h-20 max-w-full object-contain object-left" />
       <p className="mb-3 text-sm font-semibold text-primary">WARDEN NETWORK</p>
       <h1 className="font-display text-5xl sm:text-7xl">Community</h1>

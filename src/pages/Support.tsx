@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Send, ArrowLeft, RefreshCw, Loader2, MessageSquare, ShieldCheck } from "lucide-react";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { SEO } from "@/components/site/SEO";
 import { Button } from "@/components/ui/button";
@@ -88,8 +87,8 @@ export default function Support() {
   };
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <Navbar /><SEO title="Player Support Centre — WardenMC" description="Get help, appeal a punishment, report bugs or players, and follow private replies from the WardenMC support team." path="/support" />
-      <main className="flex-1 pt-28 sm:pt-24">
+      <SEO title="Player Support Centre — WardenMC" description="Get help, appeal a punishment, report bugs or players, and follow private replies from the WardenMC support team." path="/support" />
+      <main className="flex-1 pt-10 sm:pt-10">
         <SupportCentreHeader onCreate={() => { setParams({}); document.getElementById("support-desk")?.scrollIntoView({ block: "start" }); }} />
         <SupportCategories onChoose={(option) => { setCategory(option.topic); setSubject(option.subject); setFormError(""); setParams({}); document.getElementById("support-desk")?.scrollIntoView({ block: "start" }); }} />
         <section id="support-desk" className="container max-w-6xl pt-4 pb-14 scroll-mt-28">

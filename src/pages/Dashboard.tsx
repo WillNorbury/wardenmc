@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -149,7 +148,7 @@ const Dashboard = () => {
   if (authLoading || loading) {
     return (
       <div className="flex min-h-screen flex-col">
-        <Navbar />
+        
         <div className="flex flex-1 items-center justify-center gap-2 text-muted-foreground">
           <Loader2 className="h-6 w-6 animate-spin text-primary" />
           <span>Loading your dashboard…</span>
@@ -166,9 +165,9 @@ const Dashboard = () => {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <Navbar />
+      
       <main className="flex-1">
-        <header className="container max-w-5xl pt-32 pb-10">
+        <header className="container max-w-5xl pt-12 pb-10">
           <p className="mb-3 text-sm font-semibold text-primary">WARDENMC</p>
           <h1 className="font-display text-5xl sm:text-6xl">
             Dash<span className="text-gradient">board</span>
