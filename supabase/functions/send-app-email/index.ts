@@ -181,6 +181,26 @@ Deno.serve(async (req) => {
       } else {
         return forbidden()
       }
+    } else {
+      // Staff sends use the template's own wording and sender, and may only
+      // reach a confirmed account on this site (or the fixed staff inbox).
+      subjectOverride = undefined
+      bodyHtmlOverride = undefined
+      bodyTextOverride = undefined
+      fromOverride = TEMPLATE_FROM[templateName] ?? fromOverride
+      if (!STAFF_INBOX_TEMPLATES.has(templateName)) {
+        const wanted = String(recipientEmail ?? '').trim().toLowerCase()
+        if (!wanted) return forbidden()
+        let found = false
+        for (let page = 1; page <= 50 && !found; page++) {
+          const { data, error } = await supabase.auth.admin.listUsers({ page, perPage: 1000 })
+          if (error) return forbidden()
+          const users = data?.users ?? []
+          found = users.some((u) => u.email?.toLowerCase() === wanted && !!u.email_confirmed_at)
+          if (users.length < 1000) break
+        }
+        if (!found) return forbidden()
+      }
     }
   }
 

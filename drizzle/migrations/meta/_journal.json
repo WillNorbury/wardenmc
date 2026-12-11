@@ -267,6 +267,13 @@
       "when": 1796949467439,
       "tag": "0037_minecraft_chat_policy_tidy",
       "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1796950659481,
+      "tag": "0038_security_counters_and_skript_publishing",
+      "breakpoints": true
     }
   ]
 }

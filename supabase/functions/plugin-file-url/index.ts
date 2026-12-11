@@ -159,7 +159,14 @@ Deno.serve(async (req) => {
 
     if (!allowed) return json({ error: "Not authorised to download this file" }, 403);
 
-    if (externalUrl) return json({ url: externalUrl });
+    if (externalUrl) {
+      // Only well-known plugin hosts may receive downloaders.
+      let host = "";
+      try { const u = new URL(externalUrl); host = u.protocol === "https:" ? u.hostname.toLowerCase() : ""; } catch { host = ""; }
+      const TRUSTED = ["github.com", "objects.githubusercontent.com", "modrinth.com", "cdn.modrinth.com", "spigotmc.org", "hangar.papermc.io", "curseforge.com", "dev.bukkit.org"];
+      if (!host || !TRUSTED.some((t) => host === t || host.endsWith(`.${t}`))) return json({ error: "This download link is not from an approved site" }, 403);
+      return json({ url: externalUrl });
+    }
     if (!path) return json({ error: "File not found" }, 404);
 
     const { data: file, error } = await admin.storage

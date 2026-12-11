@@ -89,11 +89,12 @@ export default function Clips() {
     if (!deleteClip || user?.id !== deleteClip.user_id || deleting) return;
     setDeleting(true);
     try {
+      // Delete the video first so existing playback links stop working.
+      const { error: storageError } = await supabase.storage.from(CLIP_BUCKET).remove([deleteClip.storage_path]);
+      if (storageError) throw new Error("The clip's video could not be deleted. Please try again.");
       const { error } = await supabase.from("community_clips").delete().eq("id", deleteClip.id).eq("user_id", user.id);
       if (error) throw error;
-      const { error: storageError } = await supabase.storage.from(CLIP_BUCKET).remove([deleteClip.storage_path]);
-      if (storageError) toast.error("Clip removed from the gallery, but its file could not be deleted.");
-      else toast.success("Clip deleted");
+      toast.success("Clip deleted");
       setDeleteClip(null); setParams({}); await load();
     } catch (err) { toast.error(err instanceof Error ? err.message : "Could not delete clip."); }
     finally { setDeleting(false); }
