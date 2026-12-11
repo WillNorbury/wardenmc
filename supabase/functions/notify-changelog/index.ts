@@ -1,3 +1,4 @@
+import { optedOutUserIds } from '../_shared/email-opt-outs.ts'
 import { createClient } from 'npm:@supabase/supabase-js@2.108.2'
 
 const corsHeaders = {
@@ -95,6 +96,7 @@ Deno.serve(async (req) => {
     } else {
       // Collect every confirmed user's email, paginated
       const recipients = new Set<string>()
+      const optedOut = await optedOutUserIds(admin)
       let page = 1
       const perPage = 1000
       while (true) {
@@ -102,7 +104,7 @@ Deno.serve(async (req) => {
         if (error) return json({ ok: false, error: error.message }, 500)
         const users = data?.users ?? []
         for (const u of users) {
-          if (u.email && u.email_confirmed_at) recipients.add(u.email.toLowerCase())
+          if (u.email && u.email_confirmed_at && !optedOut.has(u.id)) recipients.add(u.email.toLowerCase())
         }
         if (users.length < perPage) break
         page += 1

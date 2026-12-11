@@ -1,3 +1,4 @@
+import { optedOutUserIds } from '../_shared/email-opt-outs.ts'
 import { createClient } from 'npm:@supabase/supabase-js@2.108.2'
 
 const corsHeaders = {
@@ -177,6 +178,7 @@ Deno.serve(async (req) => {
       if (error) return json({ ok: false, error: error.message }, 500)
       const ids = [...new Set((rows ?? []).map((r: any) => r.user_id))]
       const emails = new Set<string>()
+      const optedOut = await optedOutUserIds(admin)
       // Batch lookup via listUsers
       let page = 1
       const perPage = 1000
@@ -185,7 +187,7 @@ Deno.serve(async (req) => {
         if (e2) return json({ ok: false, error: e2.message }, 500)
         const users = data?.users ?? []
         for (const u of users) {
-          if (u.email && u.email_confirmed_at && ids.includes(u.id)) {
+          if (u.email && u.email_confirmed_at && !optedOut.has(u.id) && ids.includes(u.id)) {
             emails.add(u.email.toLowerCase())
           }
         }
@@ -197,6 +199,7 @@ Deno.serve(async (req) => {
     } else {
       // all / subscribers => every confirmed user (we don't track a separate subscribers list)
       const emails = new Set<string>()
+      const optedOut = await optedOutUserIds(admin)
       let page = 1
       const perPage = 1000
       while (true) {
@@ -204,7 +207,7 @@ Deno.serve(async (req) => {
         if (error) return json({ ok: false, error: error.message }, 500)
         const users = data?.users ?? []
         for (const u of users) {
-          if (u.email && u.email_confirmed_at) emails.add(u.email.toLowerCase())
+          if (u.email && u.email_confirmed_at && !optedOut.has(u.id)) emails.add(u.email.toLowerCase())
         }
         if (users.length < perPage) break
         page += 1
