@@ -3,10 +3,11 @@
 // POST {chat, message}      -> signed-in member with a linked Minecraft name posts into the Discord channel
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { createClient } from 'npm:@supabase/supabase-js@2'
+import { getDiscordBotToken } from '../_shared/discord-token.ts'
 import { cleanOutgoing, formatOutgoing, toChatMessages } from './format.ts'
 
 const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
-const TOKEN = Deno.env.get('DISCORD_BOT_TOKEN') ?? ''
+let TOKEN = ''
 const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
 
 async function channelFor(slug: string | null) {
@@ -21,7 +22,7 @@ async function fetchMessages(ch: { id: string; discord_channel_id: string }, for
     if (data && Date.now() - new Date(data.fetched_at).getTime() < 4000) return data.messages
   }
   const r = await fetch(`https://discord.com/api/v10/channels/${ch.discord_channel_id}/messages?limit=50`, { headers: { Authorization: `Bot ${TOKEN}` } })
-  if (!r.ok) throw new Error(r.status === 403 || r.status === 404 ? 'WardenBot cannot read that Discord channel' : `Discord returned ${r.status}`)
+  if (!r.ok) throw new Error(r.status === 401 ? 'The saved Discord bot token was rejected' : r.status === 403 || r.status === 404 ? 'WardenBot cannot read that Discord channel' : `Discord returned ${r.status}`)
   const messages = toChatMessages(await r.json())
   await admin.from('minecraft_chat_cache').upsert({ channel_id: ch.id, messages, fetched_at: new Date().toISOString() })
   return messages
@@ -29,6 +30,7 @@ async function fetchMessages(ch: { id: string; discord_channel_id: string }, for
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
+  TOKEN = (await getDiscordBotToken()) ?? ''
   if (!TOKEN) return json({ error: 'The Discord bot is not configured' }, 503)
   try {
     if (req.method === 'GET') {

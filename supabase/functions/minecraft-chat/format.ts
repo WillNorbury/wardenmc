@@ -1,4 +1,4 @@
-export type ChatMessage = { id: string; author: string; avatar: string | null; content: string; at: string; fromWebsite: boolean };
+export type ChatMessage = { id: string; author: string; avatar: string | null; content: string; at: string; fromWebsite: boolean; rank?: string | null };
 
 export const WEB_PREFIX = "[Web] ";
 
@@ -12,9 +12,16 @@ export function toChatMessages(raw: any[]): ChatMessage[] {
       let author = String(m.member?.nick ?? m.author?.global_name ?? m.author?.username ?? "Unknown");
       let fromWebsite = false;
       const web = /^\*\*\[Web\] ([A-Za-z0-9_]{3,16})\*\*: ([\s\S]*)$/.exec(content);
+      let rank: string | null = null;
       if (web) { author = web[1]; content = web[2]; fromWebsite = true; }
+      else {
+        // In-game lines relayed by the server bridge: "**Rank** Player ➡ message"
+        const game = /^(?:\*\*([^*]{1,32})\*\* )?(\S{1,40}) ➡ ([\s\S]*)$/.exec(content);
+        if (game) { rank = game[1] ?? null; author = game[2].replace(/\\_/g, "_"); content = game[3]; }
+      }
+      content = content.replace(/\\([_*~`|\\])/g, "$1");
       const avatar = m.author?.avatar && m.author?.id ? `https://cdn.discordapp.com/avatars/${m.author.id}/${m.author.avatar}.png?size=64` : null;
-      return { id: String(m.id), author: author.slice(0, 64), avatar, content: content.slice(0, 2000), at: String(m.timestamp), fromWebsite };
+      return { id: String(m.id), author: author.slice(0, 64), avatar, content: content.slice(0, 2000), rank, at: String(m.timestamp), fromWebsite };
     })
     .filter((m) => m.content.trim().length > 0)
     .reverse();

@@ -15,3 +15,10 @@ describe("minecraft chat bridge", () => {
     expect(out[1]).toMatchObject({ content: "hello", fromWebsite: true });
   });
 });
+
+describe("in-game relay lines", () => {
+  it("shows the player, not the bridge bot, as the author", () => {
+    const [m] = toChatMessages([{ id: "1", type: 0, content: "**Media** y\\_Swisser ➡ do /homes", timestamp: "t", author: { username: "LifestealBot" } }]);
+    expect(m).toMatchObject({ author: "y_Swisser", rank: "Media", content: "do /homes" });
+  });
+});

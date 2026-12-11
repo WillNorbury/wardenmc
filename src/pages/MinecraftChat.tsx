@@ -12,7 +12,7 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
 type Chat = { slug: string; name: string };
-type Msg = { id: string; author: string; avatar: string | null; content: string; at: string; fromWebsite: boolean };
+type Msg = { id: string; author: string; avatar: string | null; content: string; at: string; fromWebsite: boolean; rank?: string | null };
 const FN_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/minecraft-chat`;
 
 export default function MinecraftChat() {
@@ -94,9 +94,10 @@ export default function MinecraftChat() {
                 {!loadError && messages.length === 0 && <p className="text-sm text-muted-foreground">No messages yet.</p>}
                 {messages.map((m) => (
                   <div key={m.id} className="flex gap-3">
-                    <img src={m.avatar ?? `https://mc-heads.net/avatar/${encodeURIComponent(m.author)}/32`} alt="" className="h-8 w-8 shrink-0 rounded" loading="lazy" />
+                    <img src={m.rank !== undefined && m.rank !== null || m.fromWebsite || !m.avatar ? `https://mc-heads.net/avatar/${encodeURIComponent(m.author)}/32` : m.avatar} alt="" className="h-8 w-8 shrink-0 rounded" loading="lazy" />
                     <div className="min-w-0">
                       <div className="flex items-baseline gap-2 text-sm">
+                        {m.rank && <span className="rounded bg-muted px-1.5 text-[10px] font-semibold uppercase text-muted-foreground">{m.rank}</span>}
                         <span className="font-semibold">{m.author}</span>
                         {m.fromWebsite && <span className="rounded bg-primary/15 px-1.5 text-[10px] font-semibold uppercase text-primary">Web</span>}
                         <span className="text-xs text-muted-foreground">{new Date(m.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
