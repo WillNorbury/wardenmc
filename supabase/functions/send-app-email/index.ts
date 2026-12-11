@@ -87,6 +87,12 @@ Deno.serve(async (req) => {
     'application-admin',
     'report-admin',
   ])
+  // Staff may reply to the address supplied on a contact message or appeal,
+  // including guests who do not have a site account.
+  const STAFF_EXTERNAL_RECIPIENT_TEMPLATES = new Set([
+    'contact-reply',
+    'ban-appeal-status',
+  ])
   // Ban appeals may be filed without an account, so these two are reachable
   // by anonymous callers, but only when a matching appeal row exists.
   const APPEAL_TEMPLATES = new Set([
@@ -183,13 +189,14 @@ Deno.serve(async (req) => {
         return forbidden()
       }
     } else {
-      // Staff sends use the template's own wording and sender, and may only
-      // reach a confirmed account on this site (or the fixed staff inbox).
+      // Staff sends use the template's own wording and sender. Except for
+      // replies to a supplied contact or appeal address, recipients must be
+      // confirmed accounts on this site (or the fixed staff inbox).
       subjectOverride = undefined
       bodyHtmlOverride = undefined
       bodyTextOverride = undefined
       fromOverride = TEMPLATE_FROM[templateName] ?? fromOverride
-      if (!STAFF_INBOX_TEMPLATES.has(templateName)) {
+      if (!STAFF_INBOX_TEMPLATES.has(templateName) && !STAFF_EXTERNAL_RECIPIENT_TEMPLATES.has(templateName)) {
         const wanted = String(recipientEmail ?? '').trim().toLowerCase()
         if (!wanted) return forbidden()
         let found = false

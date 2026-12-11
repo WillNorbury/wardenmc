@@ -1,0 +1,145 @@
+import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
+import ts from "typescript";
+import { describe, expect, it, vi } from "vitest";
+import { memberAllowsEmail } from "../../supabase/functions/_shared/email-opt-outs";
+
+class MockEmailAPIError extends Error {}
+
+function loadEdgeFunction(name: string, context: Record<string, unknown>) {
+  let handler: ((req: Request) => Promise<Response>) | undefined;
+  const source = readFileSync(`supabase/functions/${name}/index.ts`, "utf8").replace(/^import[^\n]*\n/gm, "");
+  runInNewContext(ts.transpile(source, { target: ts.ScriptTarget.ES2022 }), {
+    Deno: {
+      env: { get: () => "test-config" },
+      serve: (fn: typeof handler) => { handler = fn; },
+    },
+    Request,
+    Response,
+    Date,
+    Set,
+    Map,
+    crypto,
+    atob,
+    corsHeaders: {},
+    EmailAPIError: MockEmailAPIError,
+    console: { log: vi.fn(), error: vi.fn() },
+    ...context,
+  });
+  return async (body: Record<string, unknown>) => {
+    if (!handler) throw new Error("Missing handler");
+    return handler(new Request("https://example.test", {
+      method: "POST",
+      headers: { Authorization: "Bearer user" },
+      body: JSON.stringify(body),
+    }));
+  };
+}
+
+function notifyPostFixture(preferences?: Record<string, unknown>) {
+  const sendTemplateEmail = vi.fn(async () => ({ sent: true }));
+  const postRows = [
+    { id: "reply", user_id: "replier", content: "Reply", reply_to: "parent", created_at: new Date().toISOString() },
+    { id: "parent", user_id: "author", content: "Original" },
+  ];
+  const from = vi.fn((table: string) => {
+    const q: Record<string, unknown> = {};
+    q.select = () => q;
+    q.eq = () => q;
+    q.maybeSingle = async () => {
+      if (table === "posts") return { data: postRows.shift() ?? null };
+      if (table === "profiles") return { data: { display_name: "Member", mc_username: null } };
+      if (table === "profiles_private") return { data: preferences === undefined ? null : { preferences } };
+      throw new Error(`Unexpected table: ${table}`);
+    };
+    return q;
+  });
+  const client = {
+    from,
+    auth: {
+      getUser: async () => ({ data: { user: { id: "replier", email: "replier@example.test" } } }),
+      admin: {
+        getUserById: async (id: string) => ({ data: { user: { email: `${id}@example.test` } } }),
+      },
+    },
+  };
+  const run = loadEdgeFunction("notify-post", {
+    createClient: () => client,
+    memberAllowsEmail,
+    sendTemplateEmail,
+  });
+  return { run, sendTemplateEmail };
+}
+
+describe("post reply notifications", () => {
+  it("emails the parent author when they have never saved email preferences", async () => {
+    const f = notifyPostFixture();
+    const response = await f.run({ postId: "reply" });
+
+    expect(response.status).toBe(200);
+    expect(f.sendTemplateEmail).toHaveBeenCalledWith(
+      "post-reply",
+      "author@example.test",
+      expect.any(Object),
+    );
+  });
+
+  it("does not email the parent author after they unsubscribe", async () => {
+    const f = notifyPostFixture({ email_subscribed: false });
+    const response = await f.run({ postId: "reply" });
+
+    expect(response.status).toBe(200);
+    expect(f.sendTemplateEmail).not.toHaveBeenCalledWith(
+      "post-reply",
+      expect.anything(),
+      expect.anything(),
+    );
+  });
+});
+
+function staffEmailFixture(templateName: string) {
+  const sendTemplateEmail = vi.fn(async () => ({ sent: true }));
+  const listUsers = vi.fn(async () => ({ data: { users: [] } }));
+  const insert = vi.fn(async () => ({ error: null }));
+  const client = {
+    from: () => ({ insert }),
+    rpc: async () => ({ data: true }),
+    auth: {
+      getUser: async () => ({ data: { user: { id: "admin", email: "admin@example.test" } } }),
+      admin: { listUsers },
+    },
+  };
+  const run = loadEdgeFunction("send-app-email", {
+    createClient: () => client,
+    sendTemplateEmail,
+    emailAllows: async () => true,
+  });
+  return {
+    run: () => run({ templateName, recipientEmail: "guest@example.test", templateData: {} }),
+    sendTemplateEmail,
+    listUsers,
+  };
+}
+
+describe("staff transactional replies", () => {
+  it.each(["contact-reply", "ban-appeal-status"])("allows %s to reach a guest address", async (templateName) => {
+    const f = staffEmailFixture(templateName);
+    const response = await f.run();
+
+    expect(response.status).toBe(200);
+    expect(f.sendTemplateEmail).toHaveBeenCalledWith(
+      templateName,
+      "guest@example.test",
+      expect.any(Object),
+    );
+    expect(f.listUsers).not.toHaveBeenCalled();
+  });
+
+  it("keeps unrelated staff templates restricted to confirmed members", async () => {
+    const f = staffEmailFixture("ticket-reply");
+    const response = await f.run();
+
+    expect(response.status).toBe(403);
+    expect(f.sendTemplateEmail).not.toHaveBeenCalled();
+  });
+});

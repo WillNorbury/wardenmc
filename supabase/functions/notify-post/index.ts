@@ -96,10 +96,8 @@ Deno.serve(async (req) => {
     // recipient per day (enforced by the idempotency key below).
     const isFresh = Date.now() - new Date(post.created_at).getTime() < 10 * 60 * 1000
     if (parent && parent.user_id !== post.user_id && isFresh) {
-      // Only members who keep notification emails on receive reply emails.
-      const { data: prefRow } = await admin.from('profiles_private').select('preferences').eq('user_id', parent.user_id).maybeSingle()
-      const prefs = (prefRow?.preferences ?? {}) as Record<string, unknown>
-      const wantsReplies = prefs.email_subscribed === true && prefs.notify_updates !== false
+      // Notifications stay on by default; honour both the global and update opt-outs.
+      const wantsReplies = await memberAllowsEmail(admin, parent.user_id, 'notify_updates')
       const parentEmail = wantsReplies ? await emailOf(parent.user_id) : null
       if (parentEmail) {
         const parentProfile = await profileOf(parent.user_id)
