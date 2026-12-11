@@ -1,5 +1,5 @@
 // Website ↔ Discord bridge for Minecraft chats. Discord ↔ game is handled by the servers' own bridge plugin.
-// GET  ?chat=<slug>         -> recent messages (public, cached ~4s to protect Discord rate limits)
+// GET  ?chat=<slug>         -> recent messages (public, cached ~1s to protect Discord rate limits)
 // POST {chat, message}      -> signed-in member with a linked Minecraft name posts into the Discord channel
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { createClient } from 'npm:@supabase/supabase-js@2'
@@ -19,7 +19,7 @@ async function channelFor(slug: string | null) {
 async function fetchMessages(ch: { id: string; discord_channel_id: string }, force = false) {
   if (!force) {
     const { data } = await admin.from('minecraft_chat_cache').select('messages, fetched_at').eq('channel_id', ch.id).maybeSingle()
-    if (data && Date.now() - new Date(data.fetched_at).getTime() < 4000) return data.messages
+    if (data && Date.now() - new Date(data.fetched_at).getTime() < 1000) return data.messages
   }
   const r = await fetch(`https://discord.com/api/v10/channels/${ch.discord_channel_id}/messages?limit=50`, { headers: { Authorization: `Bot ${TOKEN}` } })
   if (!r.ok) throw new Error(r.status === 401 ? 'The saved Discord bot token was rejected' : r.status === 403 || r.status === 404 ? 'WardenBot cannot read that Discord channel' : `Discord returned ${r.status}`)

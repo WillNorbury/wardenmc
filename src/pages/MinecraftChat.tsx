@@ -52,8 +52,10 @@ export default function MinecraftChat() {
       } catch { if (!stop) setLoadError("Chat could not load"); }
     };
     load();
-    const t = setInterval(() => { if (!document.hidden) load(); }, 5000);
-    return () => { stop = true; clearInterval(t); };
+    const t = setInterval(() => { if (!document.hidden) load(); }, 1500);
+    const onVis = () => { if (!document.hidden) load(); };
+    document.addEventListener("visibilitychange", onVis);
+    return () => { stop = true; clearInterval(t); document.removeEventListener("visibilitychange", onVis); };
   }, [slug]);
 
   useEffect(() => { bottom.current?.scrollIntoView({ block: "end" }); }, [messages.length]);
