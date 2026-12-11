@@ -58,7 +58,12 @@ export default function MinecraftChat() {
     return () => { stop = true; clearInterval(t); document.removeEventListener("visibilitychange", onVis); };
   }, [slug]);
 
-  useEffect(() => { bottom.current?.scrollIntoView({ block: "end" }); }, [messages.length]);
+  const lastId = messages.length ? (messages[messages.length - 1] as { id?: string }).id ?? String(messages.length) : "";
+  useEffect(() => {
+    // Scroll only the chat box (not the page) to the newest message.
+    const box = bottom.current?.parentElement;
+    if (box) box.scrollTo({ top: box.scrollHeight, behavior: "smooth" });
+  }, [lastId, slug]);
 
   const send = async (e: React.FormEvent) => {
     e.preventDefault();
