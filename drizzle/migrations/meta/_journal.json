@@ -253,6 +253,20 @@
       "when": 1796700607800,
       "tag": "0035_scope_staff_status_to_authorized_callers",
       "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1796949439903,
+      "tag": "0036_minecraft_chat_bridge",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1796949467439,
+      "tag": "0037_minecraft_chat_policy_tidy",
+      "breakpoints": true
     }
   ]
 }

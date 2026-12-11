@@ -1836,6 +1836,94 @@ export type Database = {
         }
         Relationships: []
       }
+      minecraft_chat_cache: {
+        Row: {
+          channel_id: string
+          fetched_at: string
+          messages: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          channel_id: string
+          fetched_at?: string
+          messages?: NonNullable<Json>
+        }
+        Update: {
+          channel_id?: string
+          fetched_at?: string
+          messages?: NonNullable<Json>
+        }
+        Relationships: [
+          {
+            foreignKeyName: "minecraft_chat_cache_channel_id_fkey"
+            columns: ["channel_id"]
+            isOneToOne: true
+            referencedRelation: "minecraft_chat_channels"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      minecraft_chat_channels: {
+        Row: {
+          created_at: string
+          discord_channel_id: string
+          enabled: boolean
+          id: string
+          name: string
+          slug: string
+          sort_order: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          discord_channel_id: string
+          enabled?: boolean
+          id?: string
+          name: string
+          slug: string
+          sort_order?: number
+        }
+        Update: {
+          created_at?: string
+          discord_channel_id?: string
+          enabled?: boolean
+          id?: string
+          name?: string
+          slug?: string
+          sort_order?: number
+        }
+        Relationships: []
+      }
+      minecraft_chat_sends: {
+        Row: {
+          channel_id: string
+          created_at: string
+          id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          channel_id: string
+          created_at?: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          channel_id?: string
+          created_at?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "minecraft_chat_sends_channel_id_fkey"
+            columns: ["channel_id"]
+            isOneToOne: false
+            referencedRelation: "minecraft_chat_channels"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       mod_likes: {
         Row: {
           created_at: string

@@ -41,6 +41,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://warden.rip/chat</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://warden.rip/subscribe</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>

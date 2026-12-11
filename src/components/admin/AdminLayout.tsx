@@ -85,6 +85,7 @@ export type AdminSection =
   | "bot-config"
   | "punishments"
   | "console"
+  | "mc-chats"
   | "mysql"
   | "database"
   | "servers-status"
@@ -115,7 +116,7 @@ export const ADMIN_SECTIONS: AdminSection[] = [
   "features", "rules", "alerts", "maintenance", "faqs", "events",
   "ban-appeals", "contact", "email-test", "send-email", "live-announcement",
   "email-diagnostics", "reports", "bot-dashboard", "bot-management",
-  "bot-config", "punishments", "console", "mysql", "database", "servers-status", "store", "orders",
+  "bot-config", "punishments", "console", "mc-chats", "mysql", "database", "servers-status", "store", "orders",
   "signup-funnel",
   "vote-links", "partners", "tiers", "memberships", "account-removals", "seasons", "tab-animations", "server-panel", "skripts", "game-modes", "skywarssmp", "site-pages",
   "mod-skripts", "mod-servers", "mod-mods", "mod-reviews",
@@ -254,6 +255,7 @@ const items: NavItem[] = [
   { kind: "link", id: "email-diagnostics", icon: ShieldCheck, label: "Email Diagnostics" },
   { kind: "link", id: "reports", icon: Flag, label: "Reports" },
   { kind: "link", id: "console", icon: Code, label: "Console" },
+  { kind: "link", id: "mc-chats", icon: Code, label: "Minecraft Chats" },
   { kind: "section", title: "Moderation Tools", icon: ShieldCheck },
   { kind: "link", id: "mod-skripts", icon: FileText, label: "Community Skripts" },
   { kind: "link", id: "mod-servers", icon: Server, label: "Community Servers" },

@@ -72,6 +72,7 @@ import Status from "./pages/Status.tsx";
 import StatusIncident from "./pages/StatusIncident.tsx";
 import StatusUnsubscribe from "./pages/StatusUnsubscribe.tsx";
 import EmailSubscription from "./pages/EmailSubscription.tsx";
+import MinecraftChat from "./pages/MinecraftChat.tsx";
 import GameModeDetail from "./pages/GameModeDetail.tsx";
 import SkywarsSMP from "./pages/SkywarsSMP";
 import Gamemode from "./pages/Gamemode";
@@ -199,6 +200,8 @@ const Shell = () => {
               <Route path="/checkout" element={<Checkout />} />
 
               <Route path="/live" element={<Live />} />
+              <Route path="/chat" element={<MinecraftChat />} />
+              <Route path="/chat/:slug" element={<MinecraftChat />} />
               <Route path="/famous-streamers" element={<FamousStreamers />} />
               <Route path="/hall-of-fame" element={<HallOfFame />} />
               <Route path="/creator-hub" element={<CreatorHub />} />

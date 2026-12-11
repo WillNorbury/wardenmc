@@ -1,0 +1,8 @@
+DROP POLICY "Anyone sees enabled chats" ON public.minecraft_chat_channels;
+DROP POLICY "Admins manage chats" ON public.minecraft_chat_channels;
+CREATE POLICY "Visitors see enabled chats" ON public.minecraft_chat_channels FOR SELECT TO anon USING (enabled);
+CREATE POLICY "Members see chats" ON public.minecraft_chat_channels FOR SELECT TO authenticated USING (enabled OR (select private.has_role((select auth.uid()),'admin'::app_role)) OR (select private.has_role((select auth.uid()),'owner'::app_role)));
+CREATE POLICY "Admins add chats" ON public.minecraft_chat_channels FOR INSERT TO authenticated WITH CHECK ((select private.has_role((select auth.uid()),'admin'::app_role)) OR (select private.has_role((select auth.uid()),'owner'::app_role)));
+CREATE POLICY "Admins edit chats" ON public.minecraft_chat_channels FOR UPDATE TO authenticated USING ((select private.has_role((select auth.uid()),'admin'::app_role)) OR (select private.has_role((select auth.uid()),'owner'::app_role))) WITH CHECK ((select private.has_role((select auth.uid()),'admin'::app_role)) OR (select private.has_role((select auth.uid()),'owner'::app_role)));
+CREATE POLICY "Admins remove chats" ON public.minecraft_chat_channels FOR DELETE TO authenticated USING ((select private.has_role((select auth.uid()),'admin'::app_role)) OR (select private.has_role((select auth.uid()),'owner'::app_role)));
+CREATE INDEX minecraft_chat_sends_channel_idx ON public.minecraft_chat_sends(channel_id);

@@ -97,6 +97,7 @@ const edgeErrorMessage = async (error: unknown): Promise<string> => {
 };
 import { PunishmentsAdminSection } from "@/components/admin/PunishmentsAdminSection";
 import { ConsoleAdminSection } from "@/components/admin/ConsoleAdminSection";
+import { MinecraftChatsAdminSection } from "@/components/admin/MinecraftChatsAdminSection";
 import { SendEmailAdminSection } from "@/components/admin/SendEmailAdminSection";
 import { EmailDiagnosticsSection } from "@/components/admin/EmailDiagnosticsSection";
 import { ApplicationStatusEmailEditor } from "@/components/admin/ApplicationStatusEmailEditor";
@@ -194,6 +195,7 @@ const sectionMeta: Record<AdminSection, { title: string; description: string }> 
       "Browse bans, mutes, kicks, and warnings from the network database. Unban or unmute players from the web (silent by default).",
   },
   console: { title: "Owner Console", description: "Terminal-style admin console. Type `help` for available commands." },
+  "mc-chats": { title: "Minecraft Chats", description: "Link website chats to the Discord channels your game chat bridge uses." },
   mysql: { title: "LiteBans MySQL", description: "Connect and edit the LiteBans database directly. Use with caution." },
   database: {
     title: "Site database",
@@ -396,6 +398,7 @@ const Admin = () => {
           {section === "bot-management" && (isOwner ? <BotManagementSection /> : denied)}
           {section === "bot-config" && (isOwner ? <DiscordConfigSection /> : denied)}
           {section === "console" && (isOwner ? <ConsoleAdminSection /> : denied)}
+          {section === "mc-chats" && <MinecraftChatsAdminSection />}
           {section === "mysql" && (isOwner ? <MySqlAdminSection /> : denied)}
           {section === "database" && (isOwner ? <DbAdminSection /> : denied)}
           {section === "servers-status" && <ServersStatusAdminSection />}

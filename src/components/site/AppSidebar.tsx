@@ -43,6 +43,7 @@ import {
   ShoppingBag,
   ShoppingCart,
   Compass,
+  MessagesSquare,
 } from "lucide-react";
 import AccountControls from "./AccountControls";
 
@@ -108,6 +109,7 @@ const mediaGroup: NavGroup = {
   label: "Streaming",
   items: [
     { to: "/live", label: "Live", icon: Radio },
+    { to: "/chat", label: "Minecraft Chat", icon: MessagesSquare },
     { to: "/famous-streamers", label: "Famous Streamers", icon: Radio },
     { to: "/clips", label: "Clips", icon: Film },
   ],
