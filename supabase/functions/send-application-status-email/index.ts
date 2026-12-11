@@ -1,3 +1,4 @@
+import { memberAllowsEmail } from '../_shared/email-opt-outs.ts'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { marked } from 'npm:marked@12'
@@ -80,6 +81,10 @@ Deno.serve(async (req) => {
   if (appErr) return json({ error: appErr.message }, 500)
   if (!app) return json({ error: 'Application not found' }, 404)
   if (!app.user_id) return json({ error: 'Application has no user_id', skipped: true }, 200)
+
+  if (!(await memberAllowsEmail(admin, app.user_id, 'notify_applications'))) {
+    return json({ skipped: true, reason: 'Applicant turned off application emails' }, 200)
+  }
 
   const { data: userLookup, error: lookupErr } = await admin.auth.admin.getUserById(app.user_id)
   if (lookupErr) return json({ error: lookupErr.message }, 500)

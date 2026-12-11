@@ -1,3 +1,4 @@
+import { memberAllowsEmail } from '../_shared/email-opt-outs.ts'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { EmailAPIError } from 'npm:@lovable.dev/email-js@0.1.0'
@@ -76,7 +77,7 @@ Deno.serve(async (req) => {
   const authorEmail = await emailOf(post.user_id)
 
   // Confirmation to the author that their post is published
-  if (authorEmail) {
+  if (authorEmail && (await memberAllowsEmail(admin, post.user_id, 'notify_updates'))) {
     await send('author', 'post-published', authorEmail, {
       authorName: nameOf(authorProfile),
       content: post.content,

@@ -96,7 +96,7 @@ Deno.serve(async (req) => {
     } else {
       // Collect every confirmed user's email, paginated
       const recipients = new Set<string>()
-      const optedOut = await optedOutUserIds(admin)
+      const optedOut = await optedOutUserIds(admin, 'notify_updates')
       let page = 1
       const perPage = 1000
       while (true) {

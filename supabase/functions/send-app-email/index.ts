@@ -1,3 +1,4 @@
+import { emailAllows } from '../_shared/email-opt-outs.ts'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { EmailAPIError } from 'npm:@lovable.dev/email-js@0.1.0'
@@ -212,6 +213,13 @@ Deno.serve(async (req) => {
       error_message: errorMessage ?? null,
     })
     if (error) console.error('Failed to write email_send_log row', error)
+  }
+
+  // Honour the recipient's website email choices for member notifications.
+  const KIND: Record<string, 'notify_tickets' | 'notify_applications'> = { 'ticket-reply': 'notify_tickets', 'application-status': 'notify_applications' }
+  if (KIND[templateName] && recipientEmail && !(await emailAllows(supabase, recipientEmail, KIND[templateName]))) {
+    await log('suppressed', 'Recipient turned off these emails')
+    return new Response(JSON.stringify({ success: true, skipped: true, reason: 'recipient_opted_out' }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
   }
 
   try {

@@ -1,4 +1,4 @@
 
 - Built-in slash-command reply texts come from one shared list: defaults in `supabase/functions/_shared/discord-reply-texts.ts`, global overrides in `site_content` key `discord_command_replies` (edited in Admin → Bot → Reply texts), and per-server overrides in `discord_guild_reply_texts` (service-role only) merged last so they win. `src/lib/discord-reply-texts.ts` mirrors the defaults — keep both files in sync, and never accept arbitrary reply keys.
 - Minecraft chats: `minecraft-chat` bridges website↔Discord only (bot REST, cached, linked mc_username to send); game↔Discord is the servers' plugin.
-- Website unsubscribes live in profiles_private.preferences.email_subscribed=false; every bulk sender (news, changelog, broadcast groups) skips them via _shared/email-opt-outs.ts, while explicit Direct/BCC sends are unaffected.
+- Website email choices (preferences.email_subscribed and notify_* flags) are honoured by every member-notification sender through _shared/email-opt-outs.ts; explicit Direct/BCC sends and security/account emails are exempt.

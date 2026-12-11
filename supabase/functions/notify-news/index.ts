@@ -101,7 +101,7 @@ Deno.serve(async (req) => {
       list = [testEmail]
     } else {
       const recipients = new Set<string>()
-      const optedOut = await optedOutUserIds(admin)
+      const optedOut = await optedOutUserIds(admin, 'notify_news')
       let page = 1
       const perPage = 1000
       while (true) {
