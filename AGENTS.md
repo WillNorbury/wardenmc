@@ -38,3 +38,5 @@
 - Profiles use `/@name` via `/:handle` routes (Router can't match `@` mid-segment); UserProfile 404s non-`@` handles; `/user/:slug` redirects.
 - Admin verification reuses profiles.verified and its protected trigger; save reads back the flag so denied changes cannot appear successful.
 - External plugin download links open only via `openExternalPluginLink` (http(s) + visitor confirmation) so pages never silently send downloaders offsite.
+
+- Clip share pages are capped static HTML generated from public listed clips before dev/build; video metadata uses the listed-only streaming GET mode of clip-playback-urls (never expiring signed URLs in HTML), and Copy link falls back for clips not yet published.

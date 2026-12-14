@@ -4,10 +4,10 @@
   "version": "5.15.7",
   "type": "module",
   "scripts": {
-    "predev": "bunx tsx scripts/generate-sitemap.ts",
+    "predev": "bunx tsx scripts/generate-sitemap.ts && bun scripts/generate-clip-shares.ts",
     "dev": "vite",
     "changelog:check": "bunx tsx scripts/changelog-check.ts",
-    "prebuild": "bunx tsx scripts/generate-sitemap.ts && bunx tsx scripts/changelog-check.ts && bunx tsx scripts/generate-version.ts",
+    "prebuild": "bunx tsx scripts/generate-sitemap.ts && bun scripts/generate-clip-shares.ts && bunx tsx scripts/changelog-check.ts && bunx tsx scripts/generate-version.ts",
     "build": "vite build",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
