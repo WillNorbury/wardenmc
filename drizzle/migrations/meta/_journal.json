@@ -281,6 +281,13 @@
       "when": 1797033243864,
       "tag": "0039_auto_follow_official_accounts",
       "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1797319801277,
+      "tag": "0040_security_private_profile_and_discover_publish",
+      "breakpoints": true
     }
   ]
 }

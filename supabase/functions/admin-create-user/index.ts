@@ -85,6 +85,19 @@ Deno.serve(async (req) => {
     if (is_admin) roleSet.add("admin");
     roleSet.delete("default");
 
+    // Only an owner may grant owner-level roles.
+    const OWNER_LEVEL = new Set(["owner", "founder", "star"]);
+    if ([...roleSet].some((r) => OWNER_LEVEL.has(r))) {
+      const { data: ownerRow } = await admin
+        .from("user_roles").select("role").eq("user_id", user.id).eq("role", "owner").maybeSingle();
+      if (!ownerRow) {
+        return new Response(JSON.stringify({ error: "Only an owner can grant owner-level roles" }), {
+          status: 403,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+    }
+
     if (roleSet.size > 0) {
       // Remove any existing rows for these roles to avoid unique conflicts, then insert
       await admin

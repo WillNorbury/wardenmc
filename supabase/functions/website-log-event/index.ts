@@ -65,7 +65,18 @@ Deno.serve(async (req) => {
     const title = cap(body.title, 120)!;
     const detail = cap(body.detail, 500);
     let linkUrl = cap(body.url, 300);
-    if (linkUrl && !/^https?:\/\//i.test(linkUrl) && !linkUrl.startsWith("/")) linkUrl = undefined;
+    // Only links to this site: absolute https on a trusted host, or a site-relative path.
+    if (linkUrl) {
+      if (linkUrl.startsWith("/") && !linkUrl.startsWith("//") && !linkUrl.startsWith("/\\")) {
+        linkUrl = `https://warden.rip${linkUrl}`;
+      } else {
+        try {
+          const u = new URL(linkUrl);
+          const trusted = ["warden.rip", "www.warden.rip", "carnagemc.net", "wardennetwork.lovable.app"];
+          linkUrl = u.protocol === "https:" && trusted.includes(u.hostname.toLowerCase()) ? u.toString() : undefined;
+        } catch { linkUrl = undefined; }
+      }
+    }
     const actor = cap(body.actor, 80);
 
     const supabase = createClient(

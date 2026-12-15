@@ -122,6 +122,13 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
+    // Signed-in members only, so outsiders can't use the site to look up invites.
+    const authHeader = req.headers.get("Authorization") ?? "";
+    if (!authHeader.startsWith("Bearer ")) return json({ ok: false, error: "Sign in required" }, 401);
+    const authRes = await fetch(`${Deno.env.get("SUPABASE_URL")}/auth/v1/user`, {
+      headers: { Authorization: authHeader, apikey: Deno.env.get("SUPABASE_ANON_KEY") ?? "" },
+    });
+    if (!authRes.ok) return json({ ok: false, error: "Sign in required" }, 401);
     const url = new URL(req.url);
     const raw = url.searchParams.get("invite") ?? url.searchParams.get("code") ?? "";
     const fallbacks: string[] = [];

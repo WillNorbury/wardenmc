@@ -97,12 +97,12 @@ describe("post reply notifications", () => {
   });
 });
 
-function staffEmailFixture(templateName: string) {
+function staffEmailFixture(templateName: string, storedAddress = true) {
   const sendTemplateEmail = vi.fn(async () => ({ sent: true }));
   const listUsers = vi.fn(async () => ({ data: { users: [] } }));
   const insert = vi.fn(async () => ({ error: null }));
   const client = {
-    from: () => ({ insert }),
+    from: () => ({ insert, select: () => ({ ilike: () => ({ limit: async () => ({ data: storedAddress ? [{ id: "x" }] : [] }) }) }) }),
     rpc: async () => ({ data: true }),
     auth: {
       getUser: async () => ({ data: { user: { id: "admin", email: "admin@example.test" } } }),
@@ -133,6 +133,14 @@ describe("staff transactional replies", () => {
       expect.any(Object),
     );
     expect(f.listUsers).not.toHaveBeenCalled();
+  });
+
+  it.each(["contact-reply", "ban-appeal-status"])("blocks %s to an address nobody wrote in from", async (templateName) => {
+    const f = staffEmailFixture(templateName, false);
+    const response = await f.run();
+
+    expect(response.status).toBe(403);
+    expect(f.sendTemplateEmail).not.toHaveBeenCalled();
   });
 
   it("keeps unrelated staff templates restricted to confirmed members", async () => {

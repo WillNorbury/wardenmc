@@ -4,6 +4,16 @@ export const QUERY_TIMEOUT_MS = 5000;
 const TABLES = new Set(["profiles", "community_clips", "clip_comments", "clip_likes", "changelog_entries", "ban_appeals", "support_tickets"]);
 const PROFILE_COLUMNS = new Set(["id", "mc_username", "display_name", "avatar_url", "bio", "created_at", "twitch_login"]);
 const PROFILE_WRITES = new Set(["display_name", "avatar_url", "bio", "twitch_login"]);
+// Columns the owner tool may write per table; ownership, IDs and audit fields are never caller-chosen.
+const WRITE_COLUMNS: Record<string, Set<string>> = {
+  profiles: PROFILE_WRITES,
+  community_clips: new Set(["title", "description"]),
+  clip_comments: new Set(["clip_id", "user_id", "body"]),
+  clip_likes: new Set(["clip_id", "user_id"]),
+  changelog_entries: new Set(["title", "content", "category", "version", "entry_date", "published", "image_url"]),
+  ban_appeals: new Set(["status", "admin_response"]),
+  support_tickets: new Set(["status", "priority", "category"]),
+};
 export function assertOwner(userId: string | undefined) {
   if (userId !== OWNER_ID) throw new Error("Forbidden — this tool is locked to the site owner account.");
 }
@@ -91,6 +101,8 @@ export function compileDataQuery(parsed: unknown): DataQuery {
       query.rows = [Object.fromEntries(pairs)];
     }
   }
+  const allowed = WRITE_COLUMNS[table];
+  if (!allowed || query.rows.some(row => Object.keys(row).some(c => !allowed.has(c)))) return fail();
   if (table === "profiles") {
     if (query.columns.includes("*")) query.columns = [...PROFILE_COLUMNS];
     if ([...query.columns, ...query.filters.map(f => f.column), ...query.order.map(o => o.column)].some(c => !PROFILE_COLUMNS.has(c))) return fail();

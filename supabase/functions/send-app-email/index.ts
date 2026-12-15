@@ -196,8 +196,15 @@ Deno.serve(async (req) => {
       bodyHtmlOverride = undefined
       bodyTextOverride = undefined
       fromOverride = TEMPLATE_FROM[templateName] ?? fromOverride
-      if (!STAFF_INBOX_TEMPLATES.has(templateName) && !STAFF_EXTERNAL_RECIPIENT_TEMPLATES.has(templateName)) {
-        const wanted = String(recipientEmail ?? '').trim().toLowerCase()
+      const wanted = String(recipientEmail ?? '').trim().toLowerCase()
+      let storedExternal = false
+      if (STAFF_EXTERNAL_RECIPIENT_TEMPLATES.has(templateName) && wanted) {
+        // Replies may only go to an address someone actually wrote in from.
+        const table = templateName === 'contact-reply' ? 'contact_messages' : 'ban_appeals'
+        const { data: match } = await supabase.from(table).select('id').ilike('email', wanted.replace(/[\\%_]/g, (c) => '\\' + c)).limit(1)
+        storedExternal = (match?.length ?? 0) > 0
+      }
+      if (!STAFF_INBOX_TEMPLATES.has(templateName) && !storedExternal) {
         if (!wanted) return forbidden()
         let found = false
         for (let page = 1; page <= 50 && !found; page++) {

@@ -98,13 +98,17 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       saveAppearance(DEFAULT_PREFS.theme, DEFAULT_PREFS.palette);
       return;
     }
-    supabase.rpc("get_my_private_profile").then(({ data, error }) => {
+    // Private settings are only returned once this device is verified, so load them after the gate passes.
+    const load = () => supabase.rpc("get_my_private_profile").then(({ data, error }) => {
       if (!active || error) return;
       const row = Array.isArray(data) ? data[0] : null;
-      const prefs = row?.preferences as UserPreferences | undefined;
+      if (!row) return;
+      const prefs = row.preferences as UserPreferences | undefined;
       saveAppearance(normalizeTheme(prefs?.theme), normalizePalette(prefs?.palette), normalizeCustomTheme(prefs?.custom_theme), normalizeCustomPointer(prefs?.custom_pointer), prefs?.pointer_image);
     });
-    return () => { active = false; };
+    load();
+    window.addEventListener("device-verified", load);
+    return () => { active = false; window.removeEventListener("device-verified", load); };
   }, [session?.user.id, loading]);
 
   return (

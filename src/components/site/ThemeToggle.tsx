@@ -13,6 +13,8 @@ const persistTheme = (theme: ThemePref) => {
     try {
       const { data } = await supabase.rpc("get_my_private_profile");
       const row = Array.isArray(data) ? data[0] : null;
+      // No row means settings aren't readable yet (device not verified); never overwrite them blind.
+      if (!row) return;
       const prefs = { ...((row?.preferences as Record<string, unknown>) ?? {}), theme };
       await supabase.rpc("set_my_preferences", { _prefs: prefs });
     } catch { /* keep the local choice if the save fails */ }

@@ -45,16 +45,11 @@ Deno.serve(async (req) => {
     const valid = (clips ?? []).filter((c) => c.storage_path && c.storage_path.split("/")[0] === c.user_id);
     if (!valid.length) return json({ urls: {} });
 
-    const { data: signed, error: signError } = await admin.storage
-      .from("community-clips")
-      .createSignedUrls(valid.map((c) => c.storage_path), 3600);
-    if (signError) return json({ error: "Playback links could not be created" }, 500);
-
+    // Return the streaming endpoint, which re-checks that the clip is still listed on
+    // every request, instead of long-lived storage links that outlive a removed clip.
+    const base = `${Deno.env.get("SUPABASE_URL")}/functions/v1/clip-playback-urls`;
     const urls: Record<string, string> = {};
-    for (const c of valid) {
-      const s = signed?.find((x) => x.path === c.storage_path);
-      if (s?.signedUrl) urls[c.id] = s.signedUrl;
-    }
+    for (const c of valid) urls[c.id] = `${base}?clip=${encodeURIComponent(c.id)}`;
     return json({ urls });
   } catch {
     return json({ error: "Unexpected error" }, 500);

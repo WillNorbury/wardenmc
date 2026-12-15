@@ -69,8 +69,9 @@ Deno.serve(async (req) => {
     const tDb = String(c.database_name ?? "").trim() || saved?.database_name || Deno.env.get("LITEBANS_MYSQL_DATABASE");
     const savedHost = saved?.host || Deno.env.get("LITEBANS_MYSQL_HOST");
     const savedPort = Number(saved?.port ?? Deno.env.get("LITEBANS_MYSQL_PORT") ?? "3306");
-    if ((tHost !== savedHost || tPort !== savedPort) && !String(c.password ?? "")) {
-      return json(400, { error: "Enter credentials explicitly when testing a different destination." });
+    // Tests only reach the saved database server; save a new host/port first.
+    if (!savedHost || tHost !== savedHost || tPort !== savedPort) {
+      return json(400, { error: "Save the new host and port first, then test the connection." });
     }
     if (!tHost || !tUser || !tPass || !tDb) {
       return json(200, { ok: false, error: "Missing host, username, password or database." });

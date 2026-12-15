@@ -62,7 +62,7 @@ export const DeviceVerificationGate = ({ children }: { children: ReactNode }) =>
         setMaskedEmail(data.email ?? null);
         setStatus("required");
       } else if (data?.required === false) {
-        setStatus("ok");
+        setStatus("ok"); window.dispatchEvent(new Event("device-verified"));
       } else {
         setStatus("error");
       }
@@ -150,7 +150,7 @@ export const DeviceVerificationGate = ({ children }: { children: ReactNode }) =>
         ? "Device verified — you'll stay signed in here for 30 days."
         : "Device verified.",
     );
-    setStatus("ok");
+    setStatus("ok"); window.dispatchEvent(new Event("device-verified"));
   };
 
   const resend = async () => {

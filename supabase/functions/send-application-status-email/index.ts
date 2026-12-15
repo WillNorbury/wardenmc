@@ -27,6 +27,16 @@ interface RequestBody {
   dashboardUrl?: string
 }
 
+const TRUSTED_SITE_HOSTS = new Set(['warden.rip', 'www.warden.rip', 'carnagemc.net', 'wardennetwork.lovable.app'])
+function safeDashboardUrl(value: unknown): string {
+  if (typeof value !== 'string') return SITE_URL
+  try {
+    const u = new URL(value)
+    if (u.protocol === 'https:' && TRUSTED_SITE_HOSTS.has(u.hostname.toLowerCase())) return u.toString()
+  } catch { /* fall through */ }
+  return SITE_URL
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders })
@@ -98,7 +108,7 @@ Deno.serve(async (req) => {
     applicationType: app.type ?? '',
     status: body.status,
     reviewerNotes: body.reviewerNotes ?? '',
-    dashboardUrl: body.dashboardUrl || SITE_URL,
+    dashboardUrl: safeDashboardUrl(body.dashboardUrl),
   }
 
   // Look up admin-editable override for this status variant
