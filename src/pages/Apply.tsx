@@ -24,6 +24,12 @@ import {
 import { SEO } from "@/components/site/SEO";
 import { cn } from "@/lib/utils";
 
+/** Applications that live at their own address instead of /apply/:slug. */
+export const APPLICATION_PATHS: Record<string, string> = {
+  skywarssmp: "/skywarssmp/apply",
+  dupeh: "/dupeh/apply",
+};
+
 export type ApplicationType = {
   id: string;
   slug: string;
@@ -158,7 +164,7 @@ const Apply = ({ fixedSlug, applicationPath }: { fixedSlug?: string; application
             return (
               <Link
                 key={t.id}
-                to={t.accepting ? (t.slug === "skywarssmp" ? "/skywarssmp/apply" : `/apply/${t.slug}`) : "#"}
+                to={t.accepting ? (APPLICATION_PATHS[t.slug] ?? `/apply/${t.slug}`) : "#"}
                 onClick={(e) => {
                   if (!t.accepting) {
                     e.preventDefault();

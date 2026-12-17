@@ -52,6 +52,7 @@ const LegacyUserRedirect = () => {
 import ApplicationStatus from "./pages/ApplicationStatus.tsx";
 import Apply from "./pages/Apply.tsx";
 import SkywarsSMPApply from "./pages/SkywarsSMPApply.tsx";
+import DupeHApply from "./pages/DupeHApply.tsx";
 import Partners from "./pages/Partners.tsx";
 import PartnerDetail from "./pages/PartnerDetail.tsx";
 import Changelog from "./pages/Changelog.tsx";
@@ -178,6 +179,7 @@ const Shell = () => {
               <Route path="/connect" element={<Connect />} />
               <Route path="/skywarssmp" element={<SkywarsSMP />} />
               <Route path="/skywarssmp/apply" element={<SkywarsSMPApply />} />
+              <Route path="/dupeh/apply" element={<DupeHApply />} />
               <Route path="/skywarssmp/discord" element={<SkywarsDiscord />} />
               <Route path="/team" element={<Team />} />
               <Route path="/applications" element={<ApplicationStatus />} />

@@ -48,6 +48,7 @@ export const entries: SitemapEntry[] = [
   { path: "/apply", changefreq: "monthly", priority: "0.6" },
   { path: "/skywarssmp", changefreq: "monthly", priority: "0.7" },
   { path: "/skywarssmp/apply", changefreq: "monthly", priority: "0.6" },
+  { path: "/dupeh/apply", changefreq: "monthly", priority: "0.6" },
   { path: "/changelog", changefreq: "weekly", priority: "0.6" },
   { path: "/status", changefreq: "hourly", priority: "0.5" },
 ]

@@ -19,7 +19,14 @@ describe("SkywarsSMP application route", () => {
   });
 
   it("links the SkywarsSMP application card to the custom address", () => {
-    expect(APPLY).toContain('t.slug === "skywarssmp" ? "/skywarssmp/apply" : `/apply/${t.slug}`');
+    expect(APPLY).toContain('skywarssmp: "/skywarssmp/apply"');
+    expect(APPLY).toContain("APPLICATION_PATHS[t.slug] ?? `/apply/${t.slug}`");
+  });
+
+  it("serves the DupeH application at /dupeh/apply", () => {
+    expect(APP).toContain('<Route path="/dupeh/apply" element={<DupeHApply />} />');
+    expect(APPLY).toContain('dupeh: "/dupeh/apply"');
+    expect(SITEMAP).toContain('{ path: "/dupeh/apply", changefreq: "monthly", priority: "0.6" }');
   });
 
   it("includes the public application page in the sitemap", () => {
