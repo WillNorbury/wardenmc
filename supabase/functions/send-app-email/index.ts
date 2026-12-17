@@ -1,4 +1,5 @@
 import { emailAllows } from '../_shared/email-opt-outs.ts'
+import { APPLICATION_ALERT_EMAIL_ACCOUNT_IDS } from '../_shared/application-alert-recipients.ts'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { EmailAPIError } from 'npm:@lovable.dev/email-js@0.1.0'
@@ -234,6 +235,36 @@ Deno.serve(async (req) => {
   if (KIND[templateName] && recipientEmail && !(await emailAllows(supabase, recipientEmail, KIND[templateName]))) {
     await log('suppressed', 'Recipient turned off these emails')
     return new Response(JSON.stringify({ success: true, skipped: true, reason: 'recipient_opted_out' }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
+  }
+
+  // Some application types also email named reviewers. The accounts are fixed
+  // server-side and only used when such an application was really just filed.
+  if (templateName === 'application-admin') {
+    const appType = String(templateData?.applicationType ?? '')
+    const accountIds = APPLICATION_ALERT_EMAIL_ACCOUNT_IDS[appType] ?? []
+    if (accountIds.length > 0) {
+      const since = new Date(Date.now() - 15 * 60 * 1000).toISOString()
+      const { data: recent } = await supabase.from('applications').select('id').eq('type', appType).gte('created_at', since).limit(1)
+      if (recent?.length) {
+        const inbox = (Deno.env.get('ALERT_EMAIL') ?? '').trim().toLowerCase()
+        for (const accountId of accountIds) {
+          try {
+            const { data } = await supabase.auth.admin.getUserById(accountId)
+            const email = data?.user?.email
+            if (!email || !data.user.email_confirmed_at || email.toLowerCase() === inbox) continue
+            const extra = await sendTemplateEmail(templateName, email, {
+              templateData,
+              idempotencyKey: idempotencyKey ? `${idempotencyKey}-${accountId}` : undefined,
+              from: fromOverride,
+            })
+            const { error: logErr } = await supabase.from('email_send_log').insert({ template_name: templateName, recipient_email: email, status: extra.sent ? 'sent' : 'suppressed' })
+            if (logErr) console.error('Failed to write email_send_log row', logErr)
+          } catch (e) {
+            console.error('Extra application reviewer email failed', { accountId, message: e instanceof Error ? e.message : String(e) })
+          }
+        }
+      }
+    }
   }
 
   try {

@@ -1,5 +1,21 @@
 export const SKYWARSSMP_APPLICATION_ALERT_DISCORD_ID = "1384337259108630598";
 
+/** Discord accounts that get a DM for every DupeH application. */
+export const DUPEH_APPLICATION_ALERT_DISCORD_IDS = ["1384337259108630598", "1222382483190845480"];
+
+/**
+ * Site accounts (WillNorbury, skywars869) that also get the staff email for
+ * each application type. Addresses are read from the accounts at send time.
+ */
+export const APPLICATION_ALERT_EMAIL_ACCOUNT_IDS: Record<string, string[]> = {
+  dupeh: ["a9ff5e2f-cad4-4805-9acd-095065d18179", "4f65e079-e955-4cf4-b4ad-d117dc6f1b7e"],
+};
+
+const EXTRA_DISCORD_IDS: Record<string, string[]> = {
+  skywarssmp: [SKYWARSSMP_APPLICATION_ALERT_DISCORD_ID],
+  dupeh: DUPEH_APPLICATION_ALERT_DISCORD_IDS,
+};
+
 export type ApplicationAlertRecipient = {
   id: string;
   discord_id: string;
@@ -10,12 +26,10 @@ export function applicationAlertRecipients(
   applicationType: string,
   staffRecipients: ApplicationAlertRecipient[],
 ): ApplicationAlertRecipient[] {
-  const additional = applicationType === "skywarssmp"
-    ? [{
-      id: `discord:${SKYWARSSMP_APPLICATION_ALERT_DISCORD_ID}`,
-      discord_id: SKYWARSSMP_APPLICATION_ALERT_DISCORD_ID,
-    }]
-    : [];
+  const additional = (EXTRA_DISCORD_IDS[applicationType] ?? []).map((discord_id) => ({
+    id: `discord:${discord_id}`,
+    discord_id,
+  }));
 
   const recipients = new Map<string, ApplicationAlertRecipient>();
   for (const recipient of [...staffRecipients, ...additional]) {
