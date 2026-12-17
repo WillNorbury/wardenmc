@@ -288,6 +288,13 @@
       "when": 1797319801277,
       "tag": "0040_security_private_profile_and_discover_publish",
       "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1797480975675,
+      "tag": "0041_security_reviews_store_private_profile_visibility",
+      "breakpoints": true
     }
   ]
 }
