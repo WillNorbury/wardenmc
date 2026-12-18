@@ -31,7 +31,7 @@ const GameModes = () => {
     <div className="min-h-screen flex flex-col bg-background">
       <SEO
         title="Game Modes — Warden Network"
-        description="Explore every Warden Network game mode: Survival, Lifesteal, 4Dupe and Hub-2. Features, gameplay details and how to join each world."
+        description="Explore Warden Network game modes, their features, gameplay details and how to join each world."
         path="/gamemodes"
       />
       

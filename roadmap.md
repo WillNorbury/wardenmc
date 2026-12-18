@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Retire 4Dupe, RoxxMC and EclipseSMP routes and joining-directory links; retain SkywarsSMP and Lifesteal, check sitemap and route regression tests.
+- [ ] Announce server-page retirement changelog 64c3b05b-f12b-4c32-9b8e-5a013cc6ceb8 on Discord and by email — both senders require a signed-in staff session; entry is published in Admin → Changelog.
 - [x] Dedicated clip share pages with real thumbnail, video metadata, listed-only streaming playback and Copy link fallback; 12 tests pass and browser playback/copy verified. Generated before dev/build; publish required for the new public share pages.
 - [ ] Deliver clip-sharing changelog 250d12ac-050d-4a82-9bd4-b17dce89b2bf to Discord and subscribers — both endpoints returned 401; requires an authorized staff session.
 - [x] Fix both email delivery findings: post-reply notifications again default to on unless the member opted out, and staff contact/ban-appeal replies may reach guest addresses without reopening unrelated arbitrary-recipient templates. Five regression tests plus 27 related tests pass; both functions deployed and both findings resolved. Changelog 4f10ea34-772e-47ef-8a57-56c9b8b94283 posted to Discord and subscriber email sends confirmed.
