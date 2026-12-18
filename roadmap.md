@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Add Back to website to the Admin heading and sidebar; navigation test confirms return home without signing out, build passes.
+- [ ] Check Admin exit on the user's signed-in phone and announce changelog 9658940f-26a0-4b9e-9507-a5b49d6f58b0 — no matching preview account is available; Discord and email senders need a signed-in staff session.
 - [x] Make the phone sidebar button clearly labelled Menu, with a solid background, larger touch target and safe-area placement; phone open/close/navigation/scroll and desktop sidebar checked in the browser.
 - [ ] Announce phone-menu changelog 0efc920d-c658-4b60-acb5-39ffb77ccd1d on Discord and by email — both senders require a signed-in staff session; entry is published in Admin → Changelog.
 - [x] Retire 4Dupe, RoxxMC and EclipseSMP routes and joining-directory links; retain SkywarsSMP and Lifesteal, check sitemap and route regression tests.

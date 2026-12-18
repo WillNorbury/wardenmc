@@ -51,6 +51,7 @@ import {
   Trophy,
   UserX,
   Crown,
+  ArrowLeft,
 } from "lucide-react";
 
 export type AdminSection =
@@ -410,6 +411,16 @@ export const AdminLayout = ({
         </nav>
 
         <div className="mt-auto border-t p-2 shrink-0">
+          <Button
+            asChild
+            variant="ghost"
+            className={cn("w-full", isCollapsed ? "h-9 w-9 p-0" : "justify-start gap-3 px-3")}
+          >
+            <Link to="/" aria-label="Back to website" onClick={() => setMobileOpen(false)}>
+              <ArrowLeft className="h-4 w-4" />
+              {!isCollapsed && "Back to website"}
+            </Link>
+          </Button>
           {!isCollapsed && user && <div className="px-3 py-2 text-xs text-muted-foreground truncate">{user.email}</div>}
           <Button
             variant="ghost"
@@ -453,7 +464,7 @@ export const AdminLayout = ({
             <div className="container max-w-[1400px] py-8 md:py-12">
               {/* Mobile top bar */}
               <div className="flex md:hidden items-center justify-between mb-5">
-                <Button variant="ghost" size="icon" onClick={() => setMobileOpen(true)}>
+                <Button variant="ghost" size="icon" aria-label="Open admin menu" onClick={() => setMobileOpen(true)}>
                   <Menu className="h-5 w-5" />
                 </Button>
                 <LiveClock />
@@ -461,6 +472,12 @@ export const AdminLayout = ({
               </div>
 
               <div className="mb-3 text-xs font-semibold uppercase text-primary">WARDENMC • ADMIN CONSOLE</div>
+              <Button asChild variant="outline" size="sm" className="mb-4">
+                <Link to="/">
+                  <ArrowLeft className="mr-2 h-4 w-4" />
+                  Back to website
+                </Link>
+              </Button>
               <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                 <div className="min-w-0">
                   <h1 className="font-display text-4xl font-black tracking-tight md:text-5xl">{title}</h1>
