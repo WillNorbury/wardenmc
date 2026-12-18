@@ -1,5 +1,6 @@
 import { AdminOverviewDashboard } from "@/components/admin/AdminOverviewDashboard";
 import { confirm } from "@/lib/confirm";
+import { changelogSendResult } from "@/lib/changelog-send-result";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "@/lib/auth";
@@ -4010,9 +4011,8 @@ const ChangelogTab = () => {
       body: { entryId: entry.id },
     });
     setBroadcastingId(null);
-    if (error) return toast.error(`Send failed: ${error.message}`);
-    if (data?.ok) toast.success(`Queued to ${data.queued ?? 0} subscriber${data.queued === 1 ? "" : "s"}`);
-    else toast.error(data?.error ?? "Send failed");
+    const result = await changelogSendResult(data, error);
+    toast[result.kind](result.message);
   };
 
   const sendTest = async (entryId: string) => {
@@ -4026,13 +4026,11 @@ const ChangelogTab = () => {
       body: { entryId, testEmail: email },
     });
     setTestSending(false);
-    if (error) return toast.error(`Test send failed: ${error.message}`);
-    if (data?.ok) {
-      toast.success(`Test email queued to ${email}`);
+    const result = await changelogSendResult(data, error);
+    toast[result.kind](result.message);
+    if (result.kind === "success") {
       setTestFor(null);
       setTestEmail("");
-    } else {
-      toast.error(data?.error ?? "Test send failed");
     }
   };
 
@@ -4088,9 +4086,9 @@ const ChangelogTab = () => {
 
     // Notify all subscribed users when a new published entry is created
     if (!editing.id && saved?.id && saved?.published) {
-      supabase.functions.invoke("notify-changelog", { body: { entryId: saved.id } }).then(({ data, error: ne }) => {
-        if (ne) toast.error(`Email notify failed: ${ne.message}`);
-        else if (data?.ok) toast.success(`Notified ${data.queued ?? 0} subscriber${data.queued === 1 ? "" : "s"}`);
+      supabase.functions.invoke("notify-changelog", { body: { entryId: saved.id } }).then(async ({ data, error: ne }) => {
+        const result = await changelogSendResult(data, ne);
+        toast[result.kind](result.message);
       });
     }
 

@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Correct all three Admin changelog email result messages: lost responses are unconfirmed, partial sends are warnings, and confirmed refusals retain their reason. Four regression tests pass; sending logs confirm accepted emails followed by a limit. No emails retried.
+- [ ] Verify corrected messages in the user's signed-in Admin; live email sending was deliberately not repeated. No new email announcement attempted while sends are limited.
 - [x] Show the entire Admin panel in a pop-out over the homepage with a non-scrolling Menu/Close strip. Sample-content phone and desktop browser checks confirm menu selection, Close and Escape; five navigation tests pass. Real signed-in Admin remains unverified.
 - [ ] Announce Admin window changelog 91165d73-618f-4081-a001-9d989c1a648b — both Discord and email senders need a signed-in staff session.
 - [x] Add Back to website to the Admin heading and sidebar; navigation test confirms return home without signing out, build passes.
