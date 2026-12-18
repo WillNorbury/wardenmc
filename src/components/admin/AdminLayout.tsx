@@ -1,10 +1,11 @@
 import { ReactNode, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger, TooltipProvider } from "@/components/ui/tooltip";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
 import logo from "@/assets/warden-network-icon.png";
@@ -52,6 +53,7 @@ import {
   UserX,
   Crown,
   ArrowLeft,
+  X,
 } from "lucide-react";
 
 export type AdminSection =
@@ -290,6 +292,7 @@ export const AdminLayout = ({
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const isMobile = useIsMobile();
+  const navigate = useNavigate();
   const { signOut, user } = useAuth();
 
   const visibleItems = items.filter((it) => {
@@ -440,11 +443,23 @@ export const AdminLayout = ({
 
   return (
     <TooltipProvider delayDuration={0}>
-      <div className="flex min-h-screen bg-background text-foreground">
+      <Dialog open onOpenChange={(open) => { if (!open) navigate("/"); }}>
+        <DialogContent aria-describedby={undefined} onPointerDownOutside={(event) => event.preventDefault()} className="flex h-[calc(100dvh-2rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] w-[calc(100%-1rem)] max-w-[1500px] flex-col gap-0 overflow-hidden rounded-2xl p-0 text-foreground shadow-2xl md:h-[92dvh] md:w-[94vw] [&>button]:hidden">
+          <div className="flex shrink-0 items-center justify-between gap-2 border-b bg-card px-3 py-2">
+            <Button variant="outline" aria-label="Open admin menu" className="h-11 gap-2" onClick={() => isMobile ? setMobileOpen(true) : setCollapsed(!collapsed)}>
+              <Menu className="h-5 w-5" />
+              Menu
+            </Button>
+            <DialogTitle className="text-sm">Admin panel</DialogTitle>
+            <Button asChild variant="ghost" className="h-11 gap-2">
+              <Link to="/" aria-label="Close admin panel"><X className="h-5 w-5" /><span>Close</span></Link>
+            </Button>
+          </div>
+      <div className="flex min-h-0 flex-1 bg-background">
         {/* Desktop sidebar */}
         <aside
           className={cn(
-            "relative hidden md:flex flex-col h-screen sticky top-0 border-r bg-card transition-all duration-300 ease-in-out",
+            "relative hidden md:flex shrink-0 flex-col h-full border-r bg-card transition-all duration-300 ease-in-out",
             collapsed ? "w-20" : "w-64",
           )}
         >
@@ -454,23 +469,15 @@ export const AdminLayout = ({
         {/* Mobile drawer */}
         <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
           <SheetContent side="left" className="p-0 w-72 flex flex-col bg-card">
+            <SheetTitle className="sr-only">Admin menu</SheetTitle>
             {navContent(true)}
           </SheetContent>
         </Sheet>
 
-        <ScrollArea className="h-screen flex-1 w-full">
+        <ScrollArea className="h-full min-w-0 flex-1 w-full">
           {/* Header band — matches the Plugin Directory shell */}
           <section className="border-b border-border/70 bg-card/30">
             <div className="container max-w-[1400px] py-8 md:py-12">
-              {/* Mobile top bar */}
-              <div className="flex md:hidden items-center justify-between mb-5">
-                <Button variant="ghost" size="icon" aria-label="Open admin menu" onClick={() => setMobileOpen(true)}>
-                  <Menu className="h-5 w-5" />
-                </Button>
-                <LiveClock />
-                <ThemeToggle />
-              </div>
-
               <div className="mb-3 text-xs font-semibold uppercase text-primary">WARDENMC • ADMIN CONSOLE</div>
               <Button asChild variant="outline" size="sm" className="mb-4">
                 <Link to="/">
@@ -497,6 +504,8 @@ export const AdminLayout = ({
           </main>
         </ScrollArea>
       </div>
+        </DialogContent>
+      </Dialog>
     </TooltipProvider>
   );
 };

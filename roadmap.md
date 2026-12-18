@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Show the entire Admin panel in a pop-out over the homepage with a non-scrolling Menu/Close strip. Sample-content phone and desktop browser checks confirm menu selection, Close and Escape; five navigation tests pass. Real signed-in Admin remains unverified.
+- [ ] Announce Admin window changelog 91165d73-618f-4081-a001-9d989c1a648b — both Discord and email senders need a signed-in staff session.
 - [x] Add Back to website to the Admin heading and sidebar; navigation test confirms return home without signing out, build passes.
 - [ ] Check Admin exit on the user's signed-in phone and announce changelog 9658940f-26a0-4b9e-9507-a5b49d6f58b0 — no matching preview account is available; Discord and email senders need a signed-in staff session.
 - [x] Make the phone sidebar button clearly labelled Menu, with a solid background, larger touch target and safe-area placement; phone open/close/navigation/scroll and desktop sidebar checked in the browser.

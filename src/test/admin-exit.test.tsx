@@ -18,7 +18,9 @@ describe("Leaving Admin", () => {
         </Routes>
       </MemoryRouter>,
     );
-    fireEvent.click(screen.getAllByRole("link", { name: "Back to website" })[0]);
+    expect(screen.getByRole("dialog", { name: "Admin panel" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Open admin menu" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("link", { name: "Close admin panel" }));
     expect(screen.getByRole("heading", { name: "Website home" })).toBeInTheDocument();
     expect(signOut).not.toHaveBeenCalled();
   });

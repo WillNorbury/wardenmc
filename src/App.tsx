@@ -121,6 +121,11 @@ const Shell = () => {
               </SidebarTrigger>
             )}
             {!isBlankPage && <IntroVideoGate />}
+            {pathname.startsWith("/admin") && (
+              <div aria-hidden="true" {...{ inert: "" }} className="pointer-events-none fixed inset-0 overflow-hidden">
+                <Index />
+              </div>
+            )}
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/auth" element={<Auth />} />
