@@ -87,6 +87,7 @@ import Organization from "./pages/Organization.tsx";
 import OrganizationSettings from "./pages/OrganizationSettings.tsx";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/site/AppSidebar";
+import { Menu } from "lucide-react";
 
 const queryClient = new QueryClient();
 
@@ -113,8 +114,11 @@ const Shell = () => {
             {!hideSidebar && (
               <SidebarTrigger
                 aria-label="Open menu"
-                className="fixed left-3 top-3 z-50 h-10 w-10 touch-manipulation bg-background/85 text-muted-foreground backdrop-blur hover:text-foreground md:hidden"
-              />
+                className="fixed left-[max(0.75rem,env(safe-area-inset-left))] top-[calc(env(safe-area-inset-top)+0.75rem)] z-40 h-11 w-auto gap-2 rounded-xl border border-border bg-background px-3 text-foreground shadow-lg touch-manipulation md:hidden"
+              >
+                <Menu className="h-5 w-5" aria-hidden="true" />
+                <span>Menu</span>
+              </SidebarTrigger>
             )}
             {!isBlankPage && <IntroVideoGate />}
             <Routes>

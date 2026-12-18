@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Make the phone sidebar button clearly labelled Menu, with a solid background, larger touch target and safe-area placement; phone open/close/navigation/scroll and desktop sidebar checked in the browser.
+- [ ] Announce phone-menu changelog 0efc920d-c658-4b60-acb5-39ffb77ccd1d on Discord and by email — both senders require a signed-in staff session; entry is published in Admin → Changelog.
 - [x] Retire 4Dupe, RoxxMC and EclipseSMP routes and joining-directory links; retain SkywarsSMP and Lifesteal, check sitemap and route regression tests.
 - [ ] Announce server-page retirement changelog 64c3b05b-f12b-4c32-9b8e-5a013cc6ceb8 on Discord and by email — both senders require a signed-in staff session; entry is published in Admin → Changelog.
 - [x] Dedicated clip share pages with real thumbnail, video metadata, listed-only streaming playback and Copy link fallback; 12 tests pass and browser playback/copy verified. Generated before dev/build; publish required for the new public share pages.
