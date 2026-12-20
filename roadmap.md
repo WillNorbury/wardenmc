@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Add WardenMC Terms at /terms and Privacy Policy at /privacy with aliases, footer/legal links and sitemap entries. Operator: WardenMC, Australia. Desktop/phone section and cross-link checks, 13 navigation tests and build pass.
+- [ ] Announce legal-pages changelog 2c1a123a-905a-4e4a-a1bd-2703f3f18580 — Discord and email senders returned 401 and require a signed-in staff session. Legal content needs the operator’s professional review before reliance.
 - [x] Match all 16 screenshot staff ranks on /staff and in Admin role choices; three regression tests, phone/desktop navigation checks and build pass. New ranks added without changing assignments or write protections.
 - [ ] Verify role assignment in the real signed-in Admin and announce changelog 8fa26984-f300-41b9-8abc-553bc9703066 — no matching requester preview account; Discord and email senders need a staff session.
 - [x] Restyle /staff after the Netherite reference with Warden staff, rank navigation, skin cards, and an application link; desktop and phone checks pass, build OK.

@@ -66,6 +66,16 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://warden.rip/terms</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://warden.rip/privacy</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://warden.rip/users</loc>
     <changefreq>daily</changefreq>
     <priority>0.5</priority>

@@ -12,6 +12,8 @@ export const NAV_LINKS: { to: string; label: string; icon?: LucideIcon }[] = [
   { to: "/discord", label: "", icon: DiscordMark },
   { to: "/partners", label: "Partners" },
   { to: "/apply", label: "Apply" },
+  { to: "/terms", label: "Terms of Service" },
+  { to: "/privacy", label: "Privacy Policy" },
 ];
 
 const Footer = () => (

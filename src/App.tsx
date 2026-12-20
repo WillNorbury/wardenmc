@@ -19,6 +19,8 @@ import OAuthConsent from "./pages/OAuthConsent.tsx";
 import TwitchReturn from "./pages/oauth/TwitchReturn";
 import Admin from "./pages/Admin.tsx";
 import Staff from "./pages/Staff.tsx";
+import Terms from "./pages/Terms";
+import Privacy from "./pages/Privacy";
 import Users from "./pages/Users.tsx";
 import Discord from "./pages/Discord.tsx";
 import Yapin from "./pages/Yapin.tsx";
@@ -136,6 +138,10 @@ const Shell = () => {
               <Route path="/admin/*" element={<AdminTabRedirect />} />
 
               <Route path="/staff" element={<Staff />} />
+              <Route path="/terms" element={<Terms />} />
+              <Route path="/tos" element={<Navigate to="/terms" replace />} />
+              <Route path="/privacy" element={<Privacy />} />
+              <Route path="/privacy-policy" element={<Navigate to="/privacy" replace />} />
               <Route path="/users" element={<Users />} />
               <Route path="/members" element={<Users />} />
               <Route path="/discord" element={<Discord />} />
