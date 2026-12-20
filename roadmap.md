@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Keep Terms and Privacy desktop contents visible while scrolling; browser checks confirm both lists stay at the top and section links work, with phone contents preserved. Build passes.
+- [ ] Announce scrolling-contents changelog 29cc708a-23dc-4a81-956e-f376df66eb69 — Discord and email senders require a signed-in staff session.
 - [x] Add WardenMC Terms at /terms and Privacy Policy at /privacy with aliases, footer/legal links and sitemap entries. Operator: WardenMC, Australia. Desktop/phone section and cross-link checks, 13 navigation tests and build pass.
 - [ ] Announce legal-pages changelog 2c1a123a-905a-4e4a-a1bd-2703f3f18580 — Discord and email senders returned 401 and require a signed-in staff session. Legal content needs the operator’s professional review before reliance.
 - [x] Match all 16 screenshot staff ranks on /staff and in Admin role choices; three regression tests, phone/desktop navigation checks and build pass. New ranks added without changing assignments or write protections.

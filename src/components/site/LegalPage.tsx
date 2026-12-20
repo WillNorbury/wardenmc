@@ -40,7 +40,7 @@ const LegalPage = ({ doc }: { doc: LegalDoc }) => {
   }, [doc]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <div className="legal-page min-h-screen flex flex-col bg-background">
       <SEO title={`${doc.title} ${doc.highlight} — Warden Network`} description={doc.seoDescription} path={doc.path} />
       
       <main className="flex-1">
@@ -71,7 +71,7 @@ const LegalPage = ({ doc }: { doc: LegalDoc }) => {
               {doc.sections.map((s) => <a key={s.id} href={`#${s.id}`} className="text-sm text-primary">{s.heading}</a>)}
             </nav>
           </details>
-          <nav aria-label="Sections" className="hidden lg:block lg:sticky lg:top-24">
+          <nav aria-label="Sections" className="hidden lg:block lg:sticky lg:top-8 lg:max-h-[calc(100dvh-4rem)] lg:overflow-y-auto">
             <ul className="space-y-1 border-l border-border/60">
               {doc.sections.map((s) => (
                 <li key={s.id}>
