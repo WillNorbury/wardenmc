@@ -4817,6 +4817,9 @@ export type Database = {
         | "helpers"
         | "beta_tester"
         | "star"
+        | "staff_manager"
+        | "media_manager"
+        | "jr_mod"
       application_status: "pending" | "approved" | "rejected" | "reviewed"
       application_type: "staff" | "builder" | "youtuber"
       org_member_role: "owner" | "admin" | "member"
@@ -5007,6 +5010,9 @@ export const Constants = {
         "helpers",
         "beta_tester",
         "star",
+        "staff_manager",
+        "media_manager",
+        "jr_mod",
       ],
       application_status: ["pending", "approved", "rejected", "reviewed"],
       application_type: ["staff", "builder", "youtuber"],

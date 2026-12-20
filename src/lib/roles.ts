@@ -1,24 +1,30 @@
 export const ALL_ROLES = [
   { value: "founder", label: "Founder", emoji: "🏆" },
-  { value: "star", label: "*", emoji: "✦" },
   { value: "owner", label: "Owner", emoji: "👑" },
+  { value: "director", label: "Director", emoji: "🛡️" },
+  { value: "exec_manager", label: "Executive", emoji: "💼" },
+  { value: "manager", label: "Manager", emoji: "📌" },
+  { value: "staff_manager", label: "Staff Manager", emoji: "📌" },
+  { value: "community_manager", label: "Community Manager", emoji: "💬" },
+  { value: "media_manager", label: "Media Manager", emoji: "📰" },
+  { value: "developer", label: "Developer", emoji: "🔧" },
+  { value: "sr_admin", label: "Senior Admin", emoji: "🛡️" },
+  { value: "admin", label: "Admin", emoji: "🛡️" },
+  { value: "sr_mod", label: "Senior Moderator", emoji: "⚡" },
+  { value: "mod", label: "Moderator", emoji: "🔨" },
+  { value: "jr_mod", label: "Junior Moderator", emoji: "🔨" },
+  { value: "helper", label: "Helper", emoji: "🟢" },
+  { value: "trainee", label: "Trainee", emoji: "🌱" },
+  { value: "star", label: "*", emoji: "✦" },
   { value: "management", label: "Management", emoji: "🗂️" },
   { value: "discord_manager", label: "Discord Manager", emoji: "💬" },
   { value: "sr_manager", label: "Sr Manager", emoji: "📌" },
-  { value: "manager", label: "Manager", emoji: "📌" },
   { value: "dev_team", label: "Dev Team", emoji: "🧑‍💻" },
   { value: "head_developer", label: "Head Developer", emoji: "🔧" },
-  { value: "developer", label: "Developer", emoji: "🔧" },
   { value: "admins", label: "Admins", emoji: "🛡️" },
-  { value: "sr_admin", label: "Sr Admin", emoji: "🛡️" },
-  { value: "admin", label: "Admin", emoji: "🛡️" },
   { value: "mods", label: "Mods", emoji: "⚡" },
-  { value: "sr_mod", label: "Sr Mod", emoji: "⚡" },
-  { value: "mod", label: "Mod", emoji: "🔨" },
   { value: "helpers", label: "Helpers", emoji: "💚" },
   { value: "sr_helper", label: "Sr Helper", emoji: "💚" },
-  { value: "helper", label: "Helper", emoji: "🟢" },
-  { value: "trainee", label: "Trainee", emoji: "🌱" },
   { value: "builder", label: "Builder", emoji: "🛠️" },
   { value: "beta_tester", label: "Beta Tester", emoji: "🧪" },
   { value: "partner", label: "Partner", emoji: "🤝" },
@@ -34,7 +40,15 @@ export const ALL_ROLES = [
 
 export type AppRole = typeof ALL_ROLES[number]["value"];
 
+/** Public directory hierarchy; legacy staff roles remain assignable separately. */
+export const STAFF_DIRECTORY_ROLES = [
+  "founder", "owner", "director", "exec_manager", "manager", "staff_manager",
+  "community_manager", "media_manager", "developer", "sr_admin", "admin",
+  "sr_mod", "mod", "jr_mod", "helper", "trainee",
+] as const satisfies readonly AppRole[];
+
 export const STAFF_ROLES: AppRole[] = [
+  "director", "exec_manager", "staff_manager", "community_manager", "media_manager", "jr_mod",
   "founder",
   "star",
   "owner",

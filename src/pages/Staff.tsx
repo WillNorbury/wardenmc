@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import Footer from "@/components/site/Footer";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { supabase } from "@/integrations/supabase/client";
-import { ALL_ROLES, type AppRole } from "@/lib/roles";
+import { ALL_ROLES, STAFF_DIRECTORY_ROLES, type AppRole } from "@/lib/roles";
 import { userProfilePath, userProfileSlug } from "@/lib/userSlug";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, ShieldCheck } from "lucide-react";
@@ -18,22 +18,8 @@ type StaffMember = {
   affiliate_count: number;
 };
 
-const STAFF_ROLES: AppRole[] = [
-  "founder",
-  "owner",
-  "manager",
-  "developer",
-  "sr_admin",
-  "admin",
-  "sr_mod",
-  "mod",
-  "sr_helper",
-  "helper",
-  "trainee",
-];
-
 const roleRank = (r: AppRole) => {
-  const idx = ALL_ROLES.findIndex((x) => x.value === r);
+  const idx = STAFF_DIRECTORY_ROLES.findIndex((x) => x === r);
   return idx === -1 ? 999 : idx;
 };
 
@@ -44,7 +30,7 @@ const Staff = () => {
   useEffect(() => {
     document.title = "Staff — Warden Network";
     (async () => {
-      const { data: roles } = await supabase.from("user_roles").select("user_id,role").in("role", STAFF_ROLES);
+      const { data: roles } = await supabase.from("user_roles").select("user_id,role").in("role", [...STAFF_DIRECTORY_ROLES]);
       const ids = Array.from(new Set((roles ?? []).map((r) => r.user_id)));
       if (ids.length === 0) {
         setLoading(false);
@@ -84,10 +70,10 @@ const Staff = () => {
   }, []);
 
   // Group by role
-  const grouped = STAFF_ROLES.map((role) => ({
+  const grouped = STAFF_DIRECTORY_ROLES.map((role) => ({
     role,
     members: members.filter((m) => m.role === role),
-  })).filter((g) => g.members.length > 0);
+  }));
 
   const rankName = (role: AppRole) => ALL_ROLES.find((r) => r.value === role)?.label ?? role;
 
@@ -132,6 +118,7 @@ const Staff = () => {
                     <h2 id={`staff-heading-${role}`} className="font-display text-2xl font-semibold tracking-tight">{rankName(role)}</h2>
                     <span className="text-[10px] uppercase tracking-widest text-muted-foreground">{members.length} {members.length === 1 ? "member" : "members"}</span>
                   </div>
+                  {members.length === 0 && <p className="rounded-md border border-dashed border-border px-5 py-6 text-sm text-muted-foreground">No members assigned to this rank yet.</p>}
                   <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 md:gap-4">
                     {members.map((m) => {
                       const name = m.display_name ?? m.mc_username ?? "Unknown";
