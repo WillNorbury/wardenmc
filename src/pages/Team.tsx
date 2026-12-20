@@ -26,14 +26,6 @@ const TEAM: Member[] = [
     facts: ["Reviews SkywarsSMP applications", "Moderates SkywarsSMP"],
     askFor: "Ask skywars869 questions about SkywarsSMP",
   },
-  {
-    icon: roxxLogo,
-    name: "roxxtifed",
-    role: "RoxxMC Founder",
-    bio: "roxxtifed runs RoxxMC, keeps the server fair and fun.",
-    facts: ["Moderates RoxxMC", "Loves playing WardenMC"],
-    askFor: "Ask roxxtifed questions about RoxxMC",
-  },
 ];
 
 const initials = (n: string) =>
@@ -51,7 +43,6 @@ const Team = () => {
 
   return (
     <div className="flex min-h-screen flex-col">
-      
       <main className="container max-w-[1000px] flex-1 pt-10 pb-20">
         <h1 className="font-display text-6xl leading-none tracking-wide md:text-7xl">
           The people <span className="text-gradient">behind Warden</span>
