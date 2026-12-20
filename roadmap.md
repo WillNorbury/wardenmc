@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Restyle /staff after the Netherite reference with Warden staff, rank navigation, skin cards, and an application link; desktop and phone checks pass, build OK.
+- [ ] Announce staff directory changelog e4973390-3759-4746-9655-1c59965348fe — Discord and email senders require a signed-in staff session.
 - [x] Correct all three Admin changelog email result messages: lost responses are unconfirmed, partial sends are warnings, and confirmed refusals retain their reason. Four regression tests pass; sending logs confirm accepted emails followed by a limit. No emails retried.
 - [ ] Verify corrected messages in the user's signed-in Admin; live email sending was deliberately not repeated. No new email announcement attempted while sends are limited.
 - [x] Show the entire Admin panel in a pop-out over the homepage with a non-scrolling Menu/Close strip. Sample-content phone and desktop browser checks confirm menu selection, Close and Escape; five navigation tests pass. Real signed-in Admin remains unverified.

@@ -1,13 +1,12 @@
 import { useEffect, useState } from "react";
 import Footer from "@/components/site/Footer";
-import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { supabase } from "@/integrations/supabase/client";
-import { ALL_ROLES, roleLabel, type AppRole } from "@/lib/roles";
+import { ALL_ROLES, type AppRole } from "@/lib/roles";
 import { userProfilePath, userProfileSlug } from "@/lib/userSlug";
 import { Link } from "react-router-dom";
-import { GlassCard, PageHero, Reveal } from "@/components/site/ui-kit";
-import { ShieldCheck } from "lucide-react";
+import { ArrowUpRight, ShieldCheck } from "lucide-react";
+import { SEO } from "@/components/site/SEO";
 import { Skeleton } from "@/components/ui/skeleton";
 
 type StaffMember = {
@@ -90,105 +89,74 @@ const Staff = () => {
     members: members.filter((m) => m.role === role),
   })).filter((g) => g.members.length > 0);
 
+  const rankName = (role: AppRole) => ALL_ROLES.find((r) => r.value === role)?.label ?? role;
+
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      
-      <main className="flex-1">
-        <PageHero
-          eyebrow={
-            <>
-              <ShieldCheck className="h-3 w-3 mr-1" /> The Team
-            </>
-          }
-          title="Meet the"
-          highlight="Staff"
-          description="The people keeping Warden Network running smoothly — moderation, development, builds and support."
-        >
-          {!loading && members.length > 0 && (
-            <div className="flex flex-wrap gap-2">
-              <Badge variant="secondary" className="border-primary/30">
-                {members.length} member{members.length === 1 ? "" : "s"}
-              </Badge>
-              <Badge variant="secondary" className="border-primary/30">
-                {grouped.length} rank{grouped.length === 1 ? "" : "s"}
-              </Badge>
-            </div>
-          )}
-        </PageHero>
+      <SEO title="Staff — Warden Network" description="Meet the Warden Network staff team and apply to join us." path="/staff" />
+      <main className="flex-1 mx-auto w-full max-w-6xl px-5 pb-24 pt-24 md:px-10 md:pt-12">
+        <header className="border-b border-border pb-8 md:pb-10">
+          <p className="mb-5 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+            <ShieldCheck className="h-3.5 w-3.5 text-primary" /> Community
+          </p>
+          <h1 className="font-display text-4xl font-bold tracking-tight md:text-5xl">Staff</h1>
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-5">
+            <p className="text-sm text-muted-foreground">Warden Network staff team.</p>
+            <Link to="/apply" className="inline-flex items-center gap-3 rounded-md text-sm font-semibold text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background">
+              Join the team <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </header>
 
-        <div className="container pb-24 max-w-[1400px]">
-          {loading ? (
-            <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-              {Array.from({ length: 8 }).map((_, i) => (
-                <Skeleton key={i} className="h-24 rounded-2xl" />
+        {loading ? (
+          <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4" aria-label="Loading staff">
+            {Array.from({ length: 8 }).map((_, i) => <Skeleton key={i} className="h-72 rounded-md" />)}
+          </div>
+        ) : grouped.length === 0 ? (
+          <div className="mt-8 rounded-md border border-border bg-card p-10 text-center">
+            <p className="text-muted-foreground">No staff members to show yet.</p>
+          </div>
+        ) : (
+          <div className="mt-8 grid items-start gap-8 md:grid-cols-[180px_minmax(0,1fr)] md:gap-10">
+            <nav aria-label="Staff ranks" className="flex flex-wrap gap-1 rounded-md border border-border bg-card p-2 md:sticky md:top-6 md:flex-col">
+              {grouped.map(({ role, members }) => (
+                <a key={role} href={`#staff-${role}`} className="flex min-h-10 items-center justify-between gap-5 rounded-sm px-3 py-2 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary focus-visible:bg-primary/10 focus-visible:text-primary focus-visible:outline-none">
+                  <span>{rankName(role)}</span><span className="text-[10px] tabular-nums">{members.length}</span>
+                </a>
               ))}
-            </div>
-          ) : grouped.length === 0 ? (
-            <GlassCard className="p-12 text-center">
-              <p className="text-muted-foreground">No staff members to show yet.</p>
-            </GlassCard>
-          ) : (
-            <div className="space-y-14">
-              {grouped.map(({ role, members }, gi) => (
-                <section key={role}>
-                  <Reveal delay={gi * 60}>
-                    <div className="flex items-center gap-3 mb-5">
-                      <h2 className="font-display text-lg md:text-xl font-black tracking-tight">{roleLabel(role)}</h2>
-                      <span className="h-px flex-1 bg-gradient-to-r from-primary/40 to-transparent" />
-                      <Badge variant="secondary" className="border-primary/30">
-                        {members.length}
-                      </Badge>
-                    </div>
-                  </Reveal>
-                  <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                    {members.map((m, i) => {
+            </nav>
+            <div className="min-w-0 space-y-12">
+              {grouped.map(({ role, members }) => (
+                <section key={role} id={`staff-${role}`} className="scroll-mt-24 md:scroll-mt-8" aria-labelledby={`staff-heading-${role}`}>
+                  <div className="mb-6 flex items-center justify-between gap-4 border-b border-border pb-4">
+                    <h2 id={`staff-heading-${role}`} className="font-display text-2xl font-semibold tracking-tight">{rankName(role)}</h2>
+                    <span className="text-[10px] uppercase tracking-widest text-muted-foreground">{members.length} {members.length === 1 ? "member" : "members"}</span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 md:gap-4">
+                    {members.map((m) => {
                       const name = m.display_name ?? m.mc_username ?? "Unknown";
-                      const initials = name.slice(0, 2).toUpperCase();
-                      const skin = m.mc_username ? `https://mc-heads.net/avatar/${m.mc_username}/96` : null;
-                      const slug = userProfileSlug({
-                        id: m.user_id,
-                        display_name: m.display_name,
-                        mc_username: m.mc_username,
-                      });
+                      const slug = userProfileSlug({ id: m.user_id, display_name: m.display_name, mc_username: m.mc_username });
                       return (
-                        <Reveal key={m.user_id} delay={i * 45}>
-                          <GlassCard interactive className="h-full">
-                            <div data-context-user-id={m.user_id} className="p-5">
-                              <Link
-                                to={userProfilePath({
-                                  id: m.user_id,
-                                  display_name: m.display_name,
-                                  mc_username: m.mc_username,
-                                })}
-                                className="flex items-center gap-4"
-                              >
-                                <Avatar className="h-14 w-14 ring-2 ring-primary/30">
-                                  <AvatarImage src={skin ?? m.avatar_url ?? undefined} alt={name} />
-                                  <AvatarFallback>{initials}</AvatarFallback>
-                                </Avatar>
-                                <div className="min-w-0">
-                                  <p className="font-semibold truncate">{name}</p>
-                                  <p className="text-xs text-primary/90 truncate">{roleLabel(m.role)}</p>
-                                </div>
-                              </Link>
-                              <Link
-                                to={`/@${slug}/affiliates`}
-                                className="mt-3 inline-block text-sm text-muted-foreground hover:underline"
-                              >
-                                <strong className="text-foreground">{m.affiliate_count}</strong> Affiliate
-                                {m.affiliate_count === 1 ? "" : "s"}
-                              </Link>
-                            </div>
-                          </GlassCard>
-                        </Reveal>
+                        <article key={m.user_id} data-context-user-id={m.user_id} className="group overflow-hidden rounded-md border border-border bg-card transition-colors hover:border-primary/50">
+                          <Link to={userProfilePath({ id: m.user_id, display_name: m.display_name, mc_username: m.mc_username })} className="block px-4 pt-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
+                            <Avatar className="mx-auto h-44 w-full rounded-none sm:h-48">
+                              <AvatarImage src={m.mc_username ? `https://mc-heads.net/body/${encodeURIComponent(m.mc_username)}/180` : m.avatar_url ?? undefined} alt={`Minecraft skin of ${name}`} className="object-contain transition-transform duration-200 group-hover:-translate-y-1" />
+                              <AvatarFallback className="mx-auto my-auto h-20 w-20 rounded-xl bg-primary/10 text-2xl font-bold text-primary">{name.slice(0, 2).toUpperCase()}</AvatarFallback>
+                            </Avatar>
+                            <p className="mt-4 truncate border-t border-border py-4 text-center text-sm font-medium">{name}</p>
+                          </Link>
+                          <Link to={`/@${slug}/affiliates`} className="block px-2 pb-3 text-center text-[11px] text-muted-foreground hover:text-primary hover:underline">
+                            {m.affiliate_count} Affiliate{m.affiliate_count === 1 ? "" : "s"}
+                          </Link>
+                        </article>
                       );
                     })}
                   </div>
                 </section>
               ))}
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </main>
       <Footer />
     </div>
