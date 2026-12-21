@@ -73,13 +73,11 @@ import { CustomRolesManager, type CustomRole } from "@/components/admin/CustomRo
 import { ALL_ROLES, roleLabel, isStaffRole, type AppRole } from "@/lib/roles";
 import { usePermissions } from "@/lib/usePermissions";
 import { canManageMemberVerification, saveAdminMemberProfile } from "@/lib/member-verification";
-import { FeaturesTab } from "@/components/admin/FeaturesTab";
 import { RulesTab } from "@/components/admin/RulesTab";
 import { NewsAnnouncementsTab } from "@/pages/AdminNews";
 import { PermissionsTab } from "@/components/admin/PermissionsTab";
 import { MaintenanceTab } from "@/pages/AdminMaintenance";
 import AdminFaqsPage from "@/pages/AdminFaqs";
-import AdminEventsPage from "@/pages/AdminEvents";
 
 import { ReportsAdminSection } from "@/components/admin/ReportsAdminSection";
 
@@ -109,17 +107,13 @@ import { StoreAdminSection } from "@/components/admin/StoreAdminSection";
 import { OrdersAdminSection } from "@/components/admin/OrdersAdminSection";
 import SignupFunnelAdminSection from "@/components/admin/SignupFunnelAdminSection";
 import { CreatorCodesAdminSection } from "@/components/admin/CreatorCodesAdminSection";
-import { VoteLinksAdminSection } from "@/components/admin/VoteLinksAdminSection";
 import { GameModesAdminSection } from "@/components/admin/GameModesAdminSection";
 import { PartnersAdminSection } from "@/components/admin/PartnersAdminSection";
-import { PlayerTiersAdminSection } from "@/components/admin/PlayerTiersAdminSection";
 import { MembershipTiersAdminSection } from "@/components/admin/MembershipTiersAdminSection";
 import { AccountRemovalsAdminSection } from "@/components/admin/AccountRemovalsAdminSection";
-import { SeasonsAdminSection } from "@/components/admin/SeasonsAdminSection";
 import { TabAnimationsAdminSection } from "@/components/admin/TabAnimationsAdminSection";
 import { ServerPanelAdminSection } from "@/components/admin/ServerPanelAdminSection";
 import { ServerDashboardAdminSection } from "@/components/admin/ServerDashboardAdminSection";
-import { SitePagesAdminSection } from "@/components/admin/SitePagesAdminSection";
 import {
   SkriptsModerationSection,
   ServersModerationSection,
@@ -159,12 +153,10 @@ const sectionMeta: Record<AdminSection, { title: string; description: string }> 
   changelog: { title: "Changelog", description: "Publish server updates by date and category." },
   applications: { title: "Applications", description: "Review staff, builder, and content creator applications." },
   apply: { title: "Apply — Types", description: "Add, edit, or remove the categories shown on /apply." },
-  features: { title: "Features", description: "Add, edit, reorder, and remove features shown on the website." },
   rules: { title: "Rules", description: "Edit the sections shown on the public Rules page." },
   alerts: { title: "Alert Settings", description: "Configure webhook payload templates and alert recipients." },
   maintenance: { title: "Maintenance", description: "Update the maintenance page content, branding, and allowlist." },
   faqs: { title: "FAQs", description: "Manage frequently asked questions." },
-  events: { title: "Events", description: "Schedule and manage server events." },
   "bot-dashboard": {
     title: "Discord Bot — Dashboard",
     description: "Status and overview of the Warden Network Discord bot.",
@@ -212,14 +204,11 @@ const sectionMeta: Record<AdminSection, { title: string; description: string }> 
     title: "Sign-up Funnel",
     description: "See how many visitors reach the sign-up form and how many finish.",
   },
-  "vote-links": { title: "Vote Links", description: "Manage the vote sites shown on /vote." },
   partners: { title: "Partners", description: "Manage the partners shown in the sidebar Partners dropdown." },
   "account-removals": {
     title: "Deleted / Banned Accounts",
     description: "Historical log of removed and suspended accounts.",
   },
-  tiers: { title: "Player Tiers", description: "Add players to the public tier list at /tiers." },
-  seasons: { title: "Seasons", description: "Manage seasons, dates, highlights and winners shown on /seasons." },
   "tab-animations": { title: "Tab Animations", description: "Manage animated TAB list lines shown on /tab." },
   memberships: {
     title: "Membership Tiers",
@@ -230,10 +219,6 @@ const sectionMeta: Record<AdminSection, { title: string; description: string }> 
     description: "Monitor the live server, manage maps, and send player moderation commands.",
   },
   skripts: { title: "Skripts", description: "Upload and download Skript (.sk) files staff can add to the server." },
-  "site-pages": {
-    title: "Site Pages",
-    description: "Create and edit standalone content pages such as /guides, /about, /roadmap and /credits.",
-  },
   "mod-skripts": { title: "Community Skripts", description: "Moderate member-uploaded Skripts." },
   "mod-servers": { title: "Community Servers", description: "Moderate member-submitted servers." },
   "mod-mods": { title: "Mods", description: "Publish, feature or remove mods." },
@@ -380,12 +365,10 @@ const Admin = () => {
             </div>
           )}
 
-          {section === "features" && <FeaturesTab />}
           {section === "rules" && <RulesTab />}
           {section === "alerts" && <AlertsTab />}
           {section === "maintenance" && <MaintenanceTab />}
           {section === "faqs" && <AdminFaqsPage />}
-          {section === "events" && <AdminEventsPage />}
           {section === "ban-appeals" && <BanAppealsAdminSection />}
           {section === "contact" && <ContactAdminSection />}
           {section === "email-test" && <EmailTestSection />}
@@ -411,12 +394,9 @@ const Admin = () => {
               <CreatorCodesAdminSection />
             </div>
           )}
-          {section === "vote-links" && <VoteLinksAdminSection />}
           {section === "partners" && <PartnersAdminSection />}
-          {section === "tiers" && <PlayerTiersAdminSection />}
           {section === "memberships" && <MembershipTiersAdminSection />}
           {section === "account-removals" && <AccountRemovalsAdminSection />}
-          {section === "seasons" && <SeasonsAdminSection />}
           {section === "tab-animations" && <TabAnimationsAdminSection />}
           {section === "server-panel" && (
             <div className="space-y-8">
@@ -427,7 +407,6 @@ const Admin = () => {
           {section === "skripts" && <AdminSkriptsSection />}
           {section === "game-modes" && <GameModesAdminSection />}
           {section === "skywarssmp" && <SkywarsSMPAdminSection />}
-          {section === "site-pages" && <SitePagesAdminSection />}
           {section === "mod-skripts" && <SkriptsModerationSection />}
           {section === "mod-servers" && <ServersModerationSection />}
           {section === "mod-mods" && <ModsModerationSection />}

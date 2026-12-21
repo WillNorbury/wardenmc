@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Remove disconnected Vote Links, Player Tiers, Seasons, Events, Site Pages and Features Admin editors; preserve records, useful operational tools and member-dashboard memberships. Menu and retired-link regression tests pass; real signed-in Admin menu remains unchecked because no requester preview account is available.
+- [ ] Announce cleanup changelog 075e3265-533a-4e3b-9db5-969d11220c0d — Discord and email senders require a signed-in staff session.
 - [x] Keep Terms and Privacy desktop contents visible while scrolling; browser checks confirm both lists stay at the top and section links work, with phone contents preserved. Build passes.
 - [ ] Announce scrolling-contents changelog 29cc708a-23dc-4a81-956e-f376df66eb69 — Discord and email senders require a signed-in staff session.
 - [x] Add WardenMC Terms at /terms and Privacy Policy at /privacy with aliases, footer/legal links and sitemap entries. Operator: WardenMC, Australia. Desktop/phone section and cross-link checks, 13 navigation tests and build pass.

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 import { AdminLayout } from "@/components/admin/AdminLayout";
@@ -9,6 +9,21 @@ vi.mock("@/components/site/ThemeToggle", () => ({ ThemeToggle: () => null }));
 vi.mock("@/components/admin/LiveClock", () => ({ LiveClock: () => null }));
 
 describe("Leaving Admin", () => {
+  it("keeps useful tools but removes disconnected editors from the menu", () => {
+    render(
+      <MemoryRouter>
+        <AdminLayout current="dashboard" onNavigate={() => {}} title="Dashboard" isOwner>Admin content</AdminLayout>
+      </MemoryRouter>,
+    );
+    const menu = screen.getByRole("navigation");
+    for (const label of ["Vote Links", "Player Tiers", "Seasons", "Events", "Site Pages", "Features"]) {
+      expect(within(menu).queryByRole("button", { name: label })).not.toBeInTheDocument();
+    }
+    for (const label of ["Membership Tiers", "Support Tickets", "Order Inbox", "Send Email", "Site database"]) {
+      expect(within(menu).getByRole("button", { name: label })).toBeInTheDocument();
+    }
+  });
+
   it("returns to the website without signing out or reopening the app", () => {
     render(
       <MemoryRouter initialEntries={["/admin"]}>

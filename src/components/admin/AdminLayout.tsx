@@ -70,12 +70,10 @@ export type AdminSection =
   | "changelog"
   | "applications"
   | "apply"
-  | "features"
   | "rules"
   | "alerts"
   | "maintenance"
   | "faqs"
-  | "events"
   | "ban-appeals"
   | "contact"
   | "email-test"
@@ -95,18 +93,14 @@ export type AdminSection =
   | "store"
   | "orders"
   | "signup-funnel"
-  | "vote-links"
   | "partners"
-  | "tiers"
   | "memberships"
   | "account-removals"
-  | "seasons"
   | "tab-animations"
   | "server-panel"
   | "skripts"
   | "game-modes"
   | "skywarssmp"
-  | "site-pages"
   | "mod-skripts"
   | "mod-servers"
   | "mod-mods"
@@ -116,20 +110,17 @@ export type AdminSection =
 export const ADMIN_SECTIONS: AdminSection[] = [
   "dashboard", "users", "roles", "permissions", "news", "content", "status",
   "logs", "tickets", "plugins", "changelog", "applications", "apply",
-  "features", "rules", "alerts", "maintenance", "faqs", "events",
+  "rules", "alerts", "maintenance", "faqs",
   "ban-appeals", "contact", "email-test", "send-email", "live-announcement",
   "email-diagnostics", "reports", "bot-dashboard", "bot-management",
   "bot-config", "punishments", "console", "mc-chats", "mysql", "database", "servers-status", "store", "orders",
   "signup-funnel",
-  "vote-links", "partners", "tiers", "memberships", "account-removals", "seasons", "tab-animations", "server-panel", "skripts", "game-modes", "skywarssmp", "site-pages",
+  "partners", "memberships", "account-removals", "tab-animations", "server-panel", "skripts", "game-modes", "skywarssmp",
   "mod-skripts", "mod-servers", "mod-mods", "mod-reviews",
 ];
 
 // Friendly/legacy ?tab= values mapped onto their real section id.
 export const ADMIN_SECTION_ALIASES: Record<string, AdminSection> = {
-  pages: "site-pages",
-  "site-page": "site-pages",
-  page: "site-pages",
   removals: "account-removals",
   "deleted-accounts": "account-removals",
   gamemodes: "game-modes",
@@ -147,8 +138,6 @@ export const ADMIN_SECTION_ALIASES: Record<string, AdminSection> = {
   purchases: "orders",
   funnel: "signup-funnel",
   signup: "signup-funnel",
-  votes: "vote-links",
-  vote: "vote-links",
   servers: "servers-status",
   user: "users",
   ticket: "tickets",
@@ -225,25 +214,19 @@ const items: NavItem[] = [
   { kind: "link", id: "store", icon: Package, label: "Store" },
   { kind: "link", id: "orders", icon: Inbox, label: "Order Inbox" },
   { kind: "link", id: "signup-funnel", icon: Filter, label: "Sign-up Funnel" },
-  { kind: "link", id: "vote-links", icon: ExternalLink, label: "Vote Links" },
   { kind: "link", id: "partners", icon: Users, label: "Partners" },
-  { kind: "link", id: "tiers", icon: Trophy, label: "Player Tiers" },
   { kind: "link", id: "memberships", icon: Crown, label: "Membership Tiers" },
-  { kind: "link", id: "seasons", icon: Trophy, label: "Seasons" },
   { kind: "link", id: "tab-animations", icon: Terminal, label: "Tab Animations" },
   { kind: "link", id: "server-panel", icon: Server, label: "Server Panel" },
   { kind: "link", id: "skripts", icon: FileText, label: "Skripts" },
   { kind: "link", id: "applications", icon: ClipboardList, label: "Applications" },
   { kind: "link", id: "apply", icon: ClipboardList, label: "Apply (types)" },
-  { kind: "link", id: "features", icon: Sparkles, label: "Features" },
   { kind: "link", id: "rules", icon: Gavel, label: "Rules" },
   { kind: "link", id: "game-modes", icon: Sparkles, label: "Game Modes" },
   { kind: "link", id: "skywarssmp", icon: Server, label: "SkywarsSMP" },
-  { kind: "link", id: "site-pages", icon: FileText, label: "Site Pages" },
 
 
   { kind: "link", id: "faqs", icon: HelpCircle, label: "FAQs" },
-  { kind: "link", id: "events", icon: Calendar, label: "Events" },
   
   { kind: "link", id: "maintenance", icon: Wrench, label: "Maintenance" },
   { kind: "link", id: "ban-appeals", icon: Gavel, label: "Ban Appeals" },
