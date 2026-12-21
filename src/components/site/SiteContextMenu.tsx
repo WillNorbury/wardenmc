@@ -20,7 +20,7 @@ import wardenIcon from "@/assets/warden-network-icon.png";
 
 const destinations = [
   { to: "/", label: "Home", icon: Home },
-  { to: "/community", label: "Community", icon: MessageSquare },
+  { to: "/discover", label: "Discover", icon: MessageSquare },
   { to: "/forums", label: "Forums", icon: MessageSquare },
   { to: "/users", label: "Members", icon: Users },
   { to: "/support", label: "Support", icon: LifeBuoy },

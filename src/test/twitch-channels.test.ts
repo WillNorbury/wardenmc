@@ -11,8 +11,8 @@ describe("website Twitch channels", () => {
   it("retains the restriction on unrelated channels", () => {
     expect(isAllowedTwitchLogin("unlisted_channel")).toBe(false);
   });
-  it("allows every channel configured on both streaming pages", () => {
-    for (const page of ["Live", "FamousStreamers"]) {
+  it("allows every channel configured on the streaming page", () => {
+    for (const page of ["Live"]) {
       const source = readFileSync(`src/pages/${page}.tsx`, "utf8");
       const logins = [...source.matchAll(/login:\s*"([^"]+)"/g)].map((match) => match[1]);
       expect(logins.length).toBeGreaterThan(0);

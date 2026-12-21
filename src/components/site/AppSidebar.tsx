@@ -36,7 +36,6 @@ import {
   Headset,
   Bot,
   Radio,
-  Sparkles,
   Server,
   Building2,
   Film,
@@ -71,8 +70,7 @@ const browseGroup: NavGroup = {
   label: "Browse",
   items: [
     { to: "/discover", label: "Discover", icon: Compass },
-    { to: "/servers", label: "Servers", icon: Server },
-    { to: "/gamemodes", label: "Game Modes", icon: Gamepad2 },
+    { to: "/network", label: "Network & servers", icon: Server },
     { to: "/plugins", label: "Plugins", icon: Puzzle },
     { to: "/plugins/categories", label: "Categories", icon: Layers },
     { to: "/plugins/developers", label: "Developers", icon: Users },
@@ -85,10 +83,9 @@ const communityGroup: NavGroup = {
   id: "community",
   label: "Community",
   items: [
-    { to: "/community", label: "Community hub", icon: Users },
     { to: "/forums", label: "Forums", icon: MessageSquare },
     { to: "/users", label: "Members", icon: Users },
-    { to: "/staff", label: "Staff", icon: ShieldCheck },
+    { to: "/staff", label: "Staff & applications", icon: ShieldCheck },
     { to: "/partners", label: "Partners", icon: Users },
   ],
 };
@@ -98,7 +95,6 @@ const discordGroup: NavGroup = {
   label: "Discord",
   items: [
     { to: "/discord", label: "Discord", icon: DiscordMark },
-    { to: "/yapin", label: "Yapin'", icon: Sparkles },
     { to: "/bot", label: "Bot", icon: Bot },
     { to: "/bot/commands", label: "Bot commands", icon: ScrollText },
   ],
@@ -110,7 +106,6 @@ const mediaGroup: NavGroup = {
   items: [
     { to: "/live", label: "Live", icon: Radio },
     { to: "/chat", label: "Minecraft Chat", icon: MessagesSquare },
-    { to: "/famous-streamers", label: "Famous Streamers", icon: Radio },
     { to: "/clips", label: "Clips", icon: Film },
   ],
 };
@@ -119,12 +114,9 @@ const helpGroup: NavGroup = {
   id: "help",
   label: "Help & Info",
   items: [
-    { to: "/support", label: "Support", icon: Headset },
+    { to: "/information", label: "Information & support", icon: Headset },
     { to: "/ban-appeals", label: "Ban Appeals", icon: Shield },
-    { to: "/faq", label: "FAQ", icon: HelpCircle },
-    { to: "/rules", label: "Rules", icon: ScrollText },
     { to: "/punishments", label: "Punishments", icon: Shield },
-    { to: "/status", label: "Status", icon: Activity },
     { to: "/changelog", label: "Changelog", icon: FileText },
   ],
 };
@@ -133,7 +125,7 @@ const skywarssmpGroup: NavGroup = {
   id: "skywarssmp",
   label: "SkywarsSMP",
   items: [
-    { to: "/skywarssmp", label: "SkywarsSMP", image: skywarsLogo },
+    { to: "/network?view=skywarssmp", label: "SkywarsSMP", image: skywarsLogo },
     { to: "/skywarssmp/apply", label: "Apply", icon: FileText },
   ],
 };
@@ -142,8 +134,7 @@ const accountGroup: NavGroup = {
   id: "account",
   label: "Account",
   items: [
-    { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-    { to: "/profile", label: "Profile", icon: UserIcon },
+    { to: "/account", label: "Account & store", icon: LayoutDashboard },
   ],
 };
 
@@ -157,8 +148,7 @@ const storeGroup: NavGroup = {
   id: "store",
   label: "Store",
   items: [
-    { to: "/store", label: "Ranks", icon: ShoppingBag },
-    { to: "/cart", label: "Cart", icon: ShoppingCart },
+    { to: "/account?view=store", label: "Store & cart", icon: ShoppingBag },
   ],
 };
 

@@ -5,7 +5,7 @@ import { GAMEMODES, getGamemode } from "@/lib/network-servers";
 
 // Routes that were deliberately deleted from src/App.tsx. Nothing may still
 // navigate or link to them — people would land on the 404 screen.
-const REMOVED_ROUTES = ["/link-account", "/tickets", "/vote", "/news", "/4dupe", "/roxxmc", "/eclipsesmp"];
+const REMOVED_ROUTES = ["/link-account", "/tickets", "/vote", "/news", "/4dupe", "/roxxmc", "/eclipsesmp", "/hall-of-fame", "/creator-hub", "/famous-streamers"];
 
 const SEARCH_DIRS = ["src/pages", "src/components", "scripts"];
 

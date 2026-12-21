@@ -18,24 +18,16 @@ import ResetPassword from "./pages/ResetPassword.tsx";
 import OAuthConsent from "./pages/OAuthConsent.tsx";
 import TwitchReturn from "./pages/oauth/TwitchReturn";
 import Admin from "./pages/Admin.tsx";
-import Staff from "./pages/Staff.tsx";
-import Terms from "./pages/Terms";
-import Privacy from "./pages/Privacy";
+import CombinedPage from "./pages/CombinedPage";
 import Users from "./pages/Users.tsx";
 import Discord from "./pages/Discord.tsx";
-import Yapin from "./pages/Yapin.tsx";
 import Bot from "./pages/Bot.tsx";
 import BotCommands from "./pages/BotCommands.tsx";
-import Community from "./pages/Community.tsx";
 import Forums from "./pages/Forums";
 import Discover from "./pages/Discover.tsx";
 import BotStatus from "./pages/BotStatus.tsx";
 import Posts from "./pages/Posts.tsx";
 import PostCompose from "./pages/PostCompose.tsx";
-import Rules from "./pages/Rules.tsx";
-import Faq from "./pages/Faq.tsx";
-import Profile from "./pages/Profile.tsx";
-import Dashboard from "./pages/Dashboard.tsx";
 import UserProfile from "./pages/UserProfile.tsx";
 import Plugins from "./pages/Plugins.tsx";
 import PluginCategories from "./pages/PluginCategories.tsx";
@@ -59,30 +51,16 @@ import Partners from "./pages/Partners.tsx";
 import PartnerDetail from "./pages/PartnerDetail.tsx";
 import Changelog from "./pages/Changelog.tsx";
 import Search from "./pages/Search.tsx";
-import Support from "./pages/Support.tsx";
 import BanAppeals from "./pages/BanAppeals";
-import Cart from "./pages/Cart";
-import Store from "./pages/Store";
-import Checkout from "./pages/Checkout";
-import GameModes from "./pages/GameModes.tsx";
 import Live from "./pages/Live.tsx";
-import FamousStreamers from "./pages/FamousStreamers.tsx";
-import HallOfFame from "./pages/HallOfFame";
-import CreatorHub from "./pages/CreatorHub";
 import Clips from "./pages/Clips";
 import Punishments from "./pages/Punishments";
-import Status from "./pages/Status.tsx";
 import StatusIncident from "./pages/StatusIncident.tsx";
 import StatusUnsubscribe from "./pages/StatusUnsubscribe.tsx";
 import EmailSubscription from "./pages/EmailSubscription.tsx";
 import MinecraftChat from "./pages/MinecraftChat.tsx";
 import GameModeDetail from "./pages/GameModeDetail.tsx";
-import SkywarsSMP from "./pages/SkywarsSMP";
-import Gamemode from "./pages/Gamemode";
-import Connect from "./pages/Connect";
 import SkywarsDiscord from "./pages/SkywarsDiscord";
-import Team from "./pages/Team";
-import Servers from "./pages/Servers.tsx";
 import ServerDetail from "./pages/ServerDetail.tsx";
 import Organizations from "./pages/Organizations.tsx";
 import Organization from "./pages/Organization.tsx";
@@ -104,8 +82,7 @@ const AdminTabRedirect = () => {
 const Shell = () => {
   const { pathname } = useLocation();
   // The Admin console has its own navigation sidebar — hide the site sidebar there.
-  const isBlankPage = ["/hall-of-fame", "/creator-hub"].includes(pathname);
-  const hideSidebar = pathname.startsWith("/admin") || isBlankPage;
+  const hideSidebar = pathname.startsWith("/admin");
   return (
     <MaintenanceGate>
       <SidebarProvider>
@@ -122,13 +99,16 @@ const Shell = () => {
                 <span>Menu</span>
               </SidebarTrigger>
             )}
-            {!isBlankPage && <IntroVideoGate />}
+            <IntroVideoGate />
             {pathname.startsWith("/admin") && (
               <div aria-hidden="true" {...{ inert: "" }} className="pointer-events-none fixed inset-0 overflow-hidden">
                 <Index />
               </div>
             )}
             <Routes>
+              <Route path="/information" element={<CombinedPage group="information" />} />
+              <Route path="/network" element={<CombinedPage group="network" />} />
+              <Route path="/account" element={<CombinedPage group="account" />} />
               <Route path="/" element={<Index />} />
               <Route path="/auth" element={<Auth />} />
               <Route path="/reset-password" element={<ResetPassword />} />
@@ -137,33 +117,33 @@ const Shell = () => {
               <Route path="/admin" element={<Admin />} />
               <Route path="/admin/*" element={<AdminTabRedirect />} />
 
-              <Route path="/staff" element={<Staff />} />
-              <Route path="/terms" element={<Terms />} />
+              <Route path="/staff" element={<CombinedPage group="staff" />} />
+              <Route path="/terms" element={<CombinedPage group="information" legacyView="terms" />} />
               <Route path="/tos" element={<Navigate to="/terms" replace />} />
-              <Route path="/privacy" element={<Privacy />} />
+              <Route path="/privacy" element={<CombinedPage group="information" legacyView="privacy" />} />
               <Route path="/privacy-policy" element={<Navigate to="/privacy" replace />} />
               <Route path="/users" element={<Users />} />
               <Route path="/members" element={<Users />} />
               <Route path="/discord" element={<Discord />} />
-              <Route path="/yapin" element={<Yapin />} />
-              <Route path="/yapper" element={<Yapin />} />
+              <Route path="/yapin" element={<Navigate to="/discover#community" replace />} />
+              <Route path="/yapper" element={<Navigate to="/discover#community" replace />} />
               <Route path="/bot" element={<Bot />} />
               <Route path="/bot/commands" element={<BotCommands />} />
-              <Route path="/community" element={<Community />} />
+              <Route path="/community" element={<Navigate to="/discover#community" replace />} />
               <Route path="/forums" element={<Forums />} />
               <Route path="/forums/:slug" element={<Forums />} />
               <Route path="/bot/status" element={<BotStatus />} />
-              <Route path="/servers" element={<Servers />} />
+              <Route path="/servers" element={<CombinedPage group="network" legacyView="servers" />} />
               <Route path="/server/:slug" element={<ServerDetail />} />
               <Route path="/servers/:slug" element={<ServerDetail />} />
               <Route path="/server" element={<Discord />} />
               <Route path="/posts" element={<Posts />} />
               <Route path="/posts/new" element={<PostCompose />} />
-              <Route path="/rules" element={<Rules />} />
-              <Route path="/faq" element={<Faq />} />
+              <Route path="/rules" element={<CombinedPage group="information" legacyView="rules" />} />
+              <Route path="/faq" element={<CombinedPage group="information" legacyView="faq" />} />
 
-              <Route path="/profile" element={<Profile />} />
-              <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/profile" element={<CombinedPage group="account" legacyView="profile" />} />
+              <Route path="/dashboard" element={<CombinedPage group="account" legacyView="dashboard" />} />
               <Route path="/organizations" element={<Organizations />} />
               <Route path="/organization/:slug" element={<Organization />} />
               <Route path="/organization/:slug/settings" element={<OrganizationSettings />} />
@@ -185,16 +165,16 @@ const Shell = () => {
               <Route path="/plugin/:slug/manifest" element={<PluginManifest />} />
               <Route path="/plugins/:slug/manifest" element={<PluginManifest />} />
 
-              <Route path="/apply" element={<Apply />} />
+              <Route path="/apply" element={<CombinedPage group="staff" legacyView="apply" />} />
               <Route path="/apply/:slug" element={<Apply />} />
-              <Route path="/lifesteal" element={<Gamemode slug="lifesteal" />} />
-              <Route path="/connect" element={<Connect />} />
-              <Route path="/skywarssmp" element={<SkywarsSMP />} />
+              <Route path="/lifesteal" element={<CombinedPage group="network" legacyView="lifesteal" />} />
+              <Route path="/connect" element={<CombinedPage group="network" legacyView="connect" />} />
+              <Route path="/skywarssmp" element={<CombinedPage group="network" legacyView="skywarssmp" />} />
               <Route path="/skywarssmp/apply" element={<SkywarsSMPApply />} />
               <Route path="/dupeh/apply" element={<DupeHApply />} />
               <Route path="/skywarssmp/discord" element={<SkywarsDiscord />} />
-              <Route path="/team" element={<Team />} />
-              <Route path="/applications" element={<ApplicationStatus />} />
+              <Route path="/team" element={<Navigate to="/staff#team" replace />} />
+              <Route path="/applications" element={<CombinedPage group="staff" legacyView="applications" />} />
               <Route path="/applications/:id" element={<ApplicationStatus />} />
 
               <Route path="/partners" element={<Partners />} />
@@ -204,28 +184,25 @@ const Shell = () => {
               <Route path="/changelog/:number" element={<Changelog />} />
               <Route path="/search" element={<Search />} />
               <Route path="/discover" element={<Discover />} />
-              <Route path="/support" element={<Support />} />
+              <Route path="/support" element={<CombinedPage group="information" legacyView="support" />} />
               <Route path="/ban-appeals" element={<BanAppeals />} />
               <Route path="/appeal" element={<Navigate to="/ban-appeals" replace />} />
               <Route path="/punishments" element={<Punishments />} />
               <Route path="/punishments/:player" element={<Punishments />} />
-              <Route path="/cart" element={<Cart />} />
-              <Route path="/store" element={<Store />} />
-              <Route path="/checkout" element={<Checkout />} />
+              <Route path="/cart" element={<CombinedPage group="account" legacyView="cart" />} />
+              <Route path="/store" element={<CombinedPage group="account" legacyView="store" />} />
+              <Route path="/checkout" element={<CombinedPage group="account" legacyView="checkout" />} />
 
               <Route path="/live" element={<Live />} />
               <Route path="/chat" element={<MinecraftChat />} />
               <Route path="/chat/:slug" element={<MinecraftChat />} />
-              <Route path="/famous-streamers" element={<FamousStreamers />} />
-              <Route path="/hall-of-fame" element={<HallOfFame />} />
-              <Route path="/creator-hub" element={<CreatorHub />} />
               <Route path="/clips" element={<Clips />} />
-              <Route path="/status" element={<Status />} />
+              <Route path="/status" element={<CombinedPage group="information" legacyView="status" />} />
               <Route path="/status/unsubscribe" element={<StatusUnsubscribe />} />
               <Route path="/subscribe" element={<EmailSubscription mode="subscribe" />} />
               <Route path="/unsubscribe" element={<EmailSubscription mode="unsubscribe" />} />
               <Route path="/status/:number" element={<StatusIncident />} />
-              <Route path="/gamemodes" element={<GameModes />} />
+              <Route path="/gamemodes" element={<CombinedPage group="network" legacyView="gamemodes" />} />
               <Route path="/gamemodes/:slug" element={<GameModeDetail />} />
 
               <Route path="*" element={<NotFound />} />

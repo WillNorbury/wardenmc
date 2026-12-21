@@ -13,7 +13,7 @@ import { partnerSlug } from "@/lib/partnerSlug";
 import { popularity, recommendPlugins } from "@/lib/discover";
 import {
   ArrowRight, Search as SearchIcon, Server, Puzzle, Gamepad2, Users, Radio, MessageSquare,
-  Building2, Handshake, Film, Flame, Star, Sparkles, Heart, Download, AlertTriangle, Compass,
+  Bot, Headset, Building2, Handshake, Film, Flame, Star, Sparkles, Heart, Download, AlertTriangle, Compass,
 } from "lucide-react";
 
 type ServerRow = { id: string; name: string; slug: string; description: string | null; icon_url: string | null; tags: string[] | null; featured: boolean; created_at?: string; updated_at: string };
@@ -22,23 +22,36 @@ type PartnerRow = { id: string; label: string; description: string | null; url: 
 type Stream = { login: string; displayName: string; isLive: boolean; title: string | null; viewerCount: number; profileImage?: string; gameName?: string | null };
 
 const QUICK = [
-  { label: "Servers", to: "/servers", icon: Server },
+  { label: "Servers", to: "/network?view=servers", icon: Server },
   { label: "Plugins", to: "/plugins", icon: Puzzle },
-  { label: "Gamemodes", to: "/gamemodes", icon: Gamepad2 },
-  { label: "Community", to: "/community", icon: Users },
+  { label: "Gamemodes", to: "/network?view=gamemodes", icon: Gamepad2 },
+  { label: "Community", to: "#community", icon: Users },
+  { label: "Help & information", to: "/information", icon: Headset },
+  { label: "Staff & applications", to: "/staff", icon: Users },
+  { label: "Account & store", to: "/account", icon: Heart },
   { label: "Streams", to: "/live", icon: Radio },
 ];
 
 const CATEGORIES = [
-  { label: "Servers", to: "/servers", icon: Server, desc: "Minecraft servers to join" },
+  { label: "Servers", to: "/network?view=servers", icon: Server, desc: "Minecraft servers to join" },
   { label: "Plugins", to: "/plugins", icon: Puzzle, desc: "Tools for your server" },
-  { label: "Gamemodes", to: "/gamemodes", icon: Gamepad2, desc: "Ways to play on WardenMC" },
-  { label: "Community", to: "/community", icon: Users, desc: "Discord, members & more" },
+  { label: "Gamemodes", to: "/network?view=gamemodes", icon: Gamepad2, desc: "Ways to play on WardenMC" },
+  { label: "Community", to: "#community", icon: Users, desc: "Discord, members & more" },
   { label: "Posts", to: "/posts", icon: MessageSquare, desc: "What players are saying" },
   { label: "Organizations", to: "/organizations", icon: Building2, desc: "Teams building together" },
   { label: "Partners", to: "/partners", icon: Handshake, desc: "Communities we work with" },
   { label: "Live", to: "/live", icon: Radio, desc: "Watch our streamers" },
   { label: "Clips", to: "/clips", icon: Film, desc: "Highlights from players" },
+];
+
+const COMMUNITY = [
+  { title: "Forums", detail: "Community topics & staff applications", to: "/forums", icon: MessageSquare },
+  { title: "Discord", detail: "Community chat", to: "/discord", icon: MessageSquare },
+  { title: "WardenBot", detail: "Bot invite & server dashboard", to: "/bot", icon: Bot },
+  { title: "Live streams", detail: "WillNorbury & SpectorDev", to: "/live", icon: Radio },
+  { title: "Members", detail: "The people in our community", to: "/users", icon: Users },
+  { title: "Partners", detail: "Servers & communities", to: "/partners", icon: Handshake },
+  { title: "Player Support Centre", detail: "Player questions, reports and appeals", to: "/information?view=support", icon: Headset },
 ];
 
 const CHANNELS = ["will_norbury", "spectordev"];
@@ -185,7 +198,7 @@ export default function Discover() {
 
   const newestPlugins = [...plugins].sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt));
   const fresh = [
-    { title: "Servers", to: "/servers", items: servers.slice(0, 3).map((s) => serverCard(s, "New server")) },
+    { title: "Servers", to: "/network?view=servers", items: servers.slice(0, 3).map((s) => serverCard(s, "New server")) },
     { title: "Plugins", to: "/plugins", items: newestPlugins.slice(0, 3).map((p) => pluginCard(p, "New plugin")) },
     { title: "Posts", to: "/posts", items: posts.slice(0, 3).map((p) => postCard(p, "New post")), hidden: !user },
     { title: "Organizations", to: "/organizations", items: orgs.slice(0, 3).map((o) => <Card key={`o-${o.id}`} to={o.slug ? `/organization/${o.slug}` : "/organizations"} icon={<Building2 className="h-5 w-5" />} image={o.avatar_url} kind="New organization" title={o.name} text={o.description} />) },
@@ -209,6 +222,16 @@ export default function Discover() {
           ))}
         </div>
       </PageHero>
+
+      <div id="community" className="scroll-mt-20">
+        <Section icon={<Users className="h-6 w-6" />} title="Community">
+          <p className="mb-5 text-muted-foreground">Find your people. Stay connected.</p>
+          <Grid>
+            {COMMUNITY.map((item) => <Card key={item.to} to={item.to} icon={<item.icon className="h-5 w-5" />} kind="Community" title={item.title} text={item.detail} />)}
+            <Card to="https://yapin.gg/invite/wardenmc" external icon={<Sparkles className="h-5 w-5" />} kind="Community" title="Yapin'" text="Find our listing, bump the server and meet the community on Yapin'." />
+          </Grid>
+        </Section>
+      </div>
 
       {anyError && !loading && (
         <div className="container max-w-[1400px] pb-6"><ErrorNote onRetry={load} /></div>

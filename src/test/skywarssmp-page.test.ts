@@ -23,9 +23,9 @@ describe("SkywarsSMP joining page", () => {
     expect(DEFAULT_SKYWARSSMP_CONTENT.join_command).toBe("/joinqueue SkywarsSMP");
   });
 
-  it("serves the public guide at /skywarssmp", () => {
-    expect(APP).toContain('<Route path="/skywarssmp" element={<SkywarsSMP />} />');
-    expect(SITEMAP).toContain('{ path: "/skywarssmp", changefreq: "monthly", priority: "0.7" }');
+  it("keeps the public guide reachable through its old link and the combined network page", () => {
+    expect(APP).toContain('<Route path="/skywarssmp" element={<CombinedPage group="network" legacyView="skywarssmp" />} />');
+    expect(SITEMAP).toContain('{ path: "/network", changefreq: "weekly", priority: "0.8" }');
   });
 
   it("loads editable saved joining information", () => {

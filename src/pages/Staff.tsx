@@ -9,6 +9,8 @@ import { ArrowUpRight, ShieldCheck } from "lucide-react";
 import { SEO } from "@/components/site/SEO";
 import { Skeleton } from "@/components/ui/skeleton";
 
+import StaffTeamIntro from "@/components/site/StaffTeamIntro";
+
 type StaffMember = {
   user_id: string;
   role: AppRole;
@@ -93,6 +95,8 @@ const Staff = () => {
             </Link>
           </div>
         </header>
+
+        <StaffTeamIntro />
 
         {loading ? (
           <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4" aria-label="Loading staff">

@@ -9,11 +9,11 @@ const SITEMAP = readFileSync("scripts/generate-sitemap.ts", "utf8");
 
 describe("dashboard route", () => {
   it("serves the Dashboard page at /dashboard", () => {
-    expect(APP).toContain('<Route path="/dashboard" element={<Dashboard />} />');
+    expect(APP).toContain('<Route path="/dashboard" element={<CombinedPage group="account" legacyView="dashboard" />} />');
   });
 
-  it("links /dashboard from the sidebar account group", () => {
-    expect(SIDEBAR).toContain('{ to: "/dashboard", label: "Dashboard"');
+  it("links the combined account page from the sidebar", () => {
+    expect(SIDEBAR).toContain('{ to: "/account", label: "Account & store"');
   });
 
   it("keeps the signed-in dashboard out of the public sitemap", () => {

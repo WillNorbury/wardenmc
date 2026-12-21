@@ -53,7 +53,7 @@ const quickLinks = [
   { to: "/support", label: "Player Support Centre" },
   { to: "/applications", label: "My applications" },
   { to: "/changelog", label: "Changelog" },
-  { to: "/community", label: "Community hub" },
+  { to: "/discover", label: "Discover & community" },
   { to: "/servers", label: "Server directory" },
   { to: "/status", label: "Network status" },
   { to: "/rules", label: "Rules" },
