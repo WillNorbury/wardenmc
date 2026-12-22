@@ -10,6 +10,18 @@ import { createClient } from 'npm:@supabase/supabase-js@2'
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? ''
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
 
+// Stats come from the game server; keep them finite and within sane limits.
+const MAX_COUNT = 2_000_000_000
+const MAX_BALANCE = 1e15
+function count(v: unknown): number {
+  const n = Math.floor(Number(v))
+  return Number.isFinite(n) ? Math.min(MAX_COUNT, Math.max(0, n)) : 0
+}
+function balance(v: unknown): number {
+  const n = Number(v)
+  return Number.isFinite(n) ? Math.min(MAX_BALANCE, Math.max(-MAX_BALANCE, n)) : 0
+}
+
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
@@ -94,13 +106,13 @@ Deno.serve(async (req) => {
         server_id: serverId,
         player_uuid: String(s?.player_uuid ?? '').slice(0, 64),
         player_name: String(s?.player_name ?? '').slice(0, 32),
-        kills: Math.max(0, Number(s?.kills) || 0),
-        deaths: Math.max(0, Number(s?.deaths) || 0),
-        killstreak: Math.max(0, Number(s?.killstreak) || 0),
-        best_killstreak: Math.max(0, Number(s?.best_killstreak) || 0),
-        playtime_seconds: Math.max(0, Number(s?.playtime_seconds) || 0),
-        balance: Number(s?.balance) || 0,
-        mob_kills: Math.max(0, Number(s?.mob_kills) || 0),
+        kills: count(s?.kills),
+        deaths: count(s?.deaths),
+        killstreak: count(s?.killstreak),
+        best_killstreak: count(s?.best_killstreak),
+        playtime_seconds: count(s?.playtime_seconds),
+        balance: balance(s?.balance),
+        mob_kills: count(s?.mob_kills),
         last_seen_at: now,
         updated_at: now,
       })).filter((r: any) => r.player_uuid.length > 0 && r.player_name.length > 0)

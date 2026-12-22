@@ -168,3 +168,5 @@
 - [ ] Minecraft Chat: owner adds Lifesteal/Lobby Discord channel IDs in Admin → Minecraft Chats, then test a real message both ways.
 - [x] DupeH staff application at /dupeh/apply (shared staff form with SkywarsSMP, listed on /apply, in sitemap); route tests pass, card link and signed-out redirect checked in a test browser. Signed-in submission not tested.
 - [ ] Announce changelog 9720665e-8be9-4c39-900b-971e9ad70ac3 (DupeH applications) on Discord and by email — needs a staff session; use Admin → Changelog.
+
+- Changelog "Account and email security tightened" is saved; its Discord and email announcements need a signed-in staff account (Admin → Changelog). Signed-in password change with the new current-password field is unchecked in a real session.

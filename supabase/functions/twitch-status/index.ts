@@ -32,6 +32,29 @@ async function twitchGet(path: string, params: Record<string, string>) {
   return JSON.parse(body);
 }
 
+async function filterKnownLogins(requested: string[]): Promise<string[]> {
+  const known = new Set(requested.filter(isAllowedTwitchLogin));
+  const rest = requested.filter((l) => !known.has(l));
+  if (rest.length > 0) {
+    const anon = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
+    try {
+      const res = await fetch(
+        `${Deno.env.get("SUPABASE_URL")}/rest/v1/profiles?select=twitch_login&twitch_login=in.(${rest.join(",")})`,
+        { headers: { apikey: anon, Authorization: `Bearer ${anon}` } },
+      );
+      if (res.ok) {
+        for (const row of (await res.json()) as { twitch_login: string | null }[]) {
+          const login = String(row.twitch_login ?? "").toLowerCase();
+          if (rest.includes(login)) known.add(login);
+        }
+      } else {
+        await res.body?.cancel();
+      }
+    } catch { /* unknown channels are simply not checked */ }
+  }
+  return requested.filter((l) => known.has(l));
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
@@ -47,9 +70,10 @@ Deno.serve(async (req) => {
     if ((url.searchParams.get("mode") ?? "status") === "live") {
       const requested = parseLiveLogins(url.searchParams.get("logins"));
       if (requested.length === 0) return json({ live: [] });
-      // Live status is public Twitch data; never consult member profiles here,
-      // so the response cannot reveal which accounts are linked.
-      const linked = requested;
+      // Only channels the website itself presents, or channels members have
+      // publicly linked on their profile, may be checked. The profile lookup
+      // runs as an anonymous visitor, so it sees nothing that is not public.
+      const linked = await filterKnownLogins(requested);
       if (linked.length === 0) return json({ live: [] });
       const qs = linked.map((l) => `user_login=${encodeURIComponent(l)}`).join("&");
       const streamsRes = await twitchGet(`/streams?${qs}`, {});

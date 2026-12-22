@@ -1,4 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { isDiscordWebhookUrl } from "../_shared/discord-webhook-url.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -36,8 +37,11 @@ Deno.serve(async (req) => {
   const { data: sc } = await admin.from("site_content").select("value").eq("key", "status_page").maybeSingle();
   const v = (sc?.value ?? {}) as { website_webhook_url?: string };
   const url = (v.website_webhook_url || "").trim();
-  if (!url || !/^https?:\/\//i.test(url)) {
+  if (!url) {
     return new Response(JSON.stringify({ error: "No website webhook URL configured" }), { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+  }
+  if (!isDiscordWebhookUrl(url)) {
+    return new Response(JSON.stringify({ error: "The website webhook must be a Discord webhook link (https://discord.com/api/webhooks/...)" }), { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
   }
 
   const ts = new Date().toISOString();
@@ -66,7 +70,7 @@ Deno.serve(async (req) => {
   let ok = false;
   let error: string | null = null;
   try {
-    const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+    const r = await fetch(url, { method: "POST", redirect: "manual", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
     await r.arrayBuffer().catch(() => {});
     status = r.status;
     ok = r.ok;

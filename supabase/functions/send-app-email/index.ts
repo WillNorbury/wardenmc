@@ -100,6 +100,9 @@ Deno.serve(async (req) => {
     'ban-appeal-received',
     'ban-appeal-admin',
   ])
+  // Free-text broadcasts only go out through the audited broadcast sender,
+  // which calls this function with the project's own key.
+  const INTERNAL_ONLY_TEMPLATES = new Set(['admin-broadcast'])
   // Server-side From addresses, so callers never need to pass `from`.
   const TEMPLATE_FROM: Record<string, string> = {
     'application-received': 'Warden Network Applications <applications@warden.rip>',
@@ -151,7 +154,10 @@ Deno.serve(async (req) => {
     return data ?? null
   }
 
+  // Sends a member triggers themselves are logged without their full address.
+  let memberTriggered = false
   if (!isInternalCaller && callerRole !== 'service_role') {
+    if (INTERNAL_ONLY_TEMPLATES.has(templateName)) return forbidden()
     const userClient = createClient(supabaseUrl, Deno.env.get('SUPABASE_ANON_KEY') ?? '', {
       global: { headers: { Authorization: authHeader } },
     })
@@ -163,6 +169,7 @@ Deno.serve(async (req) => {
       : { data: false }
 
     if (!isAdmin) {
+      memberTriggered = true
       // Untrusted caller: never honour client-supplied content overrides.
       subjectOverride = undefined
       bodyHtmlOverride = undefined
@@ -220,12 +227,20 @@ Deno.serve(async (req) => {
     }
   }
 
+  const maskEmail = (email: string) => {
+    const [local, domain] = String(email ?? '').split('@')
+    return local && domain ? `${local.slice(0, 1)}***@${domain}` : ''
+  }
+  const loggedEmail = (email: string) => (memberTriggered ? maskEmail(email) : email)
+  // Keep a member's address out of stored and printed error text too.
+  const scrub = (text: string) =>
+    memberTriggered ? text.replace(/[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+/g, '[email]') : text
   const log = async (status: string, errorMessage?: string) => {
     const { error } = await supabase.from('email_send_log').insert({
       template_name: templateName,
-      recipient_email: recipientEmail ?? '',
+      recipient_email: loggedEmail(recipientEmail ?? ''),
       status,
-      error_message: errorMessage ?? null,
+      error_message: errorMessage ? scrub(errorMessage) : null,
     })
     if (error) console.error('Failed to write email_send_log row', error)
   }
@@ -257,10 +272,10 @@ Deno.serve(async (req) => {
               idempotencyKey: idempotencyKey ? `${idempotencyKey}-${accountId}` : undefined,
               from: fromOverride,
             })
-            const { error: logErr } = await supabase.from('email_send_log').insert({ template_name: templateName, recipient_email: email, status: extra.sent ? 'sent' : 'suppressed' })
+            const { error: logErr } = await supabase.from('email_send_log').insert({ template_name: templateName, recipient_email: loggedEmail(email), status: extra.sent ? 'sent' : 'suppressed' })
             if (logErr) console.error('Failed to write email_send_log row', logErr)
           } catch (e) {
-            console.error('Extra application reviewer email failed', { accountId, message: e instanceof Error ? e.message : String(e) })
+            console.error('Extra application reviewer email failed', { accountId, message: scrub(e instanceof Error ? e.message : String(e)) })
           }
         }
       }
@@ -292,7 +307,7 @@ Deno.serve(async (req) => {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     })
   } catch (error) {
-    const message = error instanceof Error ? error.message : String(error)
+    const message = scrub(error instanceof Error ? error.message : String(error))
     const code = error instanceof EmailAPIError ? error.code : undefined
     console.error('Failed to send app email', { templateName, code, message })
 

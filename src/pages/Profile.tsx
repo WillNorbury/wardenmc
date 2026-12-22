@@ -61,17 +61,20 @@ const Profile = () => {
   const [discord, setDiscord] = useState<{ id: string | null; username: string | null; avatar: string | null }>({ id: null, username: null, avatar: null });
   const [linkingDiscord, setLinkingDiscord] = useState(false);
   const [unlinkingDiscord, setUnlinkingDiscord] = useState(false);
+  const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [changingPw, setChangingPw] = useState(false);
 
   const changePassword = async () => {
+    if (!currentPassword) return toast.error("Enter your current password");
     if (newPassword.length < 6) return toast.error("Password must be at least 6 characters");
     if (newPassword !== confirmPassword) return toast.error("Passwords do not match");
     setChangingPw(true);
-    const { error } = await supabase.auth.updateUser({ password: newPassword });
+    const { error } = await supabase.auth.updateUser({ password: newPassword, current_password: currentPassword });
     setChangingPw(false);
     if (error) return toast.error(error.message);
+    setCurrentPassword("");
     setNewPassword("");
     setConfirmPassword("");
     toast.success("Password updated");
@@ -510,8 +513,18 @@ const Profile = () => {
             <Lock className="h-5 w-5 text-primary" />
             <h2 className="font-display font-bold text-lg">Change password</h2>
           </div>
-          <p className="text-sm text-muted-foreground">Set a new password for your account. No email confirmation required.</p>
+          <p className="text-sm text-muted-foreground">Enter your current password, then choose a new one.</p>
           <div className="grid gap-3 max-w-sm">
+            <div>
+              <Label htmlFor="current_password">Current password</Label>
+              <Input
+                id="current_password"
+                type="password"
+                value={currentPassword}
+                onChange={(e) => setCurrentPassword(e.target.value)}
+                autoComplete="current-password"
+              />
+            </div>
             <div>
               <Label htmlFor="new_password">New password</Label>
               <Input
@@ -535,7 +548,7 @@ const Profile = () => {
             </div>
           </div>
           <div className="flex justify-end">
-            <Button onClick={changePassword} disabled={changingPw || !newPassword || !confirmPassword}>
+            <Button onClick={changePassword} disabled={changingPw || !currentPassword || !newPassword || !confirmPassword}>
               {changingPw ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
               Update password
             </Button>

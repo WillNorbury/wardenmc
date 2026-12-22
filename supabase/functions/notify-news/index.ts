@@ -72,9 +72,14 @@ Deno.serve(async (req) => {
         return json({ ok: false, error: 'Invalid testEmail' }, 400)
       }
       // Test sends may only go to the requesting admin's own address.
-      if (testEmail !== (userData.user.email ?? '').toLowerCase()) {
+      // The address must also be confirmed, so an unverified sign-in claim
+      // can never direct a test to someone else's inbox.
+      if (
+        !userData.user.email_confirmed_at ||
+        testEmail !== (userData.user.email ?? '').toLowerCase()
+      ) {
         return json(
-          { ok: false, error: 'Test emails can only be sent to your own account email' },
+          { ok: false, error: 'Test emails can only be sent to your own confirmed account email' },
           403,
         )
       }

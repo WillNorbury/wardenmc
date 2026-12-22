@@ -1,4 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { isDiscordWebhookUrl } from "../_shared/discord-webhook-url.ts";
 import { STATUS_URL } from '../_shared/site-urls.ts'
 import { getDiscordBotToken } from '../_shared/discord-token.ts'
 import { authenticateCronRequest } from '../_shared/cron-auth.ts'
@@ -347,7 +348,7 @@ Deno.serve(async (req) => {
   try {
     const { data } = await supabase.from("site_content").select("value").eq("key", "status_page").maybeSingle();
     const v = data?.value as { website_webhook_url?: string } | null;
-    if (v?.website_webhook_url && /^https?:\/\//i.test(v.website_webhook_url)) {
+    if (isDiscordWebhookUrl(v?.website_webhook_url)) {
       websiteWebhookUrl = v.website_webhook_url;
     }
   } catch {
