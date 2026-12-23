@@ -103,6 +103,8 @@
 
 @layer base {
   :root {
+    --video-background: 0 0% 0%;
+    --video-foreground: 0 0% 100%;
     /* Glass Aurora: deep navy, mint primary, violet accent */
     --background: 240 28% 9%;
     --foreground: 220 30% 96%;

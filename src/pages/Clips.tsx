@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { Film, Upload, Search, Loader2, Trash2, Link2, Play } from "lucide-react";
+import { Film, Upload, Search, Loader2, Trash2, Link2, Play, ArrowLeft } from "lucide-react";
 import { toast } from "sonner";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { userProfilePath } from "@/lib/userSlug";
 import Footer from "@/components/site/Footer";
 import ClipPlayer from "@/components/site/ClipPlayer";
 import { ClipComments, ClipLikeButton } from "@/components/site/ClipSocial";
@@ -16,10 +18,13 @@ import { CLIP_BUCKET, clipStoragePath, validateClip } from "@/lib/clips";
 
 type Clip = { id: string; user_id: string; title: string; description: string; storage_path: string; created_at: string; url: string };
 
+type Creator = { id: string; display_name: string | null; mc_username: string | null; avatar_url: string | null };
+
 function ClipVideo({ clip, preview = false }: { clip: Clip; preview?: boolean }) {
   const [failed, setFailed] = useState(false);
-  return <div className="aspect-video w-full overflow-hidden bg-muted">
-    {failed ? <p role="alert" className="flex h-full items-center justify-center px-4 text-center text-sm text-muted-foreground">This video could not play. Try another browser or an MP4 version.</p> : <video key={clip.url} src={clip.url} controls={!preview} muted={preview} playsInline preload="metadata" aria-label={clip.title} className="h-full w-full object-contain" onError={() => setFailed(true)} />}
+  const [duration, setDuration] = useState(0);
+  return <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-video">
+    {failed ? <p role="alert" className="flex h-full items-center justify-center px-4 text-center text-sm text-muted-foreground">This video could not play. Try another browser or an MP4 version.</p> : <video key={clip.url} src={`${clip.url}#t=0.5`} onLoadedMetadata={e => setDuration(Number.isFinite(e.currentTarget.duration) ? e.currentTarget.duration : 0)} controls={!preview} muted={preview} playsInline preload="metadata" aria-label={clip.title} className="h-full w-full object-cover" onError={() => setFailed(true)} />}{preview && duration > 0 && <span className="absolute bottom-2 right-2 rounded bg-video/85 px-1.5 py-0.5 text-xs font-semibold text-video-foreground">{Math.floor(duration / 60)}:{String(Math.floor(duration % 60)).padStart(2, "0")}</span>}
   </div>;
 }
 
@@ -27,6 +32,7 @@ export default function Clips() {
   const { user } = useAuth();
   const [params, setParams] = useSearchParams();
   const [clips, setClips] = useState<Clip[]>([]);
+  const [creators, setCreators] = useState<Record<string, Creator>>({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [query, setQuery] = useState("");
@@ -54,6 +60,8 @@ export default function Clips() {
       const urls: Record<string, string> = links?.urls ?? {};
       const resolved = (data ?? []).map(clip => ({ ...clip, url: urls[clip.id] ?? "" }));
       setClips(resolved);
+      const { data: profiles } = await supabase.from("profiles").select("id,display_name,mc_username,avatar_url").in("id", [...new Set(resolved.map(clip => clip.user_id))]);
+      setCreators(Object.fromEntries((profiles ?? []).map(profile => [profile.id, profile])));
     } catch (err) { setError(err instanceof Error ? err.message : "Clips could not be loaded."); }
     finally { setLoading(false); }
   }, []);
@@ -101,21 +109,62 @@ export default function Clips() {
   }
 
   const filtered = clips.filter(clip => (!mine || clip.user_id === user?.id) && `${clip.title} ${clip.description}`.toLowerCase().includes(query.toLowerCase()));
+  const watch = (clip: Clip) => setParams(previous => { const next = new URLSearchParams(previous); next.set("clip", clip.id); return next; });
+  const closeWatch = () => setParams(previous => { const next = new URLSearchParams(previous); next.delete("clip"); return next; });
+  const creatorName = (clip: Clip) => creators[clip.user_id]?.display_name || creators[clip.user_id]?.mc_username || "Community member";
+  const creatorAvatar = (clip: Clip) => <Avatar className="h-9 w-9 shrink-0"><AvatarImage src={creators[clip.user_id]?.avatar_url ?? undefined} alt="" /><AvatarFallback className="bg-secondary text-xs">{creatorName(clip).slice(0, 2).toUpperCase()}</AvatarFallback></Avatar>;
+  const creatorLink = (clip: Clip) => creators[clip.user_id] ? <Link to={userProfilePath(creators[clip.user_id])} className="hover:text-foreground">{creatorName(clip)}</Link> : creatorName(clip);
+  const tile = (clip: Clip, related = false) => <article key={clip.id} className={related ? "flex items-start gap-3" : "min-w-0"}>
+    <button aria-label={`Watch ${clip.title}`} onClick={() => watch(clip)} className={`group relative block overflow-hidden rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${related ? "w-[46%] shrink-0" : "w-full"}`}>
+      <ClipVideo clip={clip} preview /><span className="absolute inset-0 flex items-center justify-center bg-video/10 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"><Play className="h-10 w-10 fill-current text-video-foreground" /></span>
+    </button>
+    <div className={related ? "min-w-0 flex-1" : "mt-3 flex items-start gap-3"}>
+      {!related && creatorAvatar(clip)}
+      <div className="min-w-0 flex-1">
+        <button onClick={() => watch(clip)} className="line-clamp-2 w-full break-words text-left text-sm font-semibold leading-snug hover:text-primary">{clip.title}</button>
+        <p className="mt-1 truncate text-xs text-muted-foreground">{creatorLink(clip)}</p>
+        <p className="mt-0.5 text-xs text-muted-foreground">{new Date(clip.created_at).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}</p>
+      </div>
+      {!related && user?.id === clip.user_id && <Button variant="ghost" size="icon" aria-label={`Delete ${clip.title}`} onClick={() => setDeleteClip(clip)}><Trash2 className="h-4 w-4" /></Button>}
+    </div>
+  </article>;
+  async function copyLink(clip: Clip) {
+    try {
+      const sharePath = `/clip-share/${clip.id}.html`;
+      const response = await fetch(sharePath).catch(() => null);
+      const html = response?.ok ? await response.text() : "";
+      const hasPreview = html.includes(`<meta name="warden-clip-id" content="${clip.id}">`);
+      await navigator.clipboard.writeText(`https://warden.rip${hasPreview ? sharePath : `/clips?clip=${clip.id}`}`);
+      toast.success(hasPreview ? "Clip share link copied" : "Clip link copied — Discord preview available after the next site publish");
+    } catch { toast.error("Could not copy the link."); }
+  }
   return <div className="flex min-h-screen flex-col">
-    <main className="container flex-1 max-w-6xl pt-10 pb-16">
-      <header className="flex flex-wrap items-end justify-between gap-5 border-b border-border pb-8">
-        <div><div className="mb-3 flex items-center gap-2 text-primary"><Film className="h-5 w-5" /><span className="text-sm font-semibold uppercase">Community</span></div><h1 className="font-display text-4xl font-bold">Clips</h1></div>
-        {user ? <Button onClick={() => setUploadOpen(true)}><Upload className="mr-2 h-4 w-4" />Upload clip</Button> : <Button asChild><Link to="/auth"><Upload className="mr-2 h-4 w-4" />Sign in to upload</Link></Button>}
+    <main className="mx-auto w-full max-w-[1600px] flex-1 px-4 pt-20 pb-16 sm:px-6 md:pt-10 lg:px-8">
+      <header className="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-3">{params.get("clip") && <Button variant="ghost" size="icon" aria-label="Back to clips" onClick={closeWatch}><ArrowLeft className="h-5 w-5" /></Button>}<Film className="h-6 w-6 text-primary" /><h1 className="font-sans text-2xl font-semibold tracking-tight">Clips</h1></div>
+        <div className="relative order-3 w-full sm:order-none sm:max-w-md sm:flex-1"><Search className="absolute left-4 top-3 h-4 w-4 text-muted-foreground" /><Input className="rounded-full bg-card pl-11" placeholder="Search clips…" aria-label="Search clips" value={query} onChange={e => setQuery(e.target.value)} /></div>
+        {user ? <Button variant="secondary" className="rounded-full" onClick={() => setUploadOpen(true)}><Upload className="mr-2 h-4 w-4" />Upload clip</Button> : <Button asChild variant="secondary" className="rounded-full"><Link to="/auth"><Upload className="mr-2 h-4 w-4" />Sign in to upload</Link></Button>}
       </header>
-      <div className="my-6 flex flex-wrap items-center gap-3"><div className="relative w-full max-w-md"><Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" /><Input className="pl-9" placeholder="Search clips…" aria-label="Search clips" value={query} onChange={e => setQuery(e.target.value)} /></div>{user && <div className="flex gap-2"><Button variant={mine ? "ghost" : "secondary"} onClick={() => setMine(false)}>All clips</Button><Button variant={mine ? "secondary" : "ghost"} onClick={() => setMine(true)}>My clips</Button></div>}</div>
-      {loading ? <div className="py-16 text-center" role="status"><Loader2 className="mx-auto h-7 w-7 animate-spin text-primary" /><p className="mt-3 text-muted-foreground">Loading clips…</p></div> : error ? <div role="alert" className="py-10"><p className="text-destructive">{error}</p><Button className="mt-4" variant="outline" onClick={() => void load()}>Try again</Button></div> : filtered.length ? <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">{filtered.map(clip => <article key={clip.id} className="overflow-hidden rounded-lg border border-border bg-card">
-        <div className="relative"><ClipVideo clip={clip} preview /><Button aria-label={`Watch ${clip.title}`} variant="secondary" size="icon" className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" onClick={() => setParams({ clip: clip.id })}><Play className="h-5 w-5" /></Button></div>
-        <div className="p-4"><h2 className="break-words font-display text-lg font-semibold">{clip.title}</h2><p className="mt-1 text-xs text-muted-foreground">{new Date(clip.created_at).toLocaleDateString()}</p>{clip.description && <p className="mt-3 line-clamp-2 break-words text-sm text-muted-foreground">{clip.description}</p>}<div className="mt-4 flex items-center gap-2 [&>*:last-child:not(:nth-child(2))]:ml-auto"><Button variant="outline" size="sm" onClick={() => setParams({ clip: clip.id })}><Play className="mr-2 h-3 w-3" />Watch</Button><ClipLikeButton clipId={clip.id} compact />{user?.id === clip.user_id && <Button variant="ghost" size="icon" aria-label={`Delete ${clip.title}`} onClick={() => setDeleteClip(clip)}><Trash2 className="h-4 w-4" /></Button>}</div></div>
-      </article>)}</div> : <div className="py-20 text-center"><Film className="mx-auto h-12 w-12 text-primary" /><h2 className="mt-5 font-display text-xl font-semibold">{query || mine ? "No matching clips" : "No clips yet"}</h2></div>}
-      {!loading && !error && params.get("clip") && !selected && <p className="mt-4 text-muted-foreground">This clip is no longer available.</p>}
+      {loading ? <div className="py-16 text-center" role="status"><Loader2 className="mx-auto h-7 w-7 animate-spin text-primary" /><p className="mt-3 text-muted-foreground">Loading clips…</p></div> : error ? <div role="alert" className="py-10"><p className="text-destructive">{error}</p><Button className="mt-4" variant="outline" onClick={() => void load()}>Try again</Button></div> : selected ?
+        <div className="grid items-start gap-8 xl:grid-cols-[minmax(0,1fr)_340px] 2xl:grid-cols-[minmax(0,1fr)_380px]">
+          <div className="min-w-0">
+            <ClipPlayer key={selected.url} src={selected.url} title={selected.title} />
+            <h2 className="mt-4 break-words font-sans text-xl font-semibold leading-tight tracking-normal">{selected.title}</h2>
+            <div className="my-4 flex flex-wrap items-center justify-between gap-4">
+              <div className="flex min-w-0 items-center gap-3">{creatorAvatar(selected)}<div className="min-w-0"><p className="truncate text-sm font-semibold">{creatorLink(selected)}</p><p className="text-xs text-muted-foreground">Community creator</p></div></div>
+              <div className="flex flex-wrap items-center gap-2 [&_button]:rounded-full"><ClipLikeButton clipId={selected.id} /><Button variant="secondary" size="sm" onClick={() => void copyLink(selected)}><Link2 className="h-4 w-4" />Copy link</Button>{user?.id === selected.user_id && <Button variant="ghost" size="icon" aria-label={`Delete ${selected.title}`} onClick={() => setDeleteClip(selected)}><Trash2 className="h-4 w-4" /></Button>}</div>
+            </div>
+            <div className="rounded-xl bg-muted p-4"><p className="text-sm font-semibold">{new Date(selected.created_at).toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" })}</p>{selected.description && <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-relaxed">{selected.description}</p>}</div>
+            <div className="mt-5 [&>section]:border-0 [&>section]:px-0"><ClipComments key={selected.id} clipId={selected.id} /></div>
+          </div>
+          <aside aria-label="More clips" className="min-w-0 space-y-4"><h2 className="font-sans text-base font-semibold tracking-normal">More clips</h2>{filtered.filter(clip => clip.id !== selected.id).map(clip => tile(clip, true))}{!filtered.some(clip => clip.id !== selected.id) && <p className="text-sm text-muted-foreground">No more clips to show.</p>}</aside>
+        </div> : <>
+          <nav aria-label="Clip filters" className="mb-7 flex gap-2 overflow-x-auto pb-1"><Button size="sm" variant={!mine ? "default" : "secondary"} aria-pressed={!mine} onClick={() => setMine(false)}>All clips</Button>{user && <Button size="sm" variant={mine ? "default" : "secondary"} aria-pressed={mine} onClick={() => setMine(true)}>My clips</Button>}</nav>
+          {params.get("clip") && <p role="status" className="mb-6 text-muted-foreground">This clip is no longer available.</p>}
+          {filtered.length ? <div className="grid gap-x-5 gap-y-9 sm:grid-cols-2 xl:grid-cols-3">{filtered.map(clip => tile(clip))}</div> : <div className="py-20 text-center"><Film className="mx-auto h-12 w-12 text-primary" /><h2 className="mt-5 font-sans text-xl font-semibold">{query || mine ? "No matching clips" : "No clips yet"}</h2></div>}
+        </>}
     </main><Footer />
     <Dialog open={uploadOpen} onOpenChange={open => { if (!uploading) { setUploadOpen(open); setFormError(""); } }}><DialogContent className="max-h-[90dvh] overflow-y-auto"><DialogHeader><DialogTitle>Upload clip</DialogTitle></DialogHeader><form onSubmit={upload} className="space-y-5"><div><Label htmlFor="clip-title">Title</Label><Input id="clip-title" value={title} onChange={e => setTitle(e.target.value)} maxLength={120} required disabled={uploading} /></div><div><Label htmlFor="clip-description">Description (optional)</Label><Textarea id="clip-description" value={description} onChange={e => setDescription(e.target.value)} maxLength={1000} disabled={uploading} /></div><div><Label htmlFor="clip-file">Video</Label><Input ref={fileRef} id="clip-file" type="file" accept=".mp4,.webm,.mov,video/mp4,video/webm,video/quicktime" onChange={e => setFile(e.target.files?.[0] ?? null)} disabled={uploading} className="mt-2" /><p className="mt-2 text-xs text-muted-foreground">MP4, WebM or MOV · Up to 50 MB · Public clip</p></div>{formError && <p role="alert" className="text-sm text-destructive">{formError}</p>}<Button type="submit" disabled={uploading} className="w-full">{uploading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Upload className="mr-2 h-4 w-4" />}{uploading ? "Uploading…" : "Publish clip"}</Button></form></DialogContent></Dialog>
-    <Dialog open={!!selected} onOpenChange={open => { if (!open) setParams({}); }}><DialogContent className="w-[calc(100%-1rem)] max-w-5xl max-h-[90dvh] gap-0 overflow-y-auto overflow-x-hidden rounded-lg p-0 [&>button]:bg-background/90"><DialogHeader className="px-5 py-4 text-left"><span className="text-xs font-semibold uppercase text-primary">Community clips</span><DialogTitle className="break-words pr-8 text-xl">{selected?.title}</DialogTitle></DialogHeader>{selected && <><ClipPlayer key={selected.url} src={selected.url} title={selected.title} /><div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4"><p className="text-xs text-muted-foreground">{new Date(selected.created_at).toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" })}</p><Button variant="outline" size="sm" onClick={async () => { try { const sharePath = `/clip-share/${selected.id}.html`; const response = await fetch(sharePath).catch(() => null); const html = response?.ok ? await response.text() : ""; const hasPreview = html.includes(`<meta name="warden-clip-id" content="${selected.id}">`); await navigator.clipboard.writeText(`https://warden.rip${hasPreview ? sharePath : `/clips?clip=${selected.id}`}`); toast.success(hasPreview ? "Clip share link copied" : "Clip link copied — Discord preview available after the next site publish"); } catch { toast.error("Could not copy the link."); } }}><Link2 className="h-4 w-4" />Copy link</Button><ClipLikeButton clipId={selected.id} /></div>{selected.description && <p className="whitespace-pre-wrap break-words border-t border-border px-5 py-4 text-sm text-muted-foreground">{selected.description}</p>}<ClipComments clipId={selected.id} /></>}</DialogContent></Dialog>
     <Dialog open={!!deleteClip} onOpenChange={open => { if (!open && !deleting) setDeleteClip(null); }}><DialogContent><DialogHeader><DialogTitle>Delete clip?</DialogTitle></DialogHeader><p className="break-words text-muted-foreground">{deleteClip?.title}</p><div className="flex justify-end gap-2"><Button variant="outline" onClick={() => setDeleteClip(null)} disabled={deleting}>Cancel</Button><Button variant="destructive" onClick={() => void removeClip()} disabled={deleting}>{deleting ? "Deleting…" : "Delete clip"}</Button></div></DialogContent></Dialog>
   </div>;
 }

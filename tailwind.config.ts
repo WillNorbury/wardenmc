@@ -14,6 +14,10 @@ export default {
     },
     extend: {
       colors: {
+        video: {
+          DEFAULT: "hsl(var(--video-background))",
+          foreground: "hsl(var(--video-foreground))",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

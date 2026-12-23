@@ -1,4 +1,7 @@
 # Roadmap
+- [x] Restyle /clips gallery and inline watch view to match the supplied YouTube references; preserve uploads, comments, likes, deletion and sharing. Build and 12 upload/share tests pass. Real gallery loads; fixture-video browser checks cover playback, mute, speed, recommendations, direct-link reload, back, search and phone overflow.
+- [ ] Verify signed-in clip uploads, deletion, likes and comments in the new layout — requires a member session; no real submissions or deletions made.
+- [ ] Announce clip-layout changelog ffebb053-aaea-46d5-bd40-d3f89b4615b3 — Discord and subscriber senders returned 401; requires staff sign-in.
 - [x] Apply the approved Netherite-style Discord changelog layout with Warden Network branding, category above linked title, readable bullets, full-update link and footer. Shared sender deployed in both functions; 11 tests and build pass; delivery safeguards unchanged.
 - [ ] Verify a real Discord announcement and send changelog 9921d05b-c58c-4ffa-9681-d8745a6ca43e to Discord/subscribers — both endpoints returned 401 without a staff session. No delivered entries reposted.
 - [x] Keep profile tabs at /@name; tab buttons and Home shelves switch in place, Staff affiliate links use the base profile, old tab addresses redirect. Browser tabs/redirect/reload checks and 24 related tests pass.
