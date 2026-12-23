@@ -82,8 +82,13 @@ const AdminTabRedirect = () => {
 
 const Shell = () => {
   const { pathname } = useLocation();
-  // The Admin console has its own navigation sidebar — hide the site sidebar there.
-  const hideSidebar = pathname.startsWith("/admin");
+  // The Admin console has its own navigation sidebar; clips and member profiles
+  // are full-width pages, so the site sidebar is hidden on all three.
+  const hideSidebar =
+    pathname.startsWith("/admin") ||
+    pathname === "/clips" ||
+    pathname.startsWith("/clips/") ||
+    pathname.startsWith("/@");
   return (
     <MaintenanceGate>
       <SidebarProvider>
