@@ -41,4 +41,3 @@
 
 - Clip share pages are capped static HTML generated from public listed clips before dev/build; video metadata uses the listed-only streaming GET mode of clip-playback-urls (never expiring signed URLs in HTML), and Copy link falls back for clips not yet published.
 - Application aliases use application_types.custom_path with unique, local, unreserved addresses; preserve existing routes and server forms to avoid replacing pages.
-- Profile banners are optional https image links in `profiles.banner_url`, uploaded to the same per-member public media folder as profile photos; profile clip shelves link to the existing `/clips?clip=` viewer rather than embedding a second player.
