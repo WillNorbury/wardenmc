@@ -302,6 +302,13 @@
       "when": 1797749362353,
       "tag": "0042_add_staff_directory_ranks",
       "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1797999921833,
+      "tag": "0043_auto_follow_wardenmc_partners",
+      "breakpoints": true
     }
   ]
 }
