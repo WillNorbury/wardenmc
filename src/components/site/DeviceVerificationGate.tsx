@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { getDeviceId } from "@/lib/deviceId";
 import { requestDeviceVerification } from "@/lib/device-verification-request";
+import { deviceVerificationFailureMessage, readFailureBody } from "@/lib/device-verification-message";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -30,6 +31,7 @@ export const DeviceVerificationGate = ({ children }: { children: ReactNode }) =>
   const checkedFor = useRef<string | null>(null);
   const [mfaFactorId, setMfaFactorId] = useState<string | null>(null);
   const [mfaCode, setMfaCode] = useState("");
+  const [failure, setFailure] = useState(deviceVerificationFailureMessage(null));
 
   const request = useCallback(async (body: Record<string, unknown>) => {
     if (!uid) throw new Error("Please sign in again.");
@@ -43,29 +45,34 @@ export const DeviceVerificationGate = ({ children }: { children: ReactNode }) =>
   }, [uid]);
 
   const runCheck = useCallback(
-    async (action: "check" | "resend") => {
+    async (action: "check" | "resend"): Promise<boolean> => {
       let result;
       try {
         result = await request({ action, device_id: getDeviceId() });
       } catch {
+        setFailure(deviceVerificationFailureMessage(null));
         setStatus("error");
-        return;
+        return false;
       }
       const { data, error } = result;
       if (error) {
         console.warn("[device-verify]", error);
+        setFailure(deviceVerificationFailureMessage(await readFailureBody(error)));
         setStatus("error");
-        return;
+        return false;
       }
       if (data?.required) {
         setReason(data.reason ?? null);
         setMaskedEmail(data.email ?? null);
         setStatus("required");
+        return true;
       } else if (data?.required === false) {
         setStatus("ok"); window.dispatchEvent(new Event("device-verified"));
-      } else {
-        setStatus("error");
+        return true;
       }
+      setFailure(deviceVerificationFailureMessage(null));
+      setStatus("error");
+      return false;
     },
     [uid, request],
   );
@@ -155,10 +162,10 @@ export const DeviceVerificationGate = ({ children }: { children: ReactNode }) =>
 
   const resend = async () => {
     setResending(true);
-    await runCheck("resend");
+    const sent = await runCheck("resend");
     setResending(false);
     setCode("");
-    toast.success("A new code is on its way.");
+    if (sent) toast.success("A new code is on its way.");
   };
 
   if (loading || (uid && (status === "idle" || status === "checking"))) {
@@ -174,7 +181,7 @@ export const DeviceVerificationGate = ({ children }: { children: ReactNode }) =>
       <Card className="w-full max-w-md">
         <CardHeader><CardTitle>Sign-in could not be verified</CardTitle></CardHeader>
         <CardContent className="space-y-4">
-      <p className="text-sm text-muted-foreground">Verification is unavailable. Try again, or sign out and sign back in.</p>
+      <p className="text-sm text-muted-foreground" role="alert">{failure}</p>
           <Button className="w-full" onClick={() => { setStatus("checking"); void runCheck("check"); }}>Try again</Button>
           <Button variant="outline" className="w-full" onClick={() => supabase.auth.signOut({ scope: "local" })}>Sign out</Button>
         </CardContent>

@@ -92,31 +92,44 @@ Deno.serve(async (req) => {
     if (error) throw new Error('Could not save verified session')
   }
 
-  /** Returns true only when a code was actually emailed to the user. */
-  const issueCode = async (): Promise<boolean> => {
+  /** `sent` is true only when a code was actually emailed to the user. */
+  const issueCode = async (): Promise<{ sent: boolean; retryAfterSeconds?: number }> => {
     // Cryptographically secure 8-digit code (not Math.random)
     const buf = new Uint32Array(2)
     crypto.getRandomValues(buf)
     const n = (buf[0] * 4294967296 + buf[1]) % 90000000
     const code = String(10000000 + n)
-    const { error: insertError } = await admin.from('login_verifications').insert({
+    const { data: inserted, error: insertError } = await admin.from('login_verifications').insert({
       user_id: user.id,
       device_id: deviceId,
       code_hash: await sha256(code),
       ip,
       user_agent: ua,
       expires_at: new Date(Date.now() + CODE_TTL_MS).toISOString(),
-    })
-    if (insertError) throw new Error('Could not start verification')
-    if (!user.email) return false
+    }).select('id').single()
+    if (insertError || !inserted) throw new Error('Could not start verification')
+    // A code nobody received must not stay pending, or the next check would
+    // show the code screen without ever sending an email.
+    const discard = async () => {
+      await admin.from('login_verifications').delete().eq('id', inserted.id)
+    }
+    if (!user.email) { await discard(); return { sent: false } }
     try {
       const res = await sendTemplateEmail('login-verification', user.email, {
         templateData: { code, ip: ip ?? undefined, device: describeDevice(ua) },
       })
-      return res.sent === true
+      if (res.sent === true) return { sent: true }
+      await discard()
+      return { sent: false }
     } catch (e) {
       console.error('failed to send verification email', e)
-      return false
+      await discard()
+      const err = e as { status?: number; retryAfterSeconds?: number }
+      if (err?.status === 429) {
+        const wait = Number(err.retryAfterSeconds)
+        return { sent: false, retryAfterSeconds: Number.isFinite(wait) && wait > 0 ? Math.min(Math.ceil(wait), 3600) : 60 }
+      }
+      return { sent: false }
     }
   }
 
@@ -168,9 +181,11 @@ Deno.serve(async (req) => {
       }
 
       const emailed = await issueCode()
-      if (!emailed) {
+      if (!emailed.sent) {
         console.error('device-verify: verification email not delivered')
-        return json(503, { error: 'verification_email_unavailable', required: true })
+        return emailed.retryAfterSeconds
+          ? json(503, { error: 'verification_email_rate_limited', required: true, retry_after_seconds: emailed.retryAfterSeconds })
+          : json(503, { error: 'verification_email_unavailable', required: true })
       }
       return json(200, {
         required: true,
