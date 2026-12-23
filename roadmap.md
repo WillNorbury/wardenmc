@@ -1,4 +1,7 @@
 # Roadmap
+- [x] Channel-style member profiles with banner, Home/Clips/Posts tabs; public view checked on desktop and phone.
+- [ ] Verify banner upload and Customize profile while signed in as a real member — not exercised (no member session).
+- [ ] Confirm subscriber emails for changelog 1a4297ff-047e-4573-86ae-16ac441ce610 — request timed out after 150 seconds; do not retry before checking, to avoid duplicates. Discord delivery confirmed.
 - [x] Add named closed-application messages and optional protected custom addresses in Admin; 44 related tests pass, real temporary-Admin saves and duplicate/reserved-address rejection verified, browser checks pass for DupeH, Staff, custom closed/open links and sign-in return. Review clean. Temporary application records removed.
 - [ ] Confirm application-update subscriber emails for changelog 20b47624-8b66-4eb7-b33d-3409c6f61632 — notification request timed out after 150 seconds; delivery remains unconfirmed and must be checked before retrying to avoid duplicate emails. Discord delivery confirmed.
 - [ ] Verify custom-address editing in the requester’s signed-in Admin screen — control tested in isolation and real Admin-authorized saves verified, but the full protected Admin screen was not exercised.

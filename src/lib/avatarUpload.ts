@@ -42,3 +42,15 @@ export async function uploadAvatar(userId: string, file: File): Promise<string> 
   if (error) throw error;
   return supabase.storage.from("plugin-screenshots").getPublicUrl(path).data.publicUrl;
 }
+
+const BANNER_TYPES = ["image/png", "image/jpeg", "image/webp"];
+
+export async function uploadBanner(userId: string, file: File): Promise<string> {
+  if (!BANNER_TYPES.includes(file.type)) throw new Error("Choose a PNG, JPG, or WebP banner.");
+  if (file.size > MAX_AVATAR_SIZE) throw new Error("Banners must be under 10 MB.");
+  const extension = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+  const path = `${userId}/banner-${crypto.randomUUID()}.${extension}`;
+  const { error } = await supabase.storage.from("plugin-screenshots").upload(path, file, { contentType: file.type, upsert: false });
+  if (error) throw error;
+  return supabase.storage.from("plugin-screenshots").getPublicUrl(path).data.publicUrl;
+}

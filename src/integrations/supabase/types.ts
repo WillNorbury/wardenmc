@@ -2848,6 +2848,7 @@ export type Database = {
         Row: {
           account_type: string
           avatar_url: string | null
+          banner_url: string | null
           bio: string | null
           business_category: string | null
           business_contact: string | null
@@ -2864,6 +2865,7 @@ export type Database = {
         Insert: {
           account_type?: string
           avatar_url?: string | null
+          banner_url?: string | null
           bio?: string | null
           business_category?: string | null
           business_contact?: string | null
@@ -2879,6 +2881,7 @@ export type Database = {
         Update: {
           account_type?: string
           avatar_url?: string | null
+          banner_url?: string | null
           bio?: string | null
           business_category?: string | null
           business_contact?: string | null

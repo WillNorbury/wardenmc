@@ -5,7 +5,6 @@ import Footer from "@/components/site/Footer";
 import { VerifiedBadge } from "@/components/site/VerifiedBadge";
 import AffiliatesCard from "@/components/site/AffiliatesCard";
 import { Card } from "@/components/ui/card";
-import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -38,8 +37,11 @@ import {
   Calendar,
   Pencil,
   MoreHorizontal,
-  ArrowLeft,
-  Search,
+  Camera,
+  Film,
+  Play,
+  Upload,
+  Users,
   Globe,
   Flag,
   Link as LinkIcon,
@@ -61,7 +63,7 @@ import ReportDialog from "@/components/site/ReportDialog";
 import { PostCard } from "@/components/site/PostCard";
 import { fetchPosts, toggleLike, type Post } from "@/lib/posts";
 import AvatarFilePicker from "@/components/profile/AvatarFilePicker";
-import { uploadAvatar } from "@/lib/avatarUpload";
+import { uploadAvatar, uploadBanner } from "@/lib/avatarUpload";
 import { fetchLiveTwitchLogins } from "@/lib/twitch-live";
 
 type Profile = {
@@ -72,7 +74,10 @@ type Profile = {
   bio: string | null;
   created_at: string;
   twitch_login: string | null;
+  banner_url: string | null;
 };
+
+type ProfileClip = { id: string; title: string; created_at: string; url: string };
 
 type Project = {
   kind: "mod" | "plugin";
@@ -123,8 +128,8 @@ const UserProfile = () => {
   const { handle, tab } = useParams<{ handle: string; tab?: string }>();
   const isHandle = !!handle && handle.startsWith("@") && handle.length > 1;
   const slug = isHandle ? handle.slice(1) : undefined;
-  const validTabs = ["posts", "projects", "stats", "affiliates", "organizations"];
-  const activeTab = tab && validTabs.includes(tab) ? tab : "posts";
+  const validTabs = ["home", "clips", "posts", "projects", "stats", "affiliates", "organizations"];
+  const activeTab = tab && validTabs.includes(tab) ? tab : "home";
   const { user } = useAuth();
   const navigate = useNavigate();
 
@@ -151,6 +156,12 @@ const UserProfile = () => {
   const [editAvatarPreview, setEditAvatarPreview] = useState<string | null>(null);
   const [editBusy, setEditBusy] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
+  const [clips, setClips] = useState<ProfileClip[]>([]);
+  const [clipCount, setClipCount] = useState(0);
+  const [editBannerFile, setEditBannerFile] = useState<File | null>(null);
+  const [editBannerPreview, setEditBannerPreview] = useState<string | null>(null);
+  const [editBannerRemoved, setEditBannerRemoved] = useState(false);
 
   const [stats, setStats] = useState<PlayerStats | null>(null);
   const [ignStats, setIgnStats] = useState<PlayerStats | null>(null);
@@ -166,7 +177,7 @@ const UserProfile = () => {
       setNotFound(false);
       const { data: profiles } = await supabase
         .from("profiles")
-        .select("id, display_name, avatar_url, mc_username, bio, created_at, verified, account_type, business_website, business_contact, business_category, twitch_login");
+        .select("id, display_name, avatar_url, mc_username, bio, created_at, verified, account_type, business_website, business_contact, business_category, twitch_login, banner_url");
       const match = (profiles ?? []).find((p) => matchesUserSlug(p, slug))
         ?? (user?.id.toLowerCase().startsWith(slug.trim().toLowerCase())
           ? (profiles ?? []).find((p) => p.id === user.id)
@@ -314,6 +325,18 @@ const UserProfile = () => {
         const { data: ops } = await supabase.from("profiles").select("id, display_name, mc_username, avatar_url").in("id", ownerIds);
         setAffiliateOf((ops as any) ?? []);
       } else setAffiliateOf([]);
+      // Clips this member uploaded; playback links come from the listed-clips function.
+      setClips([]); setClipCount(0);
+      supabase.from("community_clips").select("id, title, created_at", { count: "exact" })
+        .eq("user_id", p.id).order("created_at", { ascending: false }).order("id").limit(60)
+        .then(async ({ data: clipRows, count }) => {
+          if (cancelled || !clipRows?.length) return;
+          setClipCount(count ?? clipRows.length);
+          setClips(clipRows.map((c) => ({ ...c, url: "" })));
+          const { data: links } = await supabase.functions.invoke("clip-playback-urls", { body: { clip_ids: clipRows.map((c) => c.id) } });
+          const urls: Record<string, string> = links?.urls ?? {};
+          if (!cancelled) setClips(clipRows.map((c) => ({ ...c, url: urls[c.id] ?? "" })));
+        });
       fetchPosts({ authorId: p.id, viewerId: user?.id ?? null }).then(setPosts).catch(() => setPosts([]));
       if (user?.id && user.id !== p.id) {
         const { data: a } = await supabase
@@ -335,6 +358,10 @@ const UserProfile = () => {
     setEditAvatar(profile.avatar_url ?? "");
     setEditAvatarFile(null);
     setEditAvatarPreview(null);
+    setEditBannerFile(null);
+    if (editBannerPreview) URL.revokeObjectURL(editBannerPreview);
+    setEditBannerPreview(null);
+    setEditBannerRemoved(false);
     setEditOpen(true);
   };
 
@@ -351,17 +378,28 @@ const UserProfile = () => {
         return;
       }
     }
+    let nextBanner = editBannerRemoved ? null : profile.banner_url;
+    if (editBannerFile) {
+      try {
+        nextBanner = await uploadBanner(profile.id, editBannerFile);
+      } catch (error) {
+        setEditBusy(false);
+        toast.error(error instanceof Error ? error.message : "Could not upload banner.");
+        return;
+      }
+    }
     const { error } = await supabase
       .from("profiles")
       .update({
         display_name: editDisplay.trim() || null,
         bio: editBio.trim() || null,
         avatar_url: nextAvatar || null,
+        banner_url: nextBanner,
       })
       .eq("id", profile.id);
     setEditBusy(false);
     if (error) { toast.error(error.message); return; }
-    setProfile({ ...profile, display_name: editDisplay.trim() || null, bio: editBio.trim() || null, avatar_url: nextAvatar || null });
+    setProfile({ ...profile, display_name: editDisplay.trim() || null, bio: editBio.trim() || null, avatar_url: nextAvatar || null, banner_url: nextBanner });
     setEditOpen(false);
     toast.success("Profile updated");
   };
@@ -406,6 +444,54 @@ const UserProfile = () => {
       toast.error("Could not copy link");
     }
   };
+
+  const actions = !profile ? null : (
+    <>
+      {isOwn ? (
+        <>
+          <Button variant="secondary" className="rounded-full" onClick={openEdit}>Customize profile</Button>
+          <Button asChild variant="secondary" className="rounded-full"><Link to="/clips">Manage clips</Link></Button>
+        </>
+      ) : user ? (
+        <Button className="rounded-full group" variant={isFollowing ? "secondary" : "default"} onClick={toggleFollow} disabled={followBusy}>
+          {followBusy ? (
+            <Loader2 className="h-4 w-4 animate-spin" />
+          ) : isFollowing ? (
+            <><span className="group-hover:hidden">Following</span><span className="hidden group-hover:inline">Unfollow</span></>
+          ) : (
+            <>Follow</>
+          )}
+        </Button>
+      ) : (
+        <Button asChild className="rounded-full"><Link to="/auth">Follow</Link></Button>
+      )}
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="secondary" size="icon" className="rounded-full" aria-label="More options">
+            <MoreHorizontal className="h-4 w-4" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="start">
+          <DropdownMenuItem onClick={copyLink}>
+            <LinkIcon className="h-4 w-4 mr-2" /> Copy profile link
+          </DropdownMenuItem>
+          {profile.mc_username && <DropdownMenuItem onSelect={() => navigate(`/punishments/${encodeURIComponent(profile.mc_username ?? "")}`)}><Flag className="h-4 w-4 mr-2" /> Punishment history</DropdownMenuItem>}
+          {isOwn ? (
+            <DropdownMenuItem onClick={() => navigate("/profile")}>
+              <Pencil className="h-4 w-4 mr-2" /> Account settings
+            </DropdownMenuItem>
+          ) : (
+            <>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onSelect={(e) => { e.preventDefault(); setReportOpen(true); }} className="text-destructive focus:text-destructive">
+                <Flag className="h-4 w-4 mr-2" /> Report user
+              </DropdownMenuItem>
+            </>
+          )}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </>
+  );
 
   if (loading) {
     return (
@@ -494,236 +580,206 @@ const UserProfile = () => {
 
   const initials = (profile.display_name ?? "?").slice(0, 2).toUpperCase();
   const avatar = profile.avatar_url || (profile.mc_username ? `https://mc-heads.net/avatar/${profile.mc_username}/256` : undefined);
+  const isVerified = !!((profile as any).verified || roles.some(isVerifiedRole) || followerCount >= 1000);
+  const joined = new Date(profile.created_at).toLocaleDateString(undefined, { month: "long", year: "numeric" });
+  const businessWebsite: string | null = /^https?:\/\//i.test((profile as any).business_website ?? "") ? (profile as any).business_website : null;
+  const plural = (n: number, word: string) => `${n.toLocaleString()} ${word}${n === 1 ? "" : "s"}`;
+  const tabTrigger = "shrink-0 rounded-none border-b-2 border-transparent bg-transparent px-1 py-3 text-base font-semibold text-muted-foreground shadow-none data-[state=active]:border-foreground data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none";
+  const tabPath = (v: string) => (v === "home" ? `/@${slug}` : `/@${slug}/${v}`);
+  const likePost = user ? async (post: Post) => {
+    try {
+      await toggleLike(post.id, user.id, post.likedByMe);
+      setPosts((ps) => ps.map((x) => x.id === post.id ? { ...x, likedByMe: !x.likedByMe, likes: x.likes + (x.likedByMe ? -1 : 1) } : x));
+    } catch (e: any) { toast.error(e.message); }
+  } : undefined;
+  const clipTile = (clip: ProfileClip, className = "") => (
+    <Link key={clip.id} to={`/clips?clip=${clip.id}`} className={`group block min-w-0 ${className}`}>
+      <div className="relative aspect-video overflow-hidden rounded-xl bg-muted">
+        {clip.url ? (
+          <video src={`${clip.url}#t=0.5`} muted playsInline preload="metadata" aria-hidden="true" tabIndex={-1} className="h-full w-full object-cover" />
+        ) : (
+          <div className="flex h-full items-center justify-center"><Film className="h-8 w-8 text-muted-foreground" /></div>
+        )}
+        <span className="absolute inset-0 flex items-center justify-center bg-background/0 opacity-0 transition group-hover:bg-background/40 group-hover:opacity-100 group-focus-visible:opacity-100">
+          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground"><Play className="ml-0.5 h-5 w-5" /></span>
+        </span>
+      </div>
+      <p className="mt-3 line-clamp-2 break-words font-semibold leading-snug text-foreground">{clip.title}</p>
+      <p className="mt-1 text-sm text-muted-foreground">{timeAgo(clip.created_at)}</p>
+    </Link>
+  );
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
-      
-      <main className="flex-1 w-full max-w-[640px] mx-auto border-x border-border min-w-0 pt-[88px] md:pt-16">
+      <main className="flex-1 w-full max-w-[1284px] mx-auto min-w-0 px-4 sm:px-6 pt-16 md:pt-6 pb-16">
         <div className="min-w-0">
-        <div className="h-14 px-3 flex items-center gap-5 bg-background/95 border-b border-border sticky top-0 z-20 backdrop-blur-sm">
-          <Button variant="ghost" size="icon" aria-label="Back" onClick={() => navigate(-1)} className="shrink-0 rounded-full"><ArrowLeft className="h-5 w-5" /></Button>
-          <div data-context-user-id={profile.id} className="min-w-0 flex-1">
-            <div className="flex items-center gap-1.5 font-bold text-lg leading-tight truncate">{profile.display_name ?? "Unnamed Player"}{((profile as any).verified || roles.some(isVerifiedRole) || followerCount >= 1000) && <VerifiedBadge className="h-4 w-4 shrink-0" />}</div>
-            <div className="text-xs text-muted-foreground">{posts.length} post{posts.length === 1 ? "" : "s"}</div>
-          </div>
-          <Button asChild variant="ghost" size="icon" className="rounded-full" aria-label="Search"><Link to="/search"><Search className="h-5 w-5" /></Link></Button>
+        {/* Channel banner */}
+        <div data-context-user-id={profile.id} className="relative h-24 w-full overflow-hidden rounded-xl sm:h-auto sm:aspect-[6.2/1] bg-gradient-to-r from-primary/40 via-primary/10 to-accent/30">
+          {profile.banner_url && <img src={profile.banner_url} alt="" className="absolute inset-0 h-full w-full object-cover" />}
+          {isOwn && (
+            <Button size="sm" variant="secondary" className="absolute bottom-3 right-3 rounded-full" onClick={openEdit}>
+              <Camera className="mr-2 h-4 w-4" /> Edit
+            </Button>
+          )}
         </div>
 
-        {/* Open cover area, as on a social profile */}
-        <div data-context-user-id={profile.id} className="h-32 sm:h-44 bg-card" />
-
-        <div data-context-user-id={profile.id} className="px-4">
-          {/* Avatar + actions */}
-          <div className="flex items-end justify-between gap-2 -mt-12 sm:-mt-16">
-            <div className="relative shrink-0">
-              {twitchLive && profile.twitch_login ? (
-                <a
-                  href={`https://twitch.tv/${profile.twitch_login}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="Watch live on Twitch"
-                >
-                  <Avatar className="h-24 w-24 sm:h-32 sm:w-32 rounded-md border-4 border-background bg-background twitch-live-glow">
-                    <AvatarImage src={avatar} />
-                    <AvatarFallback className="text-3xl">{initials}</AvatarFallback>
-                  </Avatar>
-                </a>
-              ) : (
-                <Avatar className="h-24 w-24 sm:h-32 sm:w-32 rounded-md border-4 border-background bg-background">
+        {/* Channel header */}
+        <div data-context-user-id={profile.id} className="mt-5 flex items-start gap-4 sm:mt-7 sm:gap-6">
+          <div className="relative shrink-0">
+            {twitchLive && profile.twitch_login ? (
+              <a href={`https://twitch.tv/${profile.twitch_login}`} target="_blank" rel="noreferrer" aria-label="Watch live on Twitch">
+                <Avatar className="h-20 w-20 sm:h-40 sm:w-40 rounded-full bg-card twitch-live-glow">
                   <AvatarImage src={avatar} />
                   <AvatarFallback className="text-3xl">{initials}</AvatarFallback>
                 </Avatar>
-              )}
-              {twitchLive && (
-                <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded bg-[#a855f7] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
-                  Live
-                </span>
-              )}
-            </div>
-
-          <div className="flex items-center gap-2 shrink-0 pb-1">
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="outline" size="icon" className="rounded-full h-9 w-9" aria-label="More options">
-                  <MoreHorizontal className="h-4 w-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuItem onClick={copyLink}>
-                  <LinkIcon className="h-4 w-4 mr-2" /> Copy profile link
-                </DropdownMenuItem>
-                {profile.mc_username && <DropdownMenuItem onSelect={() => navigate(`/punishments/${encodeURIComponent(profile.mc_username ?? "")}`)}><Flag className="h-4 w-4 mr-2" /> Punishment history</DropdownMenuItem>}
-                {isOwn ? (
-                  <DropdownMenuItem onClick={() => navigate("/profile")}>
-                    <Pencil className="h-4 w-4 mr-2" /> Account settings
-                  </DropdownMenuItem>
-                ) : (
-                  <>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem onSelect={(e) => { e.preventDefault(); setReportOpen(true); }} className="text-destructive focus:text-destructive">
-                      <Flag className="h-4 w-4 mr-2" /> Report user
-                    </DropdownMenuItem>
-                  </>
-                )}
-              </DropdownMenuContent>
-            </DropdownMenu>
-            {isOwn ? (
-              <Button variant="outline" size="sm" className="rounded-full" onClick={openEdit}>
-                Edit profile
-              </Button>
-            ) : user ? (
-              <Button
-                size="sm"
-                className="rounded-full group"
-                variant={isFollowing ? "outline" : "default"}
-                onClick={toggleFollow}
-                disabled={followBusy}
-              >
-                {followBusy ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                ) : isFollowing ? (
-                  <><span className="group-hover:hidden">Following</span><span className="hidden group-hover:inline">Unfollow</span></>
-                ) : (
-                  <>Follow</>
-                )}
-              </Button>
+              </a>
             ) : (
-              <Button asChild size="sm" className="rounded-full"><Link to="/auth">Follow</Link></Button>
+              <Avatar className="h-20 w-20 sm:h-40 sm:w-40 rounded-full bg-card">
+                <AvatarImage src={avatar} />
+                <AvatarFallback className="text-3xl">{initials}</AvatarFallback>
+              </Avatar>
             )}
-            {profile && (
-              <ReportDialog
-                targetType="user"
-                targetId={profile.id}
-                targetLabel={profile.display_name ?? profile.mc_username ?? "User"}
-                open={reportOpen}
-                onOpenChange={setReportOpen}
-              />
+            {twitchLive && (
+              <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded bg-[#a855f7] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">Live</span>
             )}
           </div>
-          </div>
 
-          {/* Name, handle, bio */}
-          <div className="mt-3">
-            {(() => {
-              const isVerified = !!((profile as any).verified || roles.some(isVerifiedRole) || followerCount >= 1000);
-              const affInfo = (a: { display_name: string | null; mc_username: string | null; avatar_url: string | null }) => ({
-                name: a.display_name ?? a.mc_username ?? "Player",
-                avatar: a.avatar_url || (a.mc_username ? `https://mc-heads.net/avatar/${a.mc_username}/64` : undefined),
-              });
-              const joined = new Date(profile.created_at).toLocaleDateString(undefined, { month: "long", year: "numeric" });
-              return (
-                <HoverCard openDelay={200}>
-                  <HoverCardTrigger asChild>
-                    <div className="inline-block cursor-default">
-                      <h1 className="text-xl font-bold leading-tight flex items-center gap-1.5 flex-wrap">
-                        {profile.display_name ?? "Unnamed Player"}
-                        {isVerified && <VerifiedBadge className="h-5 w-5" />}
-                        {affiliateOf.map((a) => {
-                          const info = affInfo(a);
-                          return (
-                            <Link key={a.id} to={userProfilePath(a as any)} aria-label={`Affiliate of ${info.name}`}>
-                              <Avatar className="h-5 w-5 rounded-sm border border-border">
-                                <AvatarImage src={info.avatar} />
-                                <AvatarFallback className="text-[8px] rounded-sm">{info.name.slice(0, 2).toUpperCase()}</AvatarFallback>
-                              </Avatar>
-                            </Link>
-                          );
-                        })}
-                      </h1>
-                      {profile.mc_username && (
-                        <p className="text-sm text-muted-foreground">@{profile.mc_username}</p>
-                      )}
-                    </div>
-                  </HoverCardTrigger>
-                  <HoverCardContent align="start" className="w-80 p-4">
-                    <h4 className="font-bold text-lg mb-3">About this account</h4>
-                    <ul className="space-y-4 text-sm text-muted-foreground">
-                      <li className="flex items-center gap-4"><Calendar className="h-5 w-5 text-foreground shrink-0" /> Joined {joined}</li>
-                      {isVerified && (
-                        <li className="flex items-center gap-4"><BadgeCheck className="h-5 w-5 text-foreground shrink-0" /> Verified account</li>
-                      )}
-                      {roles.length > 0 && (
-                        <li className="flex items-center gap-4"><ShieldCheck className="h-5 w-5 text-foreground shrink-0" /> {roles.slice(0, 3).map(roleLabel).join(", ")}</li>
-                      )}
-                      {affiliateOf.map((a) => {
-                        const info = affInfo(a);
-                        return (
-                          <li key={a.id} className="flex items-center gap-4">
-                            <Avatar className="h-5 w-5 rounded-sm shrink-0"><AvatarImage src={info.avatar} /><AvatarFallback className="text-[8px] rounded-sm">{info.name.slice(0, 2).toUpperCase()}</AvatarFallback></Avatar>
-                            <span>An affiliate of <Link to={userProfilePath(a as any)} className="text-primary hover:underline">@{a.mc_username ?? info.name}</Link></span>
-                          </li>
-                        );
-                      })}
-                      {profile.mc_username && (
-                        <li className="flex items-center gap-4"><Globe className="h-5 w-5 text-foreground shrink-0" /> Connected via Minecraft</li>
-                      )}
-                    </ul>
-                  </HoverCardContent>
-                </HoverCard>
-              );
-            })()}
-            {(profile as any).account_type === "business" && (
-              <div className="flex items-center gap-1.5 mt-2 text-sm text-muted-foreground">
-                <Building2 className="h-4 w-4" /> {(profile as any).business_category || "Business"}
+          <div className="min-w-0 flex-1">
+            <h1 className="flex flex-wrap items-center gap-2 break-words font-display text-2xl font-bold leading-tight sm:text-4xl">
+              {profile.display_name ?? "Unnamed Player"}
+              {isVerified && <VerifiedBadge className="h-5 w-5 sm:h-6 sm:w-6" />}
+              {affiliateOf.map((a) => {
+                const name = a.display_name ?? a.mc_username ?? "Player";
+                return (
+                  <Link key={a.id} to={userProfilePath(a as any)} aria-label={`Affiliate of ${name}`}>
+                    <Avatar className="h-6 w-6 rounded-sm border border-border">
+                      <AvatarImage src={a.avatar_url || (a.mc_username ? `https://mc-heads.net/avatar/${a.mc_username}/64` : undefined)} />
+                      <AvatarFallback className="text-[8px] rounded-sm">{name.slice(0, 2).toUpperCase()}</AvatarFallback>
+                    </Avatar>
+                  </Link>
+                );
+              })}
+            </h1>
+            <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
+              <span className="font-semibold text-foreground">@{userProfileSlug(profile)}</span>
+              <span aria-hidden="true">·</span><span>{plural(followerCount, "follower")}</span>
+              <span aria-hidden="true">·</span><span>{plural(clipCount, "clip")}</span>
+              <span aria-hidden="true">·</span><span>{plural(posts.length, "post")}</span>
+            </p>
+            <button type="button" onClick={() => setAboutOpen(true)} className="mt-2 flex max-w-2xl items-baseline gap-1 text-left text-sm text-muted-foreground hover:text-foreground">
+              <span className="line-clamp-1 break-words">{profile.bio || (isOwn ? "Add a description to tell people about yourself." : `Joined ${joined}`)}</span>
+              <span className="shrink-0 font-semibold text-foreground">...more</span>
+            </button>
+            {businessWebsite && (
+              <a href={businessWebsite} target="_blank" rel="noopener noreferrer nofollow" className="mt-2 inline-flex max-w-full items-center gap-1.5 text-sm text-primary hover:underline">
+                <LinkIcon className="h-4 w-4 shrink-0" /> <span className="truncate">{businessWebsite.replace(/^https?:\/\//i, "").replace(/\/$/, "")}</span>
+              </a>
+            )}
+            {roles.length > 0 && (
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {roles.slice(0, 3).map((r) => <Badge key={r} variant="secondary" className="rounded-full">{roleLabel(r)}</Badge>)}
               </div>
             )}
-            {profile.bio ? (
-              <p className="text-sm mt-3 whitespace-pre-line">{profile.bio}</p>
-            ) : isOwn ? (
-              <p className="text-sm text-muted-foreground/70 italic mt-3">Add a bio to tell people about yourself.</p>
-            ) : null}
-            {(profile as any).account_type === "business" && ((profile as any).business_website || (profile as any).business_contact) && (
-              <div className="flex items-center gap-x-4 gap-y-1 mt-3 text-sm flex-wrap">
-                {(profile as any).business_website && /^https?:\/\//i.test((profile as any).business_website) && (
-                  <a href={(profile as any).business_website} target="_blank" rel="noopener noreferrer nofollow" className="flex items-center gap-1.5 text-primary hover:underline">
-                    <LinkIcon className="h-4 w-4" /> {(profile as any).business_website.replace(/^https?:\/\//i, "").replace(/\/$/, "")}
-                  </a>
-                )}
-                {(profile as any).business_contact && (
-                  <span className="flex items-center gap-1.5 text-muted-foreground break-all">
-                    <Globe className="h-4 w-4 shrink-0" /> {(profile as any).business_contact}
-                  </span>
-                )}
-              </div>
-            )}
-            {isOwn && (profile as any).account_type === "business" && (
-              <Link to="/profile" className="text-xs text-primary hover:underline mt-2 inline-block">Edit business details</Link>
-            )}
 
-            <div className="flex items-center gap-x-4 gap-y-1 mt-3 text-sm text-muted-foreground flex-wrap">
-              <span className="flex items-center gap-1.5">
-                <Calendar className="h-4 w-4" /> Joined {new Date(profile.created_at).toLocaleDateString(undefined, { month: "long", year: "numeric" })}
-              </span>
-              {roles.slice(0, 3).map((r) => (
-                <Badge key={r} variant="secondary" className="rounded-full">{roleLabel(r)}</Badge>
-              ))}
-            </div>
-
-            <div className="flex items-center gap-x-5 gap-y-1 flex-wrap mt-3 text-sm">
-              <span><strong className="text-foreground">{followingCount}</strong> <span className="text-muted-foreground">Following</span></span>
-              <span><strong className="text-foreground">{followerCount}</strong> <span className="text-muted-foreground">Followers</span></span>
-              <Link to={`/@${slug}/affiliates`} className="hover:underline"><strong className="text-foreground">{affiliateCount}</strong> <span className="text-muted-foreground">Affiliates</span></Link>
-            </div>
+            <div className="mt-4 hidden flex-wrap items-center gap-2 sm:flex">{actions}</div>
           </div>
         </div>
+        <div className="mt-4 flex flex-wrap items-center gap-2 sm:hidden">{actions}</div>
 
-        <Tabs
-          value={activeTab}
-          onValueChange={(v) => navigate(v === "posts" ? `/@${slug}` : `/@${slug}/${v}`)}
-          className="mt-5"
-        >
-          <TabsList className="w-full justify-start overflow-x-auto rounded-none border-b border-border bg-transparent p-0 h-auto">
-            <TabsTrigger value="posts" className="flex-1 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none px-3 py-3">Posts</TabsTrigger>
-            <TabsTrigger value="projects" className="flex-1 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none px-3 py-3">Projects</TabsTrigger>
-            {stats && (
-              <TabsTrigger value="stats" className="flex-1 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none px-3 py-3">Stats</TabsTrigger>
-            )}
-            <TabsTrigger value="affiliates" className="flex-1 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none px-3 py-3">Affiliates</TabsTrigger>
-            <TabsTrigger value="organizations" className="flex-1 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none px-3 py-3">Organizations</TabsTrigger>
+        <Tabs value={activeTab} onValueChange={(v) => navigate(tabPath(v))} className="mt-4">
+          <TabsList className="h-auto w-full justify-start gap-6 overflow-x-auto rounded-none border-b border-border bg-transparent p-0">
+            <TabsTrigger value="home" className={tabTrigger}>Home</TabsTrigger>
+            <TabsTrigger value="clips" className={tabTrigger}>Clips</TabsTrigger>
+            <TabsTrigger value="posts" className={tabTrigger}>Posts</TabsTrigger>
+            <TabsTrigger value="projects" className={tabTrigger}>Projects</TabsTrigger>
+            {stats && <TabsTrigger value="stats" className={tabTrigger}>Stats</TabsTrigger>}
+            <TabsTrigger value="affiliates" className={tabTrigger}>Affiliates</TabsTrigger>
+            <TabsTrigger value="organizations" className={tabTrigger}>Organizations</TabsTrigger>
           </TabsList>
 
+          <TabsContent value="home" className="mt-0 space-y-10 py-6">
+            {clips.length === 0 && posts.length === 0 && projects.length === 0 ? (
+              <div className="py-16 text-center">
+                <Film className="mx-auto h-10 w-10 text-muted-foreground" />
+                <h2 className="mt-4 font-display text-xl font-bold">Nothing posted yet</h2>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {isOwn ? "Clips and posts you share will show up here." : "This member hasn't shared any clips or posts."}
+                </p>
+              </div>
+            ) : (
+              <>
+                {clips.length > 0 && (
+                  <section aria-labelledby="profile-home-clips">
+                    <div className="mb-4 flex items-center justify-between gap-3">
+                      <h2 id="profile-home-clips" className="font-display text-xl font-bold">Clips</h2>
+                      <Button asChild variant="ghost" size="sm" className="rounded-full"><Link to={tabPath("clips")}>View all</Link></Button>
+                    </div>
+                    <div className="flex snap-x gap-4 overflow-x-auto pb-2">
+                      {clips.slice(0, 12).map((clip) => clipTile(clip, "w-64 shrink-0 snap-start sm:w-80"))}
+                    </div>
+                  </section>
+                )}
+                {posts.length > 0 && (
+                  <section aria-labelledby="profile-home-posts">
+                    <div className="mb-4 flex items-center justify-between gap-3">
+                      <h2 id="profile-home-posts" className="font-display text-xl font-bold">Posts</h2>
+                      <Button asChild variant="ghost" size="sm" className="rounded-full"><Link to={tabPath("posts")}>View all</Link></Button>
+                    </div>
+                    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+                      {posts.slice(0, 3).map((p) => <PostCard key={p.id} post={p} onLike={likePost} />)}
+                    </div>
+                  </section>
+                )}
+                {projects.length > 0 && (
+                  <section aria-labelledby="profile-home-projects">
+                    <div className="mb-4 flex items-center justify-between gap-3">
+                      <h2 id="profile-home-projects" className="font-display text-xl font-bold">Projects</h2>
+                      <Button asChild variant="ghost" size="sm" className="rounded-full"><Link to={tabPath("projects")}>View all</Link></Button>
+                    </div>
+                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                      {projects.slice(0, 4).map((p) => (
+                        <Link key={`${p.kind}-${p.id}`} to={p.kind === "mod" ? `/mod/${p.slug}` : `/plugin/${p.short_id}`} className="flex items-center gap-3 rounded-xl border border-border bg-card p-3 transition-colors hover:border-primary/50">
+                          {p.icon_url ? (
+                            <img src={p.icon_url} alt="" className="h-12 w-12 shrink-0 rounded-md border border-border object-cover" />
+                          ) : (
+                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-primary/10"><Boxes className="h-5 w-5 text-primary" /></div>
+                          )}
+                          <div className="min-w-0">
+                            <div className="truncate font-semibold">{p.name}</div>
+                            <div className="text-xs capitalize text-muted-foreground">{p.kind} · {timeAgo(p.updated_at)}</div>
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
+                  </section>
+                )}
+              </>
+            )}
+          </TabsContent>
+
+          <TabsContent value="clips" className="mt-0 py-6">
+            {isOwn && (
+              <div className="mb-5 flex justify-end">
+                <Button asChild variant="secondary" size="sm" className="rounded-full"><Link to="/clips"><Upload className="mr-2 h-4 w-4" /> Upload clip</Link></Button>
+              </div>
+            )}
+            {clips.length === 0 ? (
+              <p className="py-10 text-center text-sm text-muted-foreground">{isOwn ? "You haven't uploaded any clips yet." : "No clips yet."}</p>
+            ) : (
+              <div className="grid gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                {clips.map((clip) => clipTile(clip))}
+              </div>
+            )}
+          </TabsContent>
+
+          <TabsContent value="posts" className="mt-0 min-h-40 max-w-2xl space-y-3 py-6">
+            {posts.length === 0 ? (
+              <p className="text-sm text-muted-foreground text-center py-10">No posts yet.</p>
+            ) : posts.map((p) => <PostCard key={p.id} post={p} onLike={likePost} />)}
+          </TabsContent>
+
         {stats && (
-          <TabsContent value="stats" className="p-4 md:p-6 mt-0">
+          <TabsContent value="stats" className="mt-0 max-w-3xl py-6">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {[
                 { label: "Kills", value: stats.kills.toLocaleString(), icon: Swords },
@@ -751,24 +807,7 @@ const UserProfile = () => {
           </TabsContent>
         )}
 
-          <TabsContent value="posts" className="p-4 mt-0 space-y-3 min-h-40">
-            {posts.length === 0 ? (
-              <p className="text-sm text-muted-foreground text-center py-10">No posts yet.</p>
-            ) : posts.map((p) => (
-              <PostCard
-                key={p.id}
-                post={p}
-                onLike={user ? async (post: Post) => {
-                  try {
-                    await toggleLike(post.id, user.id, post.likedByMe);
-                    setPosts((ps) => ps.map((x) => x.id === post.id ? { ...x, likedByMe: !x.likedByMe, likes: x.likes + (x.likedByMe ? -1 : 1) } : x));
-                  } catch (e: any) { toast.error(e.message); }
-                } : undefined}
-              />
-            ))}
-          </TabsContent>
-
-          <TabsContent value="projects" className="p-4 mt-0">
+          <TabsContent value="projects" className="mt-0 max-w-3xl py-6">
           <div className="space-y-3">
             {projects.length === 0 ? (
               <Card className="p-10 text-center">
@@ -826,10 +865,10 @@ const UserProfile = () => {
             )}
           </div>
           </TabsContent>
-          <TabsContent value="affiliates" className="p-4 mt-0">
+          <TabsContent value="affiliates" className="mt-0 max-w-3xl py-6">
             <AffiliatesCard profileId={profile.id} isOwn={isOwn} viewerId={user?.id} />
           </TabsContent>
-          <TabsContent value="organizations" className="p-4 mt-0">
+          <TabsContent value="organizations" className="mt-0 max-w-3xl py-6">
             <div className="space-y-3">
               <h3 className="font-bold mb-3 flex items-center gap-2">
                 <Building2 className="h-4 w-4" /> Organizations
@@ -868,9 +907,55 @@ const UserProfile = () => {
         </div>
       </main>
 
+      <ReportDialog
+        targetType="user"
+        targetId={profile.id}
+        targetLabel={profile.display_name ?? profile.mc_username ?? "User"}
+        open={reportOpen}
+        onOpenChange={setReportOpen}
+      />
+
+      {/* About dialog */}
+      <Dialog open={aboutOpen} onOpenChange={setAboutOpen}>
+        <DialogContent className="max-h-[90dvh] max-w-md overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>About {profile.display_name ?? "this account"}</DialogTitle>
+          </DialogHeader>
+          {profile.bio && <p className="whitespace-pre-line break-words text-sm">{profile.bio}</p>}
+          <ul className="space-y-4 text-sm text-muted-foreground">
+            <li className="flex items-center gap-4"><Calendar className="h-5 w-5 text-foreground shrink-0" /> Joined {joined}</li>
+            <li className="flex items-center gap-4"><Users className="h-5 w-5 text-foreground shrink-0" /> {plural(followerCount, "follower")} · {followingCount.toLocaleString()} following</li>
+            <li className="flex items-center gap-4"><LinkIcon className="h-5 w-5 text-foreground shrink-0" /> <Link to={tabPath("affiliates")} onClick={() => setAboutOpen(false)} className="hover:underline">{plural(affiliateCount, "affiliate")}</Link></li>
+            {isVerified && (
+              <li className="flex items-center gap-4"><BadgeCheck className="h-5 w-5 text-foreground shrink-0" /> Verified account</li>
+            )}
+            {roles.length > 0 && (
+              <li className="flex items-center gap-4"><ShieldCheck className="h-5 w-5 text-foreground shrink-0" /> {roles.slice(0, 3).map(roleLabel).join(", ")}</li>
+            )}
+            {affiliateOf.map((a) => (
+              <li key={a.id} className="flex items-center gap-4">
+                <LinkIcon className="h-5 w-5 text-foreground shrink-0" />
+                <span>An affiliate of <Link to={userProfilePath(a as any)} className="text-primary hover:underline">@{a.mc_username ?? a.display_name ?? "Player"}</Link></span>
+              </li>
+            ))}
+            {(profile as any).account_type === "business" && (
+              <li className="flex items-center gap-4"><Building2 className="h-5 w-5 text-foreground shrink-0" /> {(profile as any).business_category || "Business"}</li>
+            )}
+            {(profile as any).account_type === "business" && (profile as any).business_contact && (
+              <li className="flex items-center gap-4 break-all"><Globe className="h-5 w-5 text-foreground shrink-0" /> {(profile as any).business_contact}</li>
+            )}
+            {profile.mc_username && (
+              <li className="flex items-center gap-4"><Globe className="h-5 w-5 text-foreground shrink-0" /> Connected via Minecraft</li>
+            )}
+          </ul>
+          {isOwn && (profile as any).account_type === "business" && (
+            <Link to="/profile" className="text-xs text-primary hover:underline">Edit business details</Link>
+          )}
+        </DialogContent>
+      </Dialog>
       {/* Edit dialog */}
       <Dialog open={editOpen} onOpenChange={setEditOpen}>
-        <DialogContent className="max-w-md">
+        <DialogContent className="max-h-[90dvh] max-w-md overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Edit profile</DialogTitle>
           </DialogHeader>
@@ -885,6 +970,32 @@ const UserProfile = () => {
                 <Avatar className="h-12 w-12 shrink-0"><AvatarImage src={editAvatarPreview || editAvatar || undefined} /><AvatarFallback>{initials}</AvatarFallback></Avatar>
                 <AvatarFilePicker disabled={editBusy} onChange={(file, preview) => { setEditAvatarFile(file); setEditAvatarPreview(preview); }} />
               </div>
+            </div>
+            <div>
+              <Label>Banner</Label>
+              <div className="mt-2 aspect-[6.2/1] overflow-hidden rounded-lg bg-gradient-to-r from-primary/40 via-primary/10 to-accent/30">
+                {(editBannerPreview || (!editBannerRemoved && profile.banner_url)) && <img src={editBannerPreview || profile.banner_url || undefined} alt="Banner preview" className="h-full w-full object-cover" />}
+              </div>
+              <div className="mt-2 flex flex-wrap items-center gap-2">
+                <Button type="button" variant="outline" size="sm" disabled={editBusy} asChild>
+                  <label className="cursor-pointer">
+                    <Camera className="mr-2 h-4 w-4" /> Choose banner
+                    <input type="file" accept="image/png,image/jpeg,image/webp" className="sr-only" disabled={editBusy} onChange={(event) => {
+                      const file = event.target.files?.[0];
+                      event.target.value = "";
+                      if (!file) return;
+                      if (editBannerPreview) URL.revokeObjectURL(editBannerPreview);
+                      setEditBannerFile(file);
+                      setEditBannerPreview(URL.createObjectURL(file));
+                      setEditBannerRemoved(false);
+                    }} />
+                  </label>
+                </Button>
+                {(editBannerPreview || (!editBannerRemoved && profile.banner_url)) && (
+                  <Button type="button" variant="ghost" size="sm" disabled={editBusy} onClick={() => { setEditBannerFile(null); setEditBannerPreview(null); setEditBannerRemoved(true); }}>Remove</Button>
+                )}
+              </div>
+              <p className="mt-2 text-xs text-muted-foreground">PNG, JPG, or WebP; wide images work best; up to 10 MB.</p>
             </div>
             <div>
               <Label htmlFor="bio">Bio</Label>
