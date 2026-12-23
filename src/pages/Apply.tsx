@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { applicationPath as getApplicationPath, closedApplicationMessage } from "@/lib/application-paths";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import Footer from "@/components/site/Footer";
 import { Card } from "@/components/ui/card";
@@ -43,6 +45,7 @@ export type ApplicationType = {
   requires_portfolio: boolean;
   portfolio_label: string | null;
   intro: string | null;
+  custom_path?: string | null;
 };
 
 const STEPS = ["About you", "Your story", "Review"] as const;
@@ -77,20 +80,19 @@ const Apply = ({ fixedSlug, applicationPath }: { fixedSlug?: string; application
   const { slug: routeSlug } = useParams();
   const slug = fixedSlug ?? routeSlug;
   const navigate = useNavigate();
-  const [types, setTypes] = useState<ApplicationType[] | null>(null);
-
-  useEffect(() => {
-    supabase
-      .from("application_types" as any)
-      .select("*")
-      .eq("enabled", true)
-      .order("sort_order", { ascending: true })
-      .then(({ data }) => setTypes(((data ?? []) as unknown) as ApplicationType[]));
-  }, []);
+  const { data: types = null, error } = useQuery({
+    queryKey: ["application-types", "enabled"],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("application_types").select("*").eq("enabled", true).order("sort_order");
+      if (error) throw error;
+      return data as ApplicationType[];
+    },
+  });
+  if (error) return <Shell><p className="container text-destructive">Unable to load applications. Please try again.</p></Shell>;
 
   if (slug) {
     if (slug === "partner") {
-      return <PartnerApplyForm types={types} onBack={() => navigate("/apply")} />;
+      return <PartnerApplyForm applicationPath={applicationPath} types={types} onBack={() => navigate("/apply")} />;
     }
     return <ApplyForm slug={slug} types={types} applicationPath={applicationPath} onBack={() => navigate("/apply")} />;
   }
@@ -127,7 +129,7 @@ const Apply = ({ fixedSlug, applicationPath }: { fixedSlug?: string; application
 
       {types && types.some((t) => t.slug === "partner" && t.accepting) && (
         <Link
-          to="/apply/partner"
+          to={getApplicationPath(types.find((t) => t.slug === "partner")!)}
           className="group relative block mb-6 rounded-xl border border-primary/40 bg-gradient-to-r from-primary/15 via-primary/5 to-transparent p-6 hover:border-primary hover:shadow-elegant transition"
         >
           <div className="flex items-start gap-4">
@@ -164,11 +166,11 @@ const Apply = ({ fixedSlug, applicationPath }: { fixedSlug?: string; application
             return (
               <Link
                 key={t.id}
-                to={t.accepting ? (APPLICATION_PATHS[t.slug] ?? `/apply/${t.slug}`) : "#"}
+                to={t.accepting ? getApplicationPath(t) : "#"}
                 onClick={(e) => {
                   if (!t.accepting) {
                     e.preventDefault();
-                    toast.info(`${t.label} applications are currently closed.`);
+                    toast.info(closedApplicationMessage(t.label));
                   }
                 }}
                 className={cn(
@@ -249,7 +251,7 @@ const ApplyForm = ({
   }, [slug, types]);
 
   useEffect(() => {
-    if (authLoading) return;
+    if (authLoading || !type?.accepting) return;
     if (!user) {
       navigate(`/auth?redirect=${encodeURIComponent(formPath)}`);
       return;
@@ -262,7 +264,7 @@ const ApplyForm = ({
       .then(({ data }) => {
         if (data?.mc_username) setForm((f) => ({ ...f, mc_username: data.mc_username! }));
       });
-  }, [user, authLoading, navigate, slug, formPath]);
+  }, [user, authLoading, navigate, slug, formPath, type]);
 
   const next = () => {
     if (step === 0) {
@@ -384,7 +386,7 @@ const ApplyForm = ({
       <Shell>
         <Card className="container max-w-4xl p-10 text-center space-y-4">
           <Icon className="h-10 w-10 mx-auto text-primary" />
-          <h1 className="font-display text-2xl font-bold">{type.label} applications are closed</h1>
+          <h1 className="font-display text-2xl font-bold">{closedApplicationMessage(type.label)}</h1>
           <p className="text-muted-foreground">Check back later — we'll reopen soon.</p>
           <Button onClick={onBack}>Back to applications</Button>
         </Card>
@@ -615,9 +617,11 @@ const partnerSchema = z.object({
 });
 
 const PartnerApplyForm = ({
+  applicationPath,
   types,
   onBack,
 }: {
+  applicationPath?: string;
   types: ApplicationType[] | null;
   onBack: () => void;
 }) => {
@@ -656,9 +660,9 @@ const PartnerApplyForm = ({
   }, [types]);
 
   useEffect(() => {
-    if (authLoading) return;
+    if (authLoading || !type?.accepting) return;
     if (!user) {
-      navigate(`/auth?redirect=${encodeURIComponent(`/apply/partner`)}`);
+      navigate(`/auth?redirect=${encodeURIComponent(applicationPath ?? `/apply/partner`)}`);
       return;
     }
     supabase
@@ -669,7 +673,7 @@ const PartnerApplyForm = ({
       .then(({ data }) => {
         if (data?.mc_username) setProfileMc(data.mc_username);
       });
-  }, [user, authLoading, navigate]);
+  }, [user, authLoading, navigate, type, applicationPath]);
 
   const submit = async () => {
     if (!user || !type) return;
@@ -761,7 +765,7 @@ const PartnerApplyForm = ({
       <Shell>
         <Card className="container max-w-4xl p-10 text-center space-y-4">
           <Icon className="h-10 w-10 mx-auto text-primary" />
-          <h1 className="font-display text-2xl font-bold">Partner applications are closed</h1>
+          <h1 className="font-display text-2xl font-bold">{closedApplicationMessage(type.label)}</h1>
           <p className="text-muted-foreground">Check back later — we'll reopen soon.</p>
           <Button onClick={onBack}>Back to applications</Button>
         </Card>
@@ -774,7 +778,7 @@ const PartnerApplyForm = ({
       <SEO
         title="Become a Partner — Warden Network"
         description="Apply to become an official partner server."
-        path="/apply/partner"
+        path={applicationPath ?? "/apply/partner"}
       />
       <section className="aurora border-b border-border/60 mb-10">
         <div className="container max-w-4xl py-10 md:py-14">

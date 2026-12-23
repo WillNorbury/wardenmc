@@ -19,6 +19,7 @@ import OAuthConsent from "./pages/OAuthConsent.tsx";
 import TwitchReturn from "./pages/oauth/TwitchReturn";
 import Admin from "./pages/Admin.tsx";
 import CombinedPage from "./pages/CombinedPage";
+import CustomApplicationRoute from "./pages/CustomApplicationRoute";
 import Users from "./pages/Users.tsx";
 import Discord from "./pages/Discord.tsx";
 import Bot from "./pages/Bot.tsx";
@@ -150,8 +151,8 @@ const Shell = () => {
               <Route path="/org/:slug" element={<Organization />} />
               <Route path="/org/:slug/settings" element={<OrganizationSettings />} />
               {/* Profiles live at /@name; the router can't match "@" inside a segment, so UserProfile checks it. */}
-              <Route path="/:handle" element={<UserProfile />} />
-              <Route path="/:handle/:tab" element={<UserProfile />} />
+              <Route path="/:handle" element={<CustomApplicationRoute fallback={<UserProfile />} />} />
+              <Route path="/:handle/:tab" element={<CustomApplicationRoute fallback={<UserProfile />} />} />
               <Route path="/user/:slug" element={<LegacyUserRedirect />} />
               <Route path="/user/:slug/:tab" element={<LegacyUserRedirect />} />
 
@@ -205,7 +206,7 @@ const Shell = () => {
               <Route path="/gamemodes" element={<CombinedPage group="network" legacyView="gamemodes" />} />
               <Route path="/gamemodes/:slug" element={<GameModeDetail />} />
 
-              <Route path="*" element={<NotFound />} />
+              <Route path="*" element={<CustomApplicationRoute fallback={<NotFound />} />} />
               <Route path="/404" element={<NotFound />} />
             </Routes>
           </div>

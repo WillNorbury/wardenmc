@@ -1,3 +1,6 @@
+import { useQuery } from "@tanstack/react-query";
+import { closedApplicationMessage } from "@/lib/application-paths";
+import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Footer from "@/components/site/Footer";
@@ -58,6 +61,14 @@ type Props = {
 const ServerStaffApply = ({ category, server, path: PATH }: Props) => {
   const { user, loading } = useAuth();
   const navigate = useNavigate();
+  const { data: applicationType, isLoading: typeLoading, error: typeError } = useQuery({
+    queryKey: ["application-type", category],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("application_types").select("label, accepting").eq("slug", category).eq("enabled", true).maybeSingle();
+      if (error) throw error;
+      return data;
+    },
+  });
   const REQUIREMENTS = requirementsFor(server);
   const [form, setForm] = useState(empty);
   const [agree, setAgree] = useState(false);
@@ -66,15 +77,15 @@ const ServerStaffApply = ({ category, server, path: PATH }: Props) => {
     setForm((f) => ({ ...f, [k]: e.target.value }));
 
   useEffect(() => {
-    if (loading) return;
+    if (loading || !applicationType?.accepting) return;
     if (!user) { navigate(`/auth?redirect=${encodeURIComponent(PATH)}`); return; }
     supabase.from("profiles").select("mc_username").eq("id", user.id).maybeSingle()
       .then(({ data }) => data?.mc_username && setForm((f) => ({ ...f, mc_username: data.mc_username! })));
-  }, [user, loading, navigate, PATH]);
+  }, [user, loading, navigate, PATH, applicationType]);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!user) return;
+    if (!user || !applicationType?.accepting) return;
     const f = Object.fromEntries(Object.entries(form).map(([k, v]) => [k, v.trim()])) as typeof empty;
     if (!/^[A-Za-z0-9_]{3,16}$/.test(f.mc_username)) return toast.error("Enter a valid Minecraft username.");
     if (!/^\d+$/.test(f.age) || +f.age < 13 || +f.age > 99) return toast.error("Enter a valid age (13+).");
@@ -110,6 +121,17 @@ const ServerStaffApply = ({ category, server, path: PATH }: Props) => {
   };
 
 
+  if (typeLoading || typeError || !applicationType || !applicationType.accepting) {
+    return <div className="min-h-screen flex flex-col bg-background">
+      <main className="flex-1 container max-w-3xl pt-10 pb-16 text-center space-y-4">
+        {typeLoading ? <Loader2 aria-label="Loading application" className="mx-auto animate-spin" /> : <>
+          <h1 className="font-display text-2xl font-bold">{typeError ? "Unable to load application" : !applicationType ? "Application not available" : closedApplicationMessage(applicationType.label)}</h1>
+          <p className="text-muted-foreground">{typeError ? "Please try again." : "Check back later for availability."}</p>
+          <Button asChild><Link to="/apply">Back to applications</Link></Button>
+        </>}
+      </main><Footer />
+    </div>;
+  }
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <SEO title={`Apply for ${server} Staff`} description={`Apply to join the ${server} staff team.`} path={PATH} />

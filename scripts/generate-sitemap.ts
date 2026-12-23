@@ -2,6 +2,7 @@
 
 import { writeFileSync } from "fs"
 import { resolve } from "path"
+import { customApplicationPathError } from "../src/lib/application-paths"
 
 const BASE_URL = "https://warden.rip"
 
@@ -66,5 +67,17 @@ function generateSitemap(entries: SitemapEntry[]) {
   ].join("\n")
 }
 
+// Custom application forms are public entry points, just like the built-in server forms.
+const backend = process.env.VITE_SUPABASE_URL;
+const key = process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+if (backend && key) {
+  const response = await fetch(`${backend}/rest/v1/application_types?select=custom_path&enabled=eq.true&custom_path=not.is.null&order=id&limit=1000`, {
+    headers: { apikey: key, Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(30000),
+  });
+  if (!response.ok) throw new Error(`Could not load application addresses (${response.status})`);
+  const types = await response.json() as { custom_path: string }[];
+  for (const type of types) if (!customApplicationPathError(type.custom_path))
+    entries.push({ path: type.custom_path, changefreq: "monthly", priority: "0.6" });
+}
 writeFileSync(resolve("public/sitemap.xml"), generateSitemap(entries))
 console.log(`sitemap.xml written (${entries.length} entries)`)

@@ -19,6 +19,7 @@ import { toast } from "sonner";
 import { Plus, Pencil, Trash2, Loader2 } from "lucide-react";
 import { confirm } from "@/lib/confirm";
 import { logWebsiteEvent } from "@/lib/logEvent";
+import { applicationPath, customApplicationPathError } from "@/lib/application-paths";
 import type { ApplicationType } from "@/pages/Apply";
 
 const slugify = (s: string) =>
@@ -36,6 +37,7 @@ const blank = (): Partial<ApplicationType> => ({
   requires_portfolio: false,
   portfolio_label: "",
   intro: "",
+  custom_path: "",
 });
 
 export const ApplyTypesAdminSection = () => {
@@ -64,9 +66,15 @@ export const ApplyTypesAdminSection = () => {
       toast.error("Slug and label are required.");
       return;
     }
+    const customPath = editing.custom_path?.trim() || "";
+    const pathError = customApplicationPathError(customPath);
+    if (pathError) return toast.error(pathError);
+    if (customPath && items?.some((t) => t.id !== editing.id && t.custom_path === customPath))
+      return toast.error("That application address is already in use.");
     setSaving(true);
     const payload = {
       slug,
+      custom_path: customPath || null,
       label: editing.label!.trim(),
       description: editing.description?.trim() ?? "",
       icon: editing.icon?.trim() || "ClipboardList",
@@ -81,8 +89,8 @@ export const ApplyTypesAdminSection = () => {
 
     const isNew = !editing.id;
     const { error } = isNew
-      ? await supabase.from("application_types" as any).insert(payload)
-      : await supabase.from("application_types" as any).update(payload).eq("id", editing.id!);
+      ? await supabase.from("application_types" as any).insert(payload).select("id").single()
+      : await supabase.from("application_types" as any).update(payload).eq("id", editing.id!).select("id").single();
 
     setSaving(false);
     if (error) {
@@ -151,7 +159,7 @@ export const ApplyTypesAdminSection = () => {
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="font-display font-bold">{t.label}</span>
-                <code className="text-xs text-muted-foreground">/apply/{t.slug}</code>
+                <code className="text-xs text-muted-foreground">{applicationPath(t)}</code>
                 {!t.enabled && <Badge variant="outline">Hidden</Badge>}
                 {t.enabled && !t.accepting && <Badge variant="outline">Closed</Badge>}
                 {t.requires_portfolio && <Badge variant="secondary">Portfolio</Badge>}
@@ -209,6 +217,13 @@ export const ApplyTypesAdminSection = () => {
                     placeholder="staff"
                   />
                 </div>
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="custom-path">Custom application address</Label>
+                <Input id="custom-path" value={editing.custom_path ?? ""}
+                  onChange={(e) => setEditing((p) => ({ ...p!, custom_path: e.target.value }))}
+                  placeholder="/recruitment/staff" />
+                <p className="text-xs text-muted-foreground">Optional. Leave blank to use the default address. Existing application links still work; other website sections cannot be replaced.</p>
               </div>
               <div>
                 <Label htmlFor="desc">Short description</Label>

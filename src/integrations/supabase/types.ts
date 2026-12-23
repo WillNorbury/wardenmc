@@ -280,6 +280,7 @@ export type Database = {
           accepting: boolean
           color: string
           created_at: string
+          custom_path: string | null
           description: string
           enabled: boolean
           icon: string
@@ -297,6 +298,7 @@ export type Database = {
           accepting?: boolean
           color?: string
           created_at?: string
+          custom_path?: string | null
           description?: string
           enabled?: boolean
           icon?: string
@@ -313,6 +315,7 @@ export type Database = {
           accepting?: boolean
           color?: string
           created_at?: string
+          custom_path?: string | null
           description?: string
           enabled?: boolean
           icon?: string

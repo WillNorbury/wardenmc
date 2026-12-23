@@ -20,7 +20,7 @@ describe("SkywarsSMP application route", () => {
 
   it("links the SkywarsSMP application card to the custom address", () => {
     expect(APPLY).toContain('skywarssmp: "/skywarssmp/apply"');
-    expect(APPLY).toContain("APPLICATION_PATHS[t.slug] ?? `/apply/${t.slug}`");
+    expect(APPLY).toContain("getApplicationPath(t)");
   });
 
   it("serves the DupeH application at /dupeh/apply", () => {
