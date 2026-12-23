@@ -1,4 +1,7 @@
 # Roadmap
+- [x] Add clip comment replies and like/heart/laugh reactions with same-clip thread validation, own-reaction permissions and public totals. Build and 15 tests pass; live comment loading and fixture thread/reaction/phone checks pass.
+- [ ] Verify real signed-in comment/reply/reaction saves — unit interaction tests pass; browser check used fixtures and signed-out live reads, not a real member write.
+- [ ] Announce comment-interactions changelog 02170d65-1a7b-4906-8a03-a29d0007f8ae — Discord and subscriber senders returned 401; requires staff sign-in.
 - [x] Restyle /clips gallery and inline watch view to match the supplied YouTube references; preserve uploads, comments, likes, deletion and sharing. Build and 12 upload/share tests pass. Real gallery loads; fixture-video browser checks cover playback, mute, speed, recommendations, direct-link reload, back, search and phone overflow.
 - [ ] Verify signed-in clip uploads, deletion, likes and comments in the new layout — requires a member session; no real submissions or deletions made.
 - [ ] Announce clip-layout changelog ffebb053-aaea-46d5-bd40-d3f89b4615b3 — Discord and subscriber senders returned 401; requires staff sign-in.

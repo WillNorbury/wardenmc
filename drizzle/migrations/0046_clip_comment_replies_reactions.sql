@@ -1,0 +1,18 @@
+ALTER TABLE public.clip_comments ADD COLUMN parent_id uuid;
+ALTER TABLE public.clip_comments ADD CONSTRAINT clip_comments_id_clip_unique UNIQUE (id, clip_id);
+ALTER TABLE public.clip_comments ADD CONSTRAINT clip_comments_parent_same_clip FOREIGN KEY (parent_id, clip_id) REFERENCES public.clip_comments(id, clip_id) ON DELETE CASCADE;
+CREATE INDEX clip_comments_parent_idx ON public.clip_comments(parent_id);
+CREATE OR REPLACE FUNCTION public.validate_clip_reply() RETURNS trigger LANGUAGE plpgsql SET search_path=public AS $$ BEGIN IF NEW.parent_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM public.clip_comments WHERE id=NEW.parent_id AND clip_id=NEW.clip_id AND parent_id IS NULL) THEN RAISE EXCEPTION 'Reply to an original comment on this clip'; END IF; RETURN NEW; END $$;
+CREATE TRIGGER validate_clip_reply BEFORE INSERT ON public.clip_comments FOR EACH ROW EXECUTE FUNCTION public.validate_clip_reply();
+REVOKE ALL ON FUNCTION public.validate_clip_reply() FROM PUBLIC;
+CREATE TABLE public.clip_comment_reactions (comment_id uuid NOT NULL REFERENCES public.clip_comments(id) ON DELETE CASCADE, user_id uuid NOT NULL, reaction text NOT NULL CHECK (reaction IN ('like','heart','laugh')), PRIMARY KEY(comment_id,user_id,reaction));
+CREATE INDEX clip_comment_reactions_user_idx ON public.clip_comment_reactions(user_id);
+GRANT SELECT,INSERT,DELETE ON public.clip_comment_reactions TO authenticated;
+GRANT ALL ON public.clip_comment_reactions TO service_role;
+ALTER TABLE public.clip_comment_reactions ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Read own comment reactions" ON public.clip_comment_reactions FOR SELECT TO authenticated USING(auth.uid()=user_id);
+CREATE POLICY "React as yourself on visible comments" ON public.clip_comment_reactions FOR INSERT TO authenticated WITH CHECK(auth.uid()=user_id AND EXISTS(SELECT 1 FROM public.clip_comments c WHERE c.id=comment_id));
+CREATE POLICY "Remove own comment reactions" ON public.clip_comment_reactions FOR DELETE TO authenticated USING(auth.uid()=user_id);
+CREATE OR REPLACE FUNCTION public.get_clip_comment_reaction_counts(_clip_id uuid) RETURNS TABLE(comment_id uuid,reaction text,total bigint) LANGUAGE sql STABLE SECURITY DEFINER SET search_path=public AS $$ SELECT r.comment_id,r.reaction,count(*) FROM public.clip_comment_reactions r JOIN public.clip_comments c ON c.id=r.comment_id JOIN public.community_clips v ON v.id=c.clip_id WHERE c.clip_id=_clip_id GROUP BY r.comment_id,r.reaction $$;
+REVOKE ALL ON FUNCTION public.get_clip_comment_reaction_counts(uuid) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.get_clip_comment_reaction_counts(uuid) TO anon,authenticated,service_role;

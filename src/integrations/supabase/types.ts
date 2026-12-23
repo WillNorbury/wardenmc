@@ -486,12 +486,40 @@ export type Database = {
         }
         Relationships: []
       }
+      clip_comment_reactions: {
+        Row: {
+          comment_id: string
+          reaction: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          comment_id: string
+          reaction: string
+          user_id: string
+        }
+        Update: {
+          comment_id?: string
+          reaction?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "clip_comment_reactions_comment_id_fkey"
+            columns: ["comment_id"]
+            isOneToOne: false
+            referencedRelation: "clip_comments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       clip_comments: {
         Row: {
           body: string
           clip_id: string
           created_at: string
           id: string
+          parent_id: string | null
           user_id: string
         }
         ComputedFields: never
@@ -500,6 +528,7 @@ export type Database = {
           clip_id: string
           created_at?: string
           id?: string
+          parent_id?: string | null
           user_id: string
         }
         Update: {
@@ -507,6 +536,7 @@ export type Database = {
           clip_id?: string
           created_at?: string
           id?: string
+          parent_id?: string | null
           user_id?: string
         }
         Relationships: [
@@ -516,6 +546,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "community_clips"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "clip_comments_parent_same_clip"
+            columns: ["parent_id", "clip_id"]
+            isOneToOne: false
+            referencedRelation: "clip_comments"
+            referencedColumns: ["id", "clip_id"]
           },
         ]
       }
@@ -4363,6 +4400,14 @@ export type Database = {
         Returns: {
           faq_id: string
           vote: string
+        }[]
+      }
+      get_clip_comment_reaction_counts: {
+        Args: { _clip_id: string }
+        Returns: {
+          comment_id: string
+          reaction: string
+          total: number
         }[]
       }
       get_clip_like_count: { Args: { _clip_id: string }; Returns: number }
