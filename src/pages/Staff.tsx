@@ -136,7 +136,7 @@ const Staff = () => {
                             </Avatar>
                             <p className="mt-4 truncate border-t border-border py-4 text-center text-sm font-medium">{name}</p>
                           </Link>
-                          <Link to={`/@${slug}/affiliates`} className="block px-2 pb-3 text-center text-[11px] text-muted-foreground hover:text-primary hover:underline">
+                          <Link to={`/@${slug}`} className="block px-2 pb-3 text-center text-[11px] text-muted-foreground hover:text-primary hover:underline">
                             {m.affiliate_count} Affiliate{m.affiliate_count === 1 ? "" : "s"}
                           </Link>
                         </article>

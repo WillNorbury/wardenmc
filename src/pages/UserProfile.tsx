@@ -128,10 +128,17 @@ const UserProfile = () => {
   const { handle, tab } = useParams<{ handle: string; tab?: string }>();
   const isHandle = !!handle && handle.startsWith("@") && handle.length > 1;
   const slug = isHandle ? handle.slice(1) : undefined;
-  const validTabs = ["home", "clips", "posts", "projects", "stats", "affiliates", "organizations"];
-  const activeTab = tab && validTabs.includes(tab) ? tab : "home";
+  const [activeTab, setActiveTab] = useState("home");
   const { user } = useAuth();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    setActiveTab("home");
+  }, [slug]);
+
+  useEffect(() => {
+    if (isHandle && tab) navigate(`/@${slug}`, { replace: true });
+  }, [isHandle, slug, tab, navigate]);
 
   const [profile, setProfile] = useState<Profile | null>(null);
   const [roles, setRoles] = useState<AppRole[]>([]);
@@ -585,7 +592,6 @@ const UserProfile = () => {
   const businessWebsite: string | null = /^https?:\/\//i.test((profile as any).business_website ?? "") ? (profile as any).business_website : null;
   const plural = (n: number, word: string) => `${n.toLocaleString()} ${word}${n === 1 ? "" : "s"}`;
   const tabTrigger = "shrink-0 rounded-none border-b-2 border-transparent bg-transparent px-1 py-3 text-base font-semibold text-muted-foreground shadow-none data-[state=active]:border-foreground data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none";
-  const tabPath = (v: string) => (v === "home" ? `/@${slug}` : `/@${slug}/${v}`);
   const likePost = user ? async (post: Post) => {
     try {
       await toggleLike(post.id, user.id, post.likedByMe);
@@ -686,7 +692,7 @@ const UserProfile = () => {
         </div>
         <div className="mt-4 flex flex-wrap items-center gap-2 sm:hidden">{actions}</div>
 
-        <Tabs value={activeTab} onValueChange={(v) => navigate(tabPath(v))} className="mt-4">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="mt-4">
           <TabsList className="h-auto w-full justify-start gap-6 overflow-x-auto rounded-none border-b border-border bg-transparent p-0">
             <TabsTrigger value="home" className={tabTrigger}>Home</TabsTrigger>
             <TabsTrigger value="clips" className={tabTrigger}>Clips</TabsTrigger>
@@ -712,7 +718,7 @@ const UserProfile = () => {
                   <section aria-labelledby="profile-home-clips">
                     <div className="mb-4 flex items-center justify-between gap-3">
                       <h2 id="profile-home-clips" className="font-display text-xl font-bold">Clips</h2>
-                      <Button asChild variant="ghost" size="sm" className="rounded-full"><Link to={tabPath("clips")}>View all</Link></Button>
+                      <Button variant="ghost" size="sm" className="rounded-full" onClick={() => setActiveTab("clips")}>View all</Button>
                     </div>
                     <div className="flex snap-x gap-4 overflow-x-auto pb-2">
                       {clips.slice(0, 12).map((clip) => clipTile(clip, "w-64 shrink-0 snap-start sm:w-80"))}
@@ -723,7 +729,7 @@ const UserProfile = () => {
                   <section aria-labelledby="profile-home-posts">
                     <div className="mb-4 flex items-center justify-between gap-3">
                       <h2 id="profile-home-posts" className="font-display text-xl font-bold">Posts</h2>
-                      <Button asChild variant="ghost" size="sm" className="rounded-full"><Link to={tabPath("posts")}>View all</Link></Button>
+                      <Button variant="ghost" size="sm" className="rounded-full" onClick={() => setActiveTab("posts")}>View all</Button>
                     </div>
                     <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
                       {posts.slice(0, 3).map((p) => <PostCard key={p.id} post={p} onLike={likePost} />)}
@@ -734,7 +740,7 @@ const UserProfile = () => {
                   <section aria-labelledby="profile-home-projects">
                     <div className="mb-4 flex items-center justify-between gap-3">
                       <h2 id="profile-home-projects" className="font-display text-xl font-bold">Projects</h2>
-                      <Button asChild variant="ghost" size="sm" className="rounded-full"><Link to={tabPath("projects")}>View all</Link></Button>
+                      <Button variant="ghost" size="sm" className="rounded-full" onClick={() => setActiveTab("projects")}>View all</Button>
                     </div>
                     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                       {projects.slice(0, 4).map((p) => (
@@ -925,7 +931,7 @@ const UserProfile = () => {
           <ul className="space-y-4 text-sm text-muted-foreground">
             <li className="flex items-center gap-4"><Calendar className="h-5 w-5 text-foreground shrink-0" /> Joined {joined}</li>
             <li className="flex items-center gap-4"><Users className="h-5 w-5 text-foreground shrink-0" /> {plural(followerCount, "follower")} · {followingCount.toLocaleString()} following</li>
-            <li className="flex items-center gap-4"><LinkIcon className="h-5 w-5 text-foreground shrink-0" /> <Link to={tabPath("affiliates")} onClick={() => setAboutOpen(false)} className="hover:underline">{plural(affiliateCount, "affiliate")}</Link></li>
+            <li className="flex items-center gap-4"><LinkIcon className="h-5 w-5 text-foreground shrink-0" /> <button onClick={() => { setActiveTab("affiliates"); setAboutOpen(false); }} className="hover:underline">{plural(affiliateCount, "affiliate")}</button></li>
             {isVerified && (
               <li className="flex items-center gap-4"><BadgeCheck className="h-5 w-5 text-foreground shrink-0" /> Verified account</li>
             )}

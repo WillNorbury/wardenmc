@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Keep profile tabs at /@name; tab buttons and Home shelves switch in place, Staff affiliate links use the base profile, old tab addresses redirect. Browser tabs/redirect/reload checks and 24 related tests pass.
+- [ ] Announce profile-address changelog 80f3ac88-7bae-4fac-aab8-4d83a3b06356 — Discord and subscriber senders returned 401; requires a signed-in staff session.
 - [x] Channel-style member profiles with banner, Home/Clips/Posts tabs; public view checked on desktop and phone.
 - [ ] Verify banner upload and Customize profile while signed in as a real member — not exercised (no member session).
 - [ ] Confirm subscriber emails for changelog 1a4297ff-047e-4573-86ae-16ac441ce610 — request timed out after 150 seconds; do not retry before checking, to avoid duplicates. Discord delivery confirmed.
