@@ -4,18 +4,27 @@ export type DiscordChangelog = {
 };
 
 export function changelogEmbed(entry: DiscordChangelog) {
-  const plain = entry.content.replace(/<br\s*\/?\s*>/gi, '\n').replace(/<\/p>/gi, '\n\n').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').trim();
+  const plain = entry.content.replace(/<br\s*\/?\s*>/gi, '\n').replace(/<\/p>/gi, '\n\n').replace(/<li\b[^>]*>/gi, '\n• ').replace(/<\/li>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
   const date = entry.entry_date ? new Date(entry.entry_date) : null;
+  const categories: Record<string, string> = {
+    feature: '✨ New Feature', improvement: '🔧 Improvement',
+    fix: '🐛 Bug Fix', bugfix: '🐛 Bug Fix', 'bug fix': '🐛 Bug Fix',
+    security: '🛡️ Security', announcement: '📢 Announcement', update: '📋 Update',
+  };
+  const category = entry.category?.trim();
+  const categoryLabel = category ? categories[category.toLowerCase()] ?? category : '📋 Update';
+  const fullUpdate = '[Read the full update](https://warden.rip/changelog)';
+  const summary = plain || 'See the website for this update.';
   return {
     embeds: [{
+      author: { name: categoryLabel.slice(0, 256) },
       title: (entry.title || 'Changelog update').slice(0, 256),
       url: 'https://warden.rip/changelog',
-      description: plain.length > 3900 ? `${plain.slice(0, 3900)}…\n\n[Read the full update](https://warden.rip/changelog)` : plain || 'See the website for this update.',
+      description: `${summary.length > 3900 ? `${summary.slice(0, 3900)}…` : summary}\n\n${fullUpdate}`,
       color: 0x0082a2,
       ...(date && !Number.isNaN(date.getTime()) ? { timestamp: date.toISOString() } : {}),
-      footer: { text: 'Warden Network • Changelog' },
+      footer: { text: 'Warden Network Changelog' },
       fields: [
-        ...(entry.category ? [{ name: 'Category', value: entry.category.slice(0, 1024), inline: true }] : []),
         ...(entry.version ? [{ name: 'Version', value: entry.version.slice(0, 1024), inline: true }] : []),
       ],
     }],

@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Apply the approved Netherite-style Discord changelog layout with Warden Network branding, category above linked title, readable bullets, full-update link and footer. Shared sender deployed in both functions; 11 tests and build pass; delivery safeguards unchanged.
+- [ ] Verify a real Discord announcement and send changelog 9921d05b-c58c-4ffa-9681-d8745a6ca43e to Discord/subscribers — both endpoints returned 401 without a staff session. No delivered entries reposted.
 - [x] Keep profile tabs at /@name; tab buttons and Home shelves switch in place, Staff affiliate links use the base profile, old tab addresses redirect. Browser tabs/redirect/reload checks and 24 related tests pass.
 - [ ] Announce profile-address changelog 80f3ac88-7bae-4fac-aab8-4d83a3b06356 — Discord and subscriber senders returned 401; requires a signed-in staff session.
 - [x] Channel-style member profiles with banner, Home/Clips/Posts tabs; public view checked on desktop and phone.
