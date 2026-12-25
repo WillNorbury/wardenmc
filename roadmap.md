@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Deliver checked Admin source ZIP with 136 files, resolved local dependencies, SHA-256 manifest and integration/data-export notes. No private records or secret files included; not a standalone portal.
+- [ ] Export all Admin-accessible saved records without authentication/security credentials — full-database export must be started by the owner in Lovable and includes password hashes; a filtered export waits on specifically named tables/columns. No saved records exported or transferred.
 - [x] Add clip comment replies and like/heart/laugh reactions with same-clip thread validation, own-reaction permissions and public totals. Build and 15 tests pass; live comment loading and fixture thread/reaction/phone checks pass.
 - [ ] Verify real signed-in comment/reply/reaction saves — unit interaction tests pass; browser check used fixtures and signed-out live reads, not a real member write.
 - [ ] Announce comment-interactions changelog 02170d65-1a7b-4906-8a03-a29d0007f8ae — Discord and subscriber senders returned 401; requires staff sign-in.
