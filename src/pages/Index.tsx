@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Input } from "@/components/ui/input";
 import wardenLogo from "@/assets/warden-network-icon.png";
+import christmasVideo from "@/assets/videos/warden-christmas.mp4.asset.json";
+import { ChristmasVideo } from "@/components/site/ChristmasVideo";
 import Footer from "@/components/site/Footer";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -189,6 +191,8 @@ const Index = () => {
             </div>
           </div>
         </section>
+
+        <ChristmasVideo src={christmasVideo.url} />
 
         {/* Explore + community */}
         <section id="explore" className="container mt-16 max-w-[1400px] scroll-mt-28">

@@ -1,10 +1,11 @@
 # Roadmap
+- [ ] Announce Christmas-video changelog 4f015690-6153-42a5-b995-906f1019b835 — email and Discord returned 401; requires staff sign-in.
 - [x] Fix device-verification recovery: signed claims plus explicit account token validation, clear expired-session message, visible loading and stale-error removal on sign-out. 10 tests and build pass; review clean; real preview rejects invalid session but recovery and Sign out verified.
 - [ ] Complete a fresh real member sign-in after session rejection — existing preview session still returns 401; requires user sign-in, verification not bypassed.
 - [ ] Announce sign-in recovery changelog 19eeac84-3b58-4cf2-be57-5cb168282cac — email and Discord require staff sign-in.
 - [ ] Announce Christmas-theme changelog 70e8f337-d9e5-41fd-b979-dbaceeb65f1a — email and Discord returned 401; requires staff sign-in.
 - [x] Add Christmas decorations with falling snow and “Merry xmas!”; desktop, phone, snow toggle, reduced motion and menu checks pass.
-- [ ] Create and place approved silent 8-second Christmas motion-graphics homepage video — render in progress.
+- [x] Create and place silent 8-second Christmas motion-graphics homepage video; real asset autoplay, muted loop, pause/resume, phone 16:9 framing and reduced-motion checks pass.
 - [x] Correct update links to use visible numbers in website, email and Discord; browser list/detail/reload/homepage and UID compatibility checks pass, announcement tests pass and senders deployed.
 - [ ] Announce numbered-link correction ebcf6261-8197-441a-8ae5-167df1e36414 — both senders returned 401; requires staff sign-in.
 - [ ] Announce link-fix changelog aa8ff38e-f6d4-4278-8013-ae92f77a61b2 — Discord and email returned 401; requires staff sign-in. Previously delivered messages were not modified or resent.
