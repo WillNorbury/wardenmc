@@ -154,9 +154,10 @@ Deno.serve(async (req) => {
     return data ?? null
   }
 
-  // Sends a member triggers themselves are logged without their full address.
-  let memberTriggered = false
+  // Any signed-in person choosing the recipient, staff included, leaves only a masked address behind.
+  let callerChoseRecipient = false
   if (!isInternalCaller && callerRole !== 'service_role') {
+    callerChoseRecipient = true
     if (INTERNAL_ONLY_TEMPLATES.has(templateName)) return forbidden()
     const userClient = createClient(supabaseUrl, Deno.env.get('SUPABASE_ANON_KEY') ?? '', {
       global: { headers: { Authorization: authHeader } },
@@ -169,7 +170,6 @@ Deno.serve(async (req) => {
       : { data: false }
 
     if (!isAdmin) {
-      memberTriggered = true
       // Untrusted caller: never honour client-supplied content overrides.
       subjectOverride = undefined
       bodyHtmlOverride = undefined
@@ -231,10 +231,10 @@ Deno.serve(async (req) => {
     const [local, domain] = String(email ?? '').split('@')
     return local && domain ? `${local.slice(0, 1)}***@${domain}` : ''
   }
-  const loggedEmail = (email: string) => (memberTriggered ? maskEmail(email) : email)
+  const loggedEmail = (email: string) => (callerChoseRecipient ? maskEmail(email) : email)
   // Keep a member's address out of stored and printed error text too.
   const scrub = (text: string) =>
-    memberTriggered ? text.replace(/[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+/g, '[email]') : text
+    callerChoseRecipient ? text.replace(/[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+/g, '[email]') : text
   const log = async (status: string, errorMessage?: string) => {
     const { error } = await supabase.from('email_send_log').insert({
       template_name: templateName,

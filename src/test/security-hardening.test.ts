@@ -48,3 +48,22 @@ describe("email and account safeguards", () => {
     expect(readFileSync("src/pages/Profile.tsx", "utf8")).toContain("current_password: currentPassword");
   });
 });
+
+describe("server-owned records", () => {
+  const migration = readFileSync("drizzle/migrations/0051_lock_timestamps_uploader_rankings_self_verification.sql", "utf8");
+  it("sets the posting date on the server for everything members and visitors submit", () => {
+    for (const table of ["community_clips", "clip_comments", "item_reviews", "mod_reviews", "applications", "ban_appeals", "contact_messages"]) {
+      expect(migration).toContain(`CREATE TRIGGER protect_created_at BEFORE INSERT OR UPDATE ON public.${table} `);
+    }
+  });
+  it("keeps the recorded uploader of a staff file", () => {
+    expect(migration).toContain("NEW.uploaded_by := OLD.uploaded_by;");
+  });
+  it("stops admins changing their own verified badge", () => {
+    expect(migration).toContain("private.has_role(auth.uid(), 'admin'::app_role) AND auth.uid() <> OLD.id");
+  });
+  it("masks the address whenever a signed-in person chose the recipient", () => {
+    const sendAppEmail = readFileSync("supabase/functions/send-app-email/index.ts", "utf8");
+    expect(sendAppEmail).toContain("(callerChoseRecipient ? maskEmail(email) : email)");
+  });
+});

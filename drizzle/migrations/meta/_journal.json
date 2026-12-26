@@ -358,6 +358,13 @@
       "when": 1798256258178,
       "tag": "0050_tag_dupeh_support_tickets",
       "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1798282598503,
+      "tag": "0051_lock_timestamps_uploader_rankings_self_verification",
+      "breakpoints": true
     }
   ]
 }
