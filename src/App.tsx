@@ -8,6 +8,7 @@ import VersionChecker from "@/components/site/VersionChecker";
 import { CustomCursor } from "@/components/site/CustomCursor";
 import { SiteContextMenu } from "@/components/site/SiteContextMenu";
 import { IntroVideoGate } from "@/components/site/IntroVideoGate";
+import { ChristmasDecorations } from "@/components/site/ChristmasDecorations";
 import { AuthProvider, useAuth } from "@/lib/auth";
 import { CartProvider } from "@/lib/cart";
 import { DeviceVerificationGate } from "@/components/site/DeviceVerificationGate";
@@ -85,6 +86,7 @@ const AdminTabRedirect = () => {
 
 const Shell = () => {
   const { pathname } = useLocation();
+  const showChristmas = !/^\/(admin|auth|reset-password|oauth|\.lovable)(\/|$)/.test(pathname);
   // The Admin console has its own navigation sidebar; clips and member profiles
   // are full-width pages, so the site sidebar is hidden on all three.
   const hideSidebar =
@@ -109,6 +111,7 @@ const Shell = () => {
               </SidebarTrigger>
             )}
             <IntroVideoGate />
+            {showChristmas && <ChristmasDecorations />}
             {pathname.startsWith("/admin") && (
               <div aria-hidden="true" {...{ inert: "" }} className="pointer-events-none fixed inset-0 overflow-hidden">
                 <Index />

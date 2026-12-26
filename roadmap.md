@@ -1,4 +1,7 @@
 # Roadmap
+- [ ] Announce Christmas-theme changelog 70e8f337-d9e5-41fd-b979-dbaceeb65f1a — email and Discord returned 401; requires staff sign-in.
+- [x] Add Christmas decorations with falling snow and “Merry xmas!”; desktop, phone, snow toggle, reduced motion and menu checks pass.
+- [ ] Create and place approved silent 8-second Christmas motion-graphics homepage video — render in progress.
 - [x] Correct update links to use visible numbers in website, email and Discord; browser list/detail/reload/homepage and UID compatibility checks pass, announcement tests pass and senders deployed.
 - [ ] Announce numbered-link correction ebcf6261-8197-441a-8ae5-167df1e36414 — both senders returned 401; requires staff sign-in.
 - [ ] Announce link-fix changelog aa8ff38e-f6d4-4278-8013-ae92f77a61b2 — Discord and email returned 401; requires staff sign-in. Previously delivered messages were not modified or resent.

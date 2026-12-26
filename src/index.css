@@ -4,6 +4,49 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer components {
+  .christmas-greeting {
+    --christmas-evergreen: 162 55% 27%;
+    --christmas-berry: 350 64% 49%;
+    --christmas-gold: 42 85% 62%;
+    border: 1px solid hsl(var(--christmas-evergreen) / .6);
+    border-top: 3px solid hsl(var(--christmas-berry));
+    background: linear-gradient(115deg, hsl(var(--christmas-evergreen) / .2), hsl(var(--background)) 65%, hsl(var(--christmas-berry) / .12));
+    color: hsl(var(--foreground));
+    box-shadow: 0 4px 24px hsl(var(--christmas-evergreen) / .12);
+  }
+  .christmas-star { color: hsl(var(--christmas-gold)); }
+  .light .christmas-star { --christmas-gold: 36 80% 34%; }
+  .christmas-snow-toggle:hover { background: hsl(var(--accent)); }
+  .christmas-snow {
+    --christmas-snow-color: 185 35% 92%;
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    overflow: hidden;
+    pointer-events: none;
+    contain: strict;
+  }
+  .light .christmas-snow { --christmas-snow-color: 190 35% 51%; }
+  .christmas-flake {
+    position: absolute;
+    top: -28px;
+    color: hsl(var(--christmas-snow-color) / .65);
+    animation: christmas-snowfall linear infinite;
+  }
+  @keyframes christmas-snowfall {
+    from { transform: translate3d(0, -30px, 0) rotate(0); }
+    to { transform: translate3d(var(--snow-drift), calc(100dvh + 60px), 0) rotate(180deg); }
+  }
+  @media (max-width: 767px) {
+    .christmas-flake:nth-child(n+19) { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .christmas-snow { display: none; }
+    .christmas-flake { animation: none; }
+  }
+}
+
 /* Uploaded ECLIPSE form presentation; isolated from account and site themes. */
 .eclipse-auth {
   --background: 0 0% 3%;
