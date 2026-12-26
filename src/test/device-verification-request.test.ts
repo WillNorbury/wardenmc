@@ -20,4 +20,12 @@ describe("device verification session recovery", () => {
     })).rejects.toThrow("Please sign in again.");
     expect(invoke).toHaveBeenCalledTimes(1);
   });
+  it("requires sign-in again when the refresh token is no longer valid", async () => {
+    const invoke = vi.fn().mockResolvedValue({ data: null, error: { context: { status: 401 } } });
+    await expect(requestDeviceVerification({}, "member", {
+      getSession: async () => ({ data: { session: session("old") } }),
+      refreshSession: async () => ({ data: { session: null }, error: { code: "refresh_token_not_found" } }), invoke,
+    })).rejects.toThrow("Please sign in again.");
+    expect(invoke).toHaveBeenCalledTimes(1);
+  });
 });

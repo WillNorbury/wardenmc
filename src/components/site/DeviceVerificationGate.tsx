@@ -49,8 +49,8 @@ export const DeviceVerificationGate = ({ children }: { children: ReactNode }) =>
       let result;
       try {
         result = await request({ action, device_id: getDeviceId() });
-      } catch {
-        setFailure(deviceVerificationFailureMessage(null));
+      } catch (error) {
+        setFailure(deviceVerificationFailureMessage(error instanceof Error && error.message === "Please sign in again." ? { error: "session_expired" } : null));
         setStatus("error");
         return false;
       }
@@ -171,10 +171,15 @@ export const DeviceVerificationGate = ({ children }: { children: ReactNode }) =>
   if (loading || (uid && (status === "idle" || status === "checking"))) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
-        <Loader2 className="h-6 w-6 animate-spin text-primary" />
+        <div role="status" className="flex items-center gap-3 text-muted-foreground">
+          <Loader2 className="h-6 w-6 animate-spin text-primary" aria-hidden="true" />
+          <span>Checking your sign-in…</span>
+        </div>
       </div>
     );
   }
+
+  if (!uid) return <>{children}</>;
 
   if (status === "error") return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">

@@ -61,12 +61,18 @@ Deno.serve(async (req) => {
   const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
 
   const authHeader = req.headers.get('Authorization') ?? ''
+  if (!authHeader.startsWith('Bearer ')) return json(401, { error: 'unauthorized' })
+  const token = authHeader.slice(7)
   const userClient = createClient(supabaseUrl, anonKey, {
     global: { headers: { Authorization: authHeader } },
   })
-  const { data: userData, error: userErr } = await userClient.auth.getUser()
+  const { data: claimData, error: claimError } = await userClient.auth.getClaims(token)
+  if (claimError || !claimData?.claims?.sub) return json(401, { error: 'unauthorized' })
+  // Pass the token explicitly: this server client has no persisted browser session.
+  // Keep the account lookup to reject removed accounts as well as invalid tokens.
+  const { data: userData, error: userErr } = await userClient.auth.getUser(token)
   const user = userData?.user
-  if (userErr || !user) return json(401, { error: 'unauthorized' })
+  if (userErr || !user || user.id !== claimData.claims.sub) return json(401, { error: 'unauthorized' })
   const tokenSession = verifiedTokenSession(authHeader)
   if (!tokenSession) return json(401, { error: 'invalid_session' })
 

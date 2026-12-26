@@ -1,4 +1,7 @@
 # Roadmap
+- [x] Fix device-verification recovery: signed claims plus explicit account token validation, clear expired-session message, visible loading and stale-error removal on sign-out. 10 tests and build pass; review clean; real preview rejects invalid session but recovery and Sign out verified.
+- [ ] Complete a fresh real member sign-in after session rejection — existing preview session still returns 401; requires user sign-in, verification not bypassed.
+- [ ] Announce sign-in recovery changelog 19eeac84-3b58-4cf2-be57-5cb168282cac — email and Discord require staff sign-in.
 - [ ] Announce Christmas-theme changelog 70e8f337-d9e5-41fd-b979-dbaceeb65f1a — email and Discord returned 401; requires staff sign-in.
 - [x] Add Christmas decorations with falling snow and “Merry xmas!”; desktop, phone, snow toggle, reduced motion and menu checks pass.
 - [ ] Create and place approved silent 8-second Christmas motion-graphics homepage video — render in progress.

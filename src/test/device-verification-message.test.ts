@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import { deviceVerificationFailureMessage, readFailureBody } from "@/lib/device-verification-message";
 
 describe("device verification failure message", () => {
+  it.each(["unauthorized", "invalid_session", "session_expired"])("explains that %s requires a new sign-in", (error) => {
+    expect(deviceVerificationFailureMessage({ error })).toBe("Your sign-in session has expired or is no longer valid. Sign out and sign back in to continue.");
+  });
   it("tells the member how long to wait when emails are rate limited", () => {
     expect(deviceVerificationFailureMessage({ error: "verification_email_rate_limited", retry_after_seconds: 326 }))
       .toBe("We couldn't email your sign-in code because too many emails were sent recently. Try again in about 6 minutes.");

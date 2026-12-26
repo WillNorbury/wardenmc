@@ -2,6 +2,9 @@ type FailureBody = { error?: string; retry_after_seconds?: number } | null | und
 
 /** Explains why the sign-in code could not be sent, in the member's words. */
 export function deviceVerificationFailureMessage(body: FailureBody): string {
+  if (body?.error === "unauthorized" || body?.error === "invalid_session" || body?.error === "session_expired") {
+    return "Your sign-in session has expired or is no longer valid. Sign out and sign back in to continue.";
+  }
   if (body?.error === "verification_email_rate_limited") {
     const seconds = Number(body.retry_after_seconds);
     const minutes = Number.isFinite(seconds) && seconds > 0 ? Math.ceil(seconds / 60) : 1;
