@@ -191,3 +191,6 @@
 
 - [x] Add /dupeh/support and DupeH Pages in Admin for /dupeh and subpages; 55 tests pass (including draft creation, publication and denied saves), desktop/phone routes checked, build OK. Admin saving tested with simulated responses, not a signed-in live Admin session.
 - [ ] Send DupeH pages changelog 6915d77d-afc7-4af6-a7ab-009f90ef76d2 to Discord and subscribers — both returned 401; requires a signed-in staff session in Admin → Changelog.
+
+- [x] Add dedicated DupeH Support Admin inbox at /admin/dupeh-support, durable network tagging, shared reply/close controls and scoped member ticket lists; 65 tests and build pass, public desktop/phone routes checked, deployed submission rejects unsigned requests, review clean. Live staff reply and close were not exercised; tests used simulated records.
+- [ ] Announce DupeH Support inbox changelog dcee1ccc-6a3e-4edc-ace5-907aa08f3361 — Discord and subscriber functions returned 401; requires staff sign-in in Admin → Changelog.

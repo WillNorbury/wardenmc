@@ -3673,6 +3673,7 @@ export type Database = {
           category: string | null
           created_at: string
           id: string
+          network: string | null
           priority: Database["public"]["Enums"]["ticket_priority"]
           status: Database["public"]["Enums"]["ticket_status"]
           subject: string
@@ -3686,6 +3687,7 @@ export type Database = {
           category?: string | null
           created_at?: string
           id?: string
+          network?: string | null
           priority?: Database["public"]["Enums"]["ticket_priority"]
           status?: Database["public"]["Enums"]["ticket_status"]
           subject: string
@@ -3698,6 +3700,7 @@ export type Database = {
           category?: string | null
           created_at?: string
           id?: string
+          network?: string | null
           priority?: Database["public"]["Enums"]["ticket_priority"]
           status?: Database["public"]["Enums"]["ticket_status"]
           subject?: string

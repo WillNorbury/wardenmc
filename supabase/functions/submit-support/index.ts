@@ -7,6 +7,7 @@ const schema = z.object({
   subject: z.string().trim().min(3).max(150),
   category: z.enum(['General question', 'Server help', 'Account help', 'Plugin help', 'Bug report']),
   body: z.string().trim().min(5).max(4000),
+  network: z.literal('dupeh').optional(),
 }).strict()
 const respond = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
 

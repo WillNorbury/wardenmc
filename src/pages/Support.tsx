@@ -31,10 +31,12 @@ export default function Support({ network }: { network?: "DupeH" } = {}) {
   const [busy, setBusy] = useState(false);
   const [formError, setFormError] = useState("");
   const tickets = useQuery({
-    queryKey: ["support-tickets", user?.id], enabled: !!user, refetchInterval: 30000,
+    queryKey: ["support-tickets", user?.id, network], enabled: !!user, refetchInterval: 30000,
     queryFn: async () => {
       if (!user) return [];
-      const { data, error } = await supabase.from("support_tickets").select("id, subject, body, category, status, priority, created_at, updated_at").eq("user_id", user.id).order("updated_at", { ascending: false });
+      const query = supabase.from("support_tickets").select("id, subject, body, category, status, priority, created_at, updated_at").eq("user_id", user.id);
+      const scoped = network ? query.eq("network", "dupeh") : query;
+      const { data, error } = await scoped.order("updated_at", { ascending: false });
       if (error) throw error;
       return data;
     },
@@ -52,7 +54,7 @@ export default function Support({ network }: { network?: "DupeH" } = {}) {
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
     if (!user || busy) return;
-    const result = supportQuestionSchema.safeParse({ subject, category, body });
+    const result = supportQuestionSchema.safeParse({ subject, category, body, ...(network ? { network: "dupeh" } : {}) });
     if (!result.success) { setFormError(result.error.issues[0]?.message ?? "Check your question."); return; }
     setBusy(true); setFormError("");
     try {

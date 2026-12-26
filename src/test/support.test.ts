@@ -1,8 +1,21 @@
 import { describe, expect, it } from "vitest";
-import { supportQuestionSchema, supportReplySchema } from "../lib/support";
+import { supportQuestionSchema, supportReplySchema, supportTicketPath } from "../lib/support";
 
 describe("support validation", () => {
   const valid = { subject: "Connection help", category: "Server help", body: "I cannot connect." };
+  it("tags DupeH independently of the subject", () => {
+    expect(supportQuestionSchema.parse({ ...valid, network: "dupeh" }).network).toBe("dupeh");
+  });
+  it("rejects unknown support networks", () => {
+    expect(supportQuestionSchema.safeParse({ ...valid, network: "other" }).success).toBe(false);
+  });
+  it("keeps normal support untagged", () => {
+    expect(supportQuestionSchema.parse(valid).network).toBeUndefined();
+  });
+  it("links DupeH replies to their private conversation", () => {
+    expect(supportTicketPath({ id: "abc", network: "dupeh" })).toBe("/dupeh/support?ticket=abc");
+    expect(supportTicketPath({ id: "abc", network: null })).toBe("/support?ticket=abc");
+  });
   it("rejects whitespace-only questions", () => {
     expect(supportQuestionSchema.safeParse({ ...valid, body: "   " }).success).toBe(false);
   });

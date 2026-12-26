@@ -68,6 +68,7 @@ import { EmailTestSection } from "@/components/admin/EmailTestSection";
 import { ApplyTypesAdminSection } from "@/components/admin/ApplyTypesAdminSection";
 import { SkywarsSMPAdminSection } from "@/components/admin/SkywarsSMPAdminSection";
 import DupeHAdminSection from "@/components/admin/DupeHAdminSection";
+import { supportTicketPath } from "@/lib/support";
 
 import { StatCard } from "@/components/admin/StatCard";
 import { CustomRolesManager, type CustomRole } from "@/components/admin/CustomRolesManager";
@@ -139,6 +140,7 @@ type News = {
 
 const sectionMeta: Record<AdminSection, { title: string; description: string }> = {
   dupeh: { title: "DupeH Pages", description: "Create and publish the DupeH main page and subpages." },
+  "dupeh-support": { title: "DupeH Support", description: "Read, reply to and close DupeH support tickets." },
   dashboard: {
     title: "Warden Network Dashboard",
     description: "Live control center for Warden Network operations and activity.",
@@ -357,6 +359,7 @@ const Admin = () => {
           {section === "content" && <ContentTab />}
           {section === "status" && <StatusTab />}
           {section === "tickets" && <TicketsAdminSection />}
+          {section === "dupeh-support" && <TicketsAdminSection network="dupeh" />}
           {section === "logs" && <LogsTab />}
           {section === "plugins" && <PluginsTab />}
           {section === "changelog" && <ChangelogTab />}
@@ -3013,6 +3016,7 @@ const BotManagementSection = () => {
 
 // ============== Tickets admin ==============
 type AdminTicket = {
+  network?: string | null;
   id: string;
   user_id: string;
   subject: string;
@@ -3035,7 +3039,7 @@ type AdminMsg = {
 
 const TICKET_STATUSES: AdminTicket["status"][] = ["open", "in_progress", "waiting_user", "closed"];
 
-const TicketsAdminSection = () => {
+export const TicketsAdminSection = ({ network }: { network?: "dupeh" } = {}) => {
   const { user } = useAuth();
   const [tickets, setTickets] = useState<AdminTicket[]>([]);
   const [profilesById, setProfilesById] = useState<Record<string, { display_name: string | null }>>({});
@@ -3046,6 +3050,7 @@ const TicketsAdminSection = () => {
   const [reply, setReply] = useState("");
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
+  const [loadError, setLoadError] = useState("");
 
   const hasUnreadReply = (t: AdminTicket) => {
     const latest = latestUserAt[t.id];
@@ -3056,8 +3061,18 @@ const TicketsAdminSection = () => {
 
   const load = async () => {
     setLoading(true);
-    const { data } = await supabase.from("support_tickets").select("*").order("created_at", { ascending: false });
-    const list = (data ?? []) as AdminTicket[];
+    setLoadError("");
+    const list: AdminTicket[] = [];
+    let offset = 0;
+    while (true) {
+      const query = supabase.from("support_tickets").select("*");
+      const scoped = network ? query.eq("network", network) : query;
+      const { data, error } = await scoped.order("created_at", { ascending: false }).order("id").range(offset, offset + 99);
+      if (error) { setLoadError("Tickets couldn’t load. Please try again."); setTickets([]); setLoading(false); return; }
+      if (!data?.length) break;
+      list.push(...data as AdminTicket[]);
+      offset += data.length;
+    }
     setTickets(list);
     const ids = Array.from(new Set(list.map((t) => t.user_id)));
     if (ids.length) {
@@ -3084,7 +3099,7 @@ const TicketsAdminSection = () => {
 
   useEffect(() => {
     load();
-  }, []);
+  }, [network]);
 
   useEffect(() => {
     if (!selectedId) {
@@ -3178,7 +3193,7 @@ const TicketsAdminSection = () => {
                 subject: selected.subject,
                 reply: body,
                 staffName,
-                ticketUrl: `${window.location.origin}/support`,
+                ticketUrl: `${window.location.origin}${supportTicketPath(selected)}`,
               },
             },
           });
@@ -3214,6 +3229,9 @@ const TicketsAdminSection = () => {
   }, [tickets]);
 
   return (
+    <div className="space-y-4">
+    <div className="flex flex-wrap justify-between gap-3 items-center"><p className="text-sm text-muted-foreground">{network ? "Only tickets submitted through DupeH Support appear here." : "All support tickets."}</p><Button variant="outline" onClick={load}>Refresh tickets</Button></div>
+    {loadError && <p role="alert" className="text-destructive">{loadError}</p>}
     <div className="grid lg:grid-cols-[380px_1fr] gap-4">
       <Card className="p-3 max-h-[78vh] overflow-y-auto">
         <div className="flex flex-wrap gap-1 mb-3">
@@ -3365,6 +3383,7 @@ const TicketsAdminSection = () => {
           </Card>
         )}
       </div>
+    </div>
     </div>
   );
 };

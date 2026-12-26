@@ -102,6 +102,7 @@ export type AdminSection =
   | "game-modes"
   | "skywarssmp"
   | "dupeh"
+  | "dupeh-support"
   | "mod-skripts"
   | "mod-servers"
   | "mod-mods"
@@ -117,7 +118,7 @@ export const ADMIN_SECTIONS: AdminSection[] = [
   "bot-config", "punishments", "console", "mc-chats", "mysql", "database", "servers-status", "store", "orders",
   "signup-funnel",
   "partners", "memberships", "account-removals", "tab-animations", "server-panel", "skripts", "game-modes", "skywarssmp",
-  "mod-skripts", "mod-servers", "mod-mods", "mod-reviews", "dupeh",
+  "mod-skripts", "mod-servers", "mod-mods", "mod-reviews", "dupeh", "dupeh-support",
 ];
 
 // Friendly/legacy ?tab= values mapped onto their real section id.
@@ -193,6 +194,7 @@ export const SECTION_PERMISSIONS: Partial<Record<AdminSection, string>> = {
   status: "status.view",
   logs: "admin.logs.view",
   tickets: "tickets.view_all",
+  "dupeh-support": "tickets.view_all",
   "bot-dashboard": "bot.view",
   "bot-management": "bot.configure",
   "bot-config": "bot.configure",
@@ -227,6 +229,7 @@ const items: NavItem[] = [
   { kind: "link", id: "game-modes", icon: Sparkles, label: "Game Modes" },
   { kind: "link", id: "skywarssmp", icon: Server, label: "SkywarsSMP" },
   { kind: "link", id: "dupeh", icon: Server, label: "DupeH Pages" },
+  { kind: "link", id: "dupeh-support", icon: Ticket, label: "DupeH Support" },
 
 
   { kind: "link", id: "faqs", icon: HelpCircle, label: "FAQs" },
