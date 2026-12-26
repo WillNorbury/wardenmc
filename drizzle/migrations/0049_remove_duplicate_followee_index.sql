@@ -1,0 +1,1 @@
+DROP INDEX IF EXISTS public.user_follows_followee_id_idx;
