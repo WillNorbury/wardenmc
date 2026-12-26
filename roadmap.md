@@ -1,5 +1,6 @@
 # Roadmap
-- [ ] Replace the homepage Christmas video with the approved silent 15-second Home/Discover/Network/Clips tour and Warden Christmas ending — rendering in the animation task; retain current video until ready.
+- [x] Replace the homepage Christmas video with the approved silent 15-second Home/Discover/Network/Clips tour and Warden Christmas ending; desktop/phone playback, pause/resume, 16:9 framing and reduced-motion checks pass.
+- [ ] Announce longer-tour changelog c63d0166-c2d1-434f-81eb-c0546d5190c9 — email and Discord returned 401; requires staff sign-in.
 - [ ] Announce Christmas-video changelog 4f015690-6153-42a5-b995-906f1019b835 — email and Discord returned 401; requires staff sign-in.
 - [x] Fix device-verification recovery: signed claims plus explicit account token validation, clear expired-session message, visible loading and stale-error removal on sign-out. 10 tests and build pass; review clean; real preview rejects invalid session but recovery and Sign out verified.
 - [ ] Complete a fresh real member sign-in after session rejection — existing preview session still returns 401; requires user sign-in, verification not bypassed.
