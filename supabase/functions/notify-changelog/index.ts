@@ -1,4 +1,4 @@
-import { changelogEntryUrl } from '../_shared/changelog-links.ts'
+import { changelogEntryUrl, publishedChangelogNumber } from '../_shared/changelog-links.ts'
 import { optedOutUserIds } from '../_shared/email-opt-outs.ts'
 import { createClient } from 'npm:@supabase/supabase-js@2.108.2'
 
@@ -77,7 +77,7 @@ Deno.serve(async (req) => {
 
     const { data: entry, error: entryErr } = await admin
       .from('changelog_entries')
-      .select('id, title, content, category, version, entry_date, published')
+      .select('id, title, content, category, version, entry_date, created_at, published')
       .eq('id', entryId)
       .maybeSingle()
     if (entryErr || !entry) return json({ ok: false, error: 'Entry not found' }, 404)
@@ -126,7 +126,7 @@ Deno.serve(async (req) => {
       category: entry.category,
       version: entry.version,
       entryDate: entry.entry_date,
-      link: changelogEntryUrl(entry.id),
+      link: changelogEntryUrl(await publishedChangelogNumber(admin, entry)),
       siteName: 'Warden Network',
     }
 

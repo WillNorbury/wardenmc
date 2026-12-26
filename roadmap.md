@@ -1,6 +1,8 @@
 # Roadmap
+- [x] Correct update links to use visible numbers in website, email and Discord; browser list/detail/reload/homepage and UID compatibility checks pass, announcement tests pass and senders deployed.
+- [ ] Announce numbered-link correction ebcf6261-8197-441a-8ae5-167df1e36414 — both senders returned 401; requires staff sign-in.
 - [ ] Announce link-fix changelog aa8ff38e-f6d4-4278-8013-ae92f77a61b2 — Discord and email returned 401; requires staff sign-in. Previously delivered messages were not modified or resent.
-- [x] Make Discord, email, homepage, list and adjacent update links open stable /changelog/<entry-id> details with published-only targeted lookup and numbered compatibility. Live entry/reload/number/list/homepage checks and 12 tests pass; build and review clean; both senders redeployed.
+- [x] Previous link update (superseded by numbered links above): Make Discord, email, homepage, list and adjacent update links open stable /changelog/<entry-id> details with published-only targeted lookup and numbered compatibility. Live entry/reload/number/list/homepage checks and 12 tests pass; build and review clean; both senders redeployed.
 - [ ] Announce DupeH status changelog 35c14f90-4a24-43c3-8f01-8d1200e0f63b — announcement endpoints require staff sign-in; saved published entry, no duplicate attempts.
 - [x] Add /dupeh/status with DupeH-only checks and outages, home links, reserved address and sitemap; monitor confirmed dupeh.minehut.gg using the existing uptime job. Desktop/phone and failed-lookup browser checks, 28 tests and build pass; review clean. Monitoring deployed; no first scheduled DupeH check observed yet.
 - [x] Deliver checked Admin source ZIP with 136 files, resolved local dependencies, SHA-256 manifest and integration/data-export notes. No private records or secret files included; not a standalone portal.

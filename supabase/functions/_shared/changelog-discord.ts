@@ -1,7 +1,7 @@
 import { changelogEntryUrl } from './changelog-links.ts';
 
 export type DiscordChangelog = {
-  id: string; title: string; content: string; category: string | null;
+  id: string; update_number: number; title: string; content: string; category: string | null;
   version: string | null; entry_date: string | null;
 };
 
@@ -15,7 +15,7 @@ export function changelogEmbed(entry: DiscordChangelog) {
   };
   const category = entry.category?.trim();
   const categoryLabel = category ? categories[category.toLowerCase()] ?? category : '📋 Update';
-  const updateUrl = changelogEntryUrl(entry.id);
+  const updateUrl = changelogEntryUrl(entry.update_number);
   const fullUpdate = `[Read the full update](${updateUrl})`;
   const summary = plain || 'See the website for this update.';
   return {

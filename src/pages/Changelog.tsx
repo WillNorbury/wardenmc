@@ -110,10 +110,10 @@ const Changelog = () => {
               <p className="text-muted-foreground whitespace-pre-line leading-relaxed">{e.content}</p>
               <div className="flex justify-between mt-8 gap-2">
                 {n > 1 ? (
-                  <Button asChild variant="outline"><Link to={changelogEntryPath(entries[index + 1].id)}><ArrowLeft className="h-4 w-4 mr-1" /> #{n - 1}</Link></Button>
+                  <Button asChild variant="outline"><Link to={changelogEntryPath(n - 1)}><ArrowLeft className="h-4 w-4 mr-1" /> #{n - 1}</Link></Button>
                 ) : <span />}
                 {n > 0 && n < entries.length && (
-                  <Button asChild variant="outline"><Link to={changelogEntryPath(entries[index - 1].id)}>#{n + 1} <ArrowRight className="h-4 w-4 ml-1" /></Link></Button>
+                  <Button asChild variant="outline"><Link to={changelogEntryPath(n + 1)}>#{n + 1} <ArrowRight className="h-4 w-4 ml-1" /></Link></Button>
                 )}
               </div>
             </GlassCard>
@@ -185,7 +185,7 @@ const Changelog = () => {
                         </span>
                       </div>
                       <h2 className="font-display text-2xl tracking-wide mb-2">
-                        <Link to={changelogEntryPath(e.id)} className="hover:text-primary transition-colors">
+                        <Link to={changelogEntryPath(entries.length - i)} className="hover:text-primary transition-colors">
                           <span className="text-muted-foreground font-mono text-base mr-2">#{entries.length - i}</span>
                           {e.title}
                         </Link>
@@ -201,7 +201,7 @@ const Changelog = () => {
                         {e.content}
                       </p>
                       <Button asChild variant="link" className="px-0 mt-2">
-                        <Link to={changelogEntryPath(e.id)}>Read full update <ArrowRight className="h-4 w-4 ml-1" /></Link>
+                        <Link to={changelogEntryPath(entries.length - i)}>Read full update <ArrowRight className="h-4 w-4 ml-1" /></Link>
                       </Button>
                     </GlassCard>
                   </div>

@@ -82,6 +82,7 @@ const Index = () => {
   const [plugins, setPlugins] = useState<Plugin[]>([]);
   const [posts, setPosts] = useState<Post[]>([]);
   const [entries, setEntries] = useState<Entry[]>([]);
+  const [updateCount, setUpdateCount] = useState(0);
   const [partners, setPartners] = useState<Partner[]>([]);
   const [members, setMembers] = useState<Member[]>([]);
   const [counts, setCounts] = useState({ plugins: 0, members: 0, posts: 0, downloads: 0 });
@@ -106,9 +107,10 @@ const Index = () => {
         supabase.from("posts").select("id,content,created_at").order("created_at", { ascending: false }).limit(5),
         supabase
           .from("changelog_entries")
-          .select("id,title,category,entry_date")
+          .select("id,title,category,entry_date", { count: "exact" })
           .eq("published", true)
           .order("entry_date", { ascending: false })
+          .order("created_at", { ascending: false }).order("id", { ascending: false })
           .limit(4),
         supabase
           .from("partners")
@@ -130,6 +132,7 @@ const Index = () => {
       setPlugins((pl.data ?? []) as Plugin[]);
       setPosts((po.data ?? []) as Post[]);
       setEntries((ch.data ?? []) as Entry[]);
+      setUpdateCount(ch.count ?? 0);
       setPartners((pa.data ?? []) as Partner[]);
       setMembers((mem.data ?? []) as Member[]);
       setCounts({
@@ -337,10 +340,10 @@ const Index = () => {
                 <p className="text-muted-foreground">Nothing published yet.</p>
               ) : (
                 <div className="divide-y divide-border/50 overflow-hidden rounded-2xl border border-border/60 bg-card/50 backdrop-blur">
-                  {entries.map((e) => (
+                  {entries.map((e, i) => (
                     <Link
                       key={e.id}
-                      to={changelogEntryPath(e.id)}
+                      to={changelogEntryPath(updateCount - i)}
                       className="flex items-center gap-3 px-5 py-4 transition-colors hover:bg-primary/5"
                     >
                       <ClipboardList className="h-4 w-4 shrink-0 text-primary" />

@@ -16,21 +16,21 @@ vi.mock("@/integrations/supabase/client", () => ({ supabase: { from: () => {
 const open = (path: string) => render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter initialEntries={[path]}><Routes><Route path="/changelog" element={<Changelog />} /><Route path="/changelog/:number" element={<Changelog />} /></Routes></MemoryRouter></QueryClientProvider>);
 beforeEach(() => vi.stubGlobal("IntersectionObserver", class { observe() {} unobserve() {} disconnect() {} }));
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.clearAllMocks(); mocks.rows = []; mocks.detail = null; });
-describe("Stable changelog entry addresses", () => {
+describe("Numbered changelog entry addresses", () => {
   it("reads the actual published entry by ID even outside the loaded list", async () => {
     mocks.detail = make(A, "Chosen update"); open(`/changelog/${A}`);
     expect(await screen.findByRole("heading", { name: "Chosen update" })).toBeInTheDocument();
     expect(mocks.eq).toHaveBeenCalledWith("id", A);
     expect(mocks.eq).toHaveBeenCalledWith("published", true);
   });
-  it("preserves numbered bookmarks and uses IDs for adjacent updates", async () => {
+  it("uses update numbers for adjacent updates", async () => {
     mocks.rows = [make(B, "Newer update"), make(A, "Older update")]; open("/changelog/1");
     await screen.findByRole("heading", { name: /Older update/ });
-    expect(screen.getByRole("link", { name: /#2/ })).toHaveAttribute("href", `/changelog/${B}`);
+    expect(screen.getByRole("link", { name: /#2/ })).toHaveAttribute("href", "/changelog/2");
   });
-  it("uses entry IDs for list links", async () => {
+  it("uses update numbers for list links", async () => {
     mocks.rows = [make(A, "An update")]; open("/changelog");
-    expect(await screen.findByRole("link", { name: /Read full update/ })).toHaveAttribute("href", `/changelog/${A}`);
+    expect(await screen.findByRole("link", { name: /Read full update/ })).toHaveAttribute("href", "/changelog/1");
   });
   it("does not fall back to another entry for a missing ID", async () => {
     mocks.rows = [make(B, "Different update")]; open(`/changelog/${A}`);

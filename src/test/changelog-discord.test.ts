@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { changelogEmbed, sendChangelogEmbed } from '../../supabase/functions/_shared/changelog-discord';
 
-const entry = { id: 'entry', title: 'An update', content: '<p>New feature</p><p>Second paragraph</p>', category: 'feature', version: '1.2', entry_date: '2026-12-03' };
+const entry = { id: 'entry', update_number: 234, title: 'An update', content: '<p>New feature</p><p>Second paragraph</p>', category: 'feature', version: '1.2', entry_date: '2026-12-03' };
 const webhook = 'https://discord.com/api/webhooks/123/test-token';
 beforeAll(() => vi.stubGlobal('AbortSignal', { timeout: () => new AbortController().signal }));
 afterAll(() => vi.unstubAllGlobals());
@@ -11,8 +11,8 @@ describe('changelog Discord embeds', () => {
       const payload = changelogEmbed({ ...entry, entry_date });
       expect(payload.embeds[0].title).toBe('An update');
       expect(payload.embeds[0].author.name).toBe('✨ New Feature');
-      expect(payload.embeds[0].description).toBe('New feature\n\nSecond paragraph\n\n[Read the full update](https://warden.rip/changelog/entry)');
-      expect(payload.embeds[0].url).toBe('https://warden.rip/changelog/entry');
+      expect(payload.embeds[0].description).toBe('New feature\n\nSecond paragraph\n\n[Read the full update](https://warden.rip/changelog/234)');
+      expect(payload.embeds[0].url).toBe('https://warden.rip/changelog/234');
       expect(payload.embeds[0].color).toBe(0x0082a2);
       expect(payload.embeds[0].footer.text).toBe('Warden Network Changelog');
       expect(payload.embeds[0].timestamp).toBe(`${entry_date}T00:00:00.000Z`);

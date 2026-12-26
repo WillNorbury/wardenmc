@@ -1,6 +1,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.108.2'
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { z } from 'npm:zod@3'
+import { publishedChangelogNumber } from '../_shared/changelog-links.ts'
 import { sendChangelogEmbed } from '../_shared/changelog-discord.ts'
 
 const Body = z.union([
@@ -35,7 +36,7 @@ Deno.serve(async req => {
     if (!parsed.success) return json({ error: 'Provide a valid entryId or backfill request' }, 400)
     const input = parsed.data
     const admin = createClient(url, serviceKey, { auth: { persistSession: false } })
-    let query = admin.from('changelog_entries').select('id,title,content,category,version,entry_date,published,discord_posted_at')
+    let query = admin.from('changelog_entries').select('id,title,content,category,version,entry_date,created_at,published,discord_posted_at')
     if ('entryId' in input) query = query.eq('id', input.entryId)
     else query = query.eq('published', true).is('discord_posted_at', null).order('entry_date', { ascending: true }).order('created_at', { ascending: true }).limit(input.limit)
     const { data: entries, error } = await query
@@ -52,7 +53,7 @@ Deno.serve(async req => {
       if (!claimed) { skipped++; continue }
       let messageId: string
       try {
-        messageId = await sendChangelogEmbed(webhook, entry)
+        messageId = await sendChangelogEmbed(webhook, { ...entry, update_number: await publishedChangelogNumber(admin, entry) })
       } catch (error) {
         await admin.from('changelog_entries').update({ discord_webhook_claimed_at: null }).eq('id', entry.id).eq('discord_webhook_claimed_at', claim)
         return json({ ok: false, sent, error: error instanceof Error ? error.message : 'Discord delivery failed' }, 502)
