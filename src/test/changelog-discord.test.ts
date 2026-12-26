@@ -11,8 +11,8 @@ describe('changelog Discord embeds', () => {
       const payload = changelogEmbed({ ...entry, entry_date });
       expect(payload.embeds[0].title).toBe('An update');
       expect(payload.embeds[0].author.name).toBe('✨ New Feature');
-      expect(payload.embeds[0].description).toBe('New feature\n\nSecond paragraph\n\n[Read the full update](https://warden.rip/changelog)');
-      expect(payload.embeds[0].url).toBe('https://warden.rip/changelog');
+      expect(payload.embeds[0].description).toBe('New feature\n\nSecond paragraph\n\n[Read the full update](https://warden.rip/changelog/entry)');
+      expect(payload.embeds[0].url).toBe('https://warden.rip/changelog/entry');
       expect(payload.embeds[0].color).toBe(0x0082a2);
       expect(payload.embeds[0].footer.text).toBe('Warden Network Changelog');
       expect(payload.embeds[0].timestamp).toBe(`${entry_date}T00:00:00.000Z`);

@@ -1,3 +1,4 @@
+import { changelogEntryUrl } from '../_shared/changelog-links.ts'
 import { optedOutUserIds } from '../_shared/email-opt-outs.ts'
 import { createClient } from 'npm:@supabase/supabase-js@2.108.2'
 
@@ -7,7 +8,6 @@ const corsHeaders = {
     'authorization, x-client-info, apikey, content-type',
 }
 
-const SITE_BASE = 'https://www.warden.rip'
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -120,20 +120,13 @@ Deno.serve(async (req) => {
 
     if (list.length === 0) return json({ ok: true, sent: 0, message: 'No recipients' })
 
-    const slug = entry.title
-      .toLowerCase()
-      .replace(/[^a-z0-9\s-]/g, '')
-      .trim()
-      .replace(/\s+/g, '-')
-      .replace(/-+/g, '-')
-      .slice(0, 80)
     const templateData = {
       title: entry.title,
       content: entry.content,
       category: entry.category,
       version: entry.version,
       entryDate: entry.entry_date,
-      link: SITE_BASE, // public changelog page was retired
+      link: changelogEntryUrl(entry.id),
       siteName: 'Warden Network',
     }
 

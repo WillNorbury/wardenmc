@@ -10,7 +10,7 @@ import AnimatedCounter from "@/components/site/AnimatedCounter";
 import ServerStatusWidget from "@/components/site/ServerStatusWidget";
 import { supabase } from "@/integrations/supabase/client";
 import { partnerSlug } from "@/lib/partnerSlug";
-import { changelogSlug } from "@/lib/changelog-slug";
+import { changelogEntryPath } from "../../supabase/functions/_shared/changelog-links";
 import { userProfilePath } from "@/lib/userSlug";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -340,7 +340,7 @@ const Index = () => {
                   {entries.map((e) => (
                     <Link
                       key={e.id}
-                      to={`/changelog#${changelogSlug(e.title)}`}
+                      to={changelogEntryPath(e.id)}
                       className="flex items-center gap-3 px-5 py-4 transition-colors hover:bg-primary/5"
                     >
                       <ClipboardList className="h-4 w-4 shrink-0 text-primary" />

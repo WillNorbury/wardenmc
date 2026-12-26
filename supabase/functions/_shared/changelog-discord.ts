@@ -1,3 +1,5 @@
+import { changelogEntryUrl } from './changelog-links.ts';
+
 export type DiscordChangelog = {
   id: string; title: string; content: string; category: string | null;
   version: string | null; entry_date: string | null;
@@ -13,13 +15,14 @@ export function changelogEmbed(entry: DiscordChangelog) {
   };
   const category = entry.category?.trim();
   const categoryLabel = category ? categories[category.toLowerCase()] ?? category : '📋 Update';
-  const fullUpdate = '[Read the full update](https://warden.rip/changelog)';
+  const updateUrl = changelogEntryUrl(entry.id);
+  const fullUpdate = `[Read the full update](${updateUrl})`;
   const summary = plain || 'See the website for this update.';
   return {
     embeds: [{
       author: { name: categoryLabel.slice(0, 256) },
       title: (entry.title || 'Changelog update').slice(0, 256),
-      url: 'https://warden.rip/changelog',
+      url: updateUrl,
       description: `${summary.length > 3900 ? `${summary.slice(0, 3900)}…` : summary}\n\n${fullUpdate}`,
       color: 0x0082a2,
       ...(date && !Number.isNaN(date.getTime()) ? { timestamp: date.toISOString() } : {}),

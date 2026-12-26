@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { changelogEntryPath } from "../../supabase/functions/_shared/changelog-links";
 import { Link, useParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -8,7 +9,6 @@ import { GlassCard, PageHero, Reveal } from "@/components/site/ui-kit";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ScrollText, CalendarDays, Tag, ArrowLeft, ArrowRight } from "lucide-react";
-import { toast } from "sonner";
 
 type Entry = {
   id: string;
@@ -39,32 +39,42 @@ const formatDate = (d: string) =>
 
 const Changelog = () => {
   const { number } = useParams();
-  const [entries, setEntries] = useState<Entry[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    document.title = "Changelog — Warden Network";
-    (async () => {
-      const { data, error } = await supabase
-        .from("changelog_entries")
+  const isEntryId = !!number && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(number);
+  const list = useQuery({ queryKey: ["published-changelog"], queryFn: async () => {
+    const all: Entry[] = [];
+    while (true) {
+      const { data, error } = await supabase.from("changelog_entries")
         .select("id,title,content,category,version,entry_date,image_url")
-        .eq("published", true)
-        .order("entry_date", { ascending: false })
-        .order("created_at", { ascending: false });
-      if (error) toast.error(error.message);
-      else setEntries((data ?? []) as Entry[]);
-      setLoading(false);
-    })();
-  }, []);
+        .eq("published", true).order("entry_date", { ascending: false })
+        .order("created_at", { ascending: false }).order("id", { ascending: false })
+        .range(all.length, all.length + 99);
+      if (error) throw error;
+      if (!data?.length) return all;
+      all.push(...data as Entry[]);
+    }
+  }});
+  const detail = useQuery({ queryKey: ["published-changelog-entry", number], enabled: isEntryId, queryFn: async () => {
+    const { data, error } = await supabase.from("changelog_entries")
+      .select("id,title,content,category,version,entry_date,image_url")
+      .eq("published", true).eq("id", number!).maybeSingle();
+    if (error) throw error;
+    return data as Entry | null;
+  }});
+  const entries = list.data ?? [];
+  const loading = isEntryId ? detail.isPending : list.isPending;
+  const failed = isEntryId ? detail.isError : list.isError;
+  const retry = () => isEntryId ? detail.refetch() : list.refetch();
 
   if (number !== undefined) {
-    const n = Number(number);
-    const valid = Number.isInteger(n) && n >= 1 && n <= entries.length;
-    const e = valid ? entries[entries.length - n] : null;
+    const numeric = Number(number);
+    const valid = /^\d+$/.test(number) && Number.isInteger(numeric) && numeric >= 1 && numeric <= entries.length;
+    const e = isEntryId ? detail.data : valid ? entries[entries.length - numeric] : null;
+    const index = e ? entries.findIndex(entry => entry.id === e.id) : -1;
+    const n = index >= 0 ? entries.length - index : 0;
     return (
       <div className="min-h-screen bg-background flex flex-col">
         <SEO
-          title={e ? `#${n} ${e.title} — Changelog` : "Changelog — Warden Network"}
+          title={e ? `${e.title} — Changelog` : "Changelog — Warden Network"}
           description={e ? e.content.slice(0, 155) : "Warden Network update"}
         />
         
@@ -74,6 +84,8 @@ const Changelog = () => {
           </Button>
           {loading ? (
             <Skeleton className="h-64 rounded-2xl" />
+          ) : failed ? (
+            <div role="alert"><p>Updates couldn’t load.</p><Button onClick={retry}>Try again</Button></div>
           ) : !e ? (
             <GlassCard className="p-12 text-center">
               <p className="text-muted-foreground">Update #{number} doesn't exist.</p>
@@ -90,7 +102,7 @@ const Changelog = () => {
                 </span>
               </div>
               <h1 className="font-display text-3xl md:text-4xl tracking-wide mb-4">
-                <span className="text-muted-foreground font-mono text-xl mr-2">#{n}</span>{e.title}
+                {n > 0 && <span className="text-muted-foreground font-mono text-xl mr-2">#{n}</span>}{e.title}
               </h1>
               {e.image_url && (
                 <img src={e.image_url} alt="" className="mb-4 rounded-xl border border-border/40 w-full object-cover" />
@@ -98,10 +110,10 @@ const Changelog = () => {
               <p className="text-muted-foreground whitespace-pre-line leading-relaxed">{e.content}</p>
               <div className="flex justify-between mt-8 gap-2">
                 {n > 1 ? (
-                  <Button asChild variant="outline"><Link to={`/changelog/${n - 1}`}><ArrowLeft className="h-4 w-4 mr-1" /> #{n - 1}</Link></Button>
+                  <Button asChild variant="outline"><Link to={changelogEntryPath(entries[index + 1].id)}><ArrowLeft className="h-4 w-4 mr-1" /> #{n - 1}</Link></Button>
                 ) : <span />}
-                {n < entries.length && (
-                  <Button asChild variant="outline"><Link to={`/changelog/${n + 1}`}>#{n + 1} <ArrowRight className="h-4 w-4 ml-1" /></Link></Button>
+                {n > 0 && n < entries.length && (
+                  <Button asChild variant="outline"><Link to={changelogEntryPath(entries[index - 1].id)}>#{n + 1} <ArrowRight className="h-4 w-4 ml-1" /></Link></Button>
                 )}
               </div>
             </GlassCard>
@@ -144,6 +156,8 @@ const Changelog = () => {
                 <Skeleton key={i} className="h-36 rounded-2xl" />
               ))}
             </div>
+          ) : failed ? (
+            <div role="alert"><p>Updates couldn’t load.</p><Button onClick={retry}>Try again</Button></div>
           ) : entries.length === 0 ? (
             <GlassCard className="p-12 text-center">
               <p className="text-muted-foreground">No updates published yet — check back soon.</p>
@@ -171,7 +185,7 @@ const Changelog = () => {
                         </span>
                       </div>
                       <h2 className="font-display text-2xl tracking-wide mb-2">
-                        <Link to={`/changelog/${entries.length - i}`} className="hover:text-primary transition-colors">
+                        <Link to={changelogEntryPath(e.id)} className="hover:text-primary transition-colors">
                           <span className="text-muted-foreground font-mono text-base mr-2">#{entries.length - i}</span>
                           {e.title}
                         </Link>
@@ -187,7 +201,7 @@ const Changelog = () => {
                         {e.content}
                       </p>
                       <Button asChild variant="link" className="px-0 mt-2">
-                        <Link to={`/changelog/${entries.length - i}`}>Read full update <ArrowRight className="h-4 w-4 ml-1" /></Link>
+                        <Link to={changelogEntryPath(e.id)}>Read full update <ArrowRight className="h-4 w-4 ml-1" /></Link>
                       </Button>
                     </GlassCard>
                   </div>
