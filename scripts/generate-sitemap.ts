@@ -3,6 +3,7 @@
 import { writeFileSync } from "fs"
 import { resolve } from "path"
 import { customApplicationPathError } from "../src/lib/application-paths"
+import { dupeHSlugError } from "../src/lib/dupeh-pages"
 
 const BASE_URL = "https://warden.rip"
 
@@ -42,6 +43,8 @@ export const entries: SitemapEntry[] = [
   { path: "/ban-appeals", changefreq: "monthly", priority: "0.6" },
   { path: "/skywarssmp/apply", changefreq: "monthly", priority: "0.6" },
   { path: "/dupeh/apply", changefreq: "monthly", priority: "0.6" },
+  { path: "/dupeh", changefreq: "weekly", priority: "0.6" },
+  { path: "/dupeh/support", changefreq: "monthly", priority: "0.6" },
   { path: "/changelog", changefreq: "weekly", priority: "0.6" },
 ]
 
@@ -78,6 +81,17 @@ if (backend && key) {
   const types = await response.json() as { custom_path: string }[];
   for (const type of types) if (!customApplicationPathError(type.custom_path))
     entries.push({ path: type.custom_path, changefreq: "monthly", priority: "0.6" });
+  let offset = 0;
+  while (true) {
+    const pagesResponse = await fetch(`${backend}/rest/v1/site_pages?select=slug,updated_at&published=eq.true&slug=like.dupeh/%&order=slug&limit=100&offset=${offset}`, {
+      headers: { apikey: key, Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(30000),
+    });
+    if (!pagesResponse.ok) throw new Error(`Could not load DupeH pages (${pagesResponse.status})`);
+    const pages = await pagesResponse.json() as { slug: string; updated_at: string }[];
+    if (!pages.length) break;
+    for (const page of pages) if (!dupeHSlugError(page.slug)) entries.push({ path: `/${page.slug}`, lastmod: page.updated_at, changefreq: "monthly", priority: "0.5" });
+    offset += pages.length;
+  }
 }
 writeFileSync(resolve("public/sitemap.xml"), generateSitemap(entries))
 console.log(`sitemap.xml written (${entries.length} entries)`)

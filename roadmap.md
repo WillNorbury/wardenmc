@@ -188,3 +188,6 @@
 - [ ] Announce changelog 9720665e-8be9-4c39-900b-971e9ad70ac3 (DupeH applications) on Discord and by email — needs a staff session; use Admin → Changelog.
 
 - Changelog "Account and email security tightened" is saved; its Discord and email announcements need a signed-in staff account (Admin → Changelog). Signed-in password change with the new current-password field is unchecked in a real session.
+
+- [x] Add /dupeh/support and DupeH Pages in Admin for /dupeh and subpages; 55 tests pass (including draft creation, publication and denied saves), desktop/phone routes checked, build OK. Admin saving tested with simulated responses, not a signed-in live Admin session.
+- [ ] Send DupeH pages changelog 6915d77d-afc7-4af6-a7ab-009f90ef76d2 to Discord and subscribers — both returned 401; requires a signed-in staff session in Admin → Changelog.

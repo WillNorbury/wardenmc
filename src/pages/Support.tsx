@@ -18,12 +18,13 @@ import { SupportCategories, SupportCentreHeader, SupportFaqs } from "@/component
 
 const date = (value: string) => new Date(value).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
 
-export default function Support() {
+export default function Support({ network }: { network?: "DupeH" } = {}) {
+  const supportPath = network ? "/dupeh/support" : "/support";
   const { user, loading: authLoading } = useAuth();
   const [params, setParams] = useSearchParams();
   const selectedId = params.get("ticket");
   const cache = useQueryClient();
-  const [subject, setSubject] = useState("");
+  const [subject, setSubject] = useState(network ? "DupeH: " : "");
   const [category, setCategory] = useState<string>(supportCategories[0]);
   const [body, setBody] = useState("");
   const [reply, setReply] = useState("");
@@ -65,7 +66,7 @@ export default function Support() {
         throw new Error(message);
       }
       await cache.invalidateQueries({ queryKey: ["support-tickets", user.id] });
-      setParams({ ticket: data.id }); setSubject(""); setBody("");
+      setParams({ ticket: data.id }); setSubject(network ? "DupeH: " : ""); setBody("");
       toast.success("Question sent to the support team.");
     } catch (error) { setFormError(error instanceof Error ? error.message : "Please try again."); }
     finally { setBusy(false); }
@@ -87,13 +88,14 @@ export default function Support() {
   };
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <SEO title="Player Support Centre — WardenMC" description="Get help, appeal a punishment, report bugs or players, and follow private replies from the WardenMC support team." path="/support" />
-      <main className="flex-1 pt-10 sm:pt-10">
-        <SupportCentreHeader onCreate={() => { setParams({}); document.getElementById("support-desk")?.scrollIntoView({ block: "start" }); }} />
-        <SupportCategories onChoose={(option) => { setCategory(option.topic); setSubject(option.subject); setFormError(""); setParams({}); document.getElementById("support-desk")?.scrollIntoView({ block: "start" }); }} />
+      <SEO title={`${network ? "DupeH" : "Player"} Support Centre — WardenMC`} description="Get help, appeal a punishment, report bugs or players, and follow private replies from the WardenMC support team." path={supportPath} />
+      <main className={network ? "flex-1 pt-20 md:pt-10" : "flex-1 pt-10 sm:pt-10"}>
+        {network && <div className="container max-w-6xl mb-4"><Button asChild variant="outline"><Link to="/dupeh">Back to DupeH</Link></Button></div>}
+        <SupportCentreHeader network={network} onCreate={() => { setParams({}); document.getElementById("support-desk")?.scrollIntoView({ block: "start" }); }} />
+        <SupportCategories onChoose={(option) => { setCategory(option.topic); setSubject(`${network ? "DupeH: " : ""}${option.subject}`); setFormError(""); setParams({}); document.getElementById("support-desk")?.scrollIntoView({ block: "start" }); }} />
         <section id="support-desk" className="container max-w-6xl pt-4 pb-14 scroll-mt-28">
           {authLoading ? <Loader2 className="h-6 w-6 animate-spin" aria-label="Loading account" /> : !user ? (
-            <div className="border-y border-border py-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6"><div><h2 className="font-display text-3xl tracking-normal">YOUR SUPPORT DESK</h2><p className="text-muted-foreground mt-2">Sign in to create a ticket and follow your private conversations.</p></div><Button asChild><Link to="/auth?redirect=/support">Sign in to create a ticket</Link></Button></div>
+            <div className="border-y border-border py-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6"><div><h2 className="font-display text-3xl tracking-normal">YOUR SUPPORT DESK</h2><p className="text-muted-foreground mt-2">Sign in to create a ticket and follow your private conversations.</p></div><Button asChild><Link to={`/auth?redirect=${supportPath}`}>Sign in to create a ticket</Link></Button></div>
           ) : (
             <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(220px,0.65fr)]">
               <div className="min-w-0">

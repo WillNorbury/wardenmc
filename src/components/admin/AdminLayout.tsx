@@ -101,6 +101,7 @@ export type AdminSection =
   | "skripts"
   | "game-modes"
   | "skywarssmp"
+  | "dupeh"
   | "mod-skripts"
   | "mod-servers"
   | "mod-mods"
@@ -116,7 +117,7 @@ export const ADMIN_SECTIONS: AdminSection[] = [
   "bot-config", "punishments", "console", "mc-chats", "mysql", "database", "servers-status", "store", "orders",
   "signup-funnel",
   "partners", "memberships", "account-removals", "tab-animations", "server-panel", "skripts", "game-modes", "skywarssmp",
-  "mod-skripts", "mod-servers", "mod-mods", "mod-reviews",
+  "mod-skripts", "mod-servers", "mod-mods", "mod-reviews", "dupeh",
 ];
 
 // Friendly/legacy ?tab= values mapped onto their real section id.
@@ -188,6 +189,7 @@ export const SECTION_PERMISSIONS: Partial<Record<AdminSection, string>> = {
   news: "news.view",
   content: "content.edit",
   skywarssmp: "content.edit",
+  dupeh: "content.edit",
   status: "status.view",
   logs: "admin.logs.view",
   tickets: "tickets.view_all",
@@ -224,6 +226,7 @@ const items: NavItem[] = [
   { kind: "link", id: "rules", icon: Gavel, label: "Rules" },
   { kind: "link", id: "game-modes", icon: Sparkles, label: "Game Modes" },
   { kind: "link", id: "skywarssmp", icon: Server, label: "SkywarsSMP" },
+  { kind: "link", id: "dupeh", icon: Server, label: "DupeH Pages" },
 
 
   { kind: "link", id: "faqs", icon: HelpCircle, label: "FAQs" },

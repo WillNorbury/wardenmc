@@ -67,6 +67,7 @@ import { ContactAdminSection } from "@/components/admin/ContactAdminSection";
 import { EmailTestSection } from "@/components/admin/EmailTestSection";
 import { ApplyTypesAdminSection } from "@/components/admin/ApplyTypesAdminSection";
 import { SkywarsSMPAdminSection } from "@/components/admin/SkywarsSMPAdminSection";
+import DupeHAdminSection from "@/components/admin/DupeHAdminSection";
 
 import { StatCard } from "@/components/admin/StatCard";
 import { CustomRolesManager, type CustomRole } from "@/components/admin/CustomRolesManager";
@@ -137,6 +138,7 @@ type News = {
 };
 
 const sectionMeta: Record<AdminSection, { title: string; description: string }> = {
+  dupeh: { title: "DupeH Pages", description: "Create and publish the DupeH main page and subpages." },
   dashboard: {
     title: "Warden Network Dashboard",
     description: "Live control center for Warden Network operations and activity.",
@@ -407,6 +409,7 @@ const Admin = () => {
           {section === "skripts" && <AdminSkriptsSection />}
           {section === "game-modes" && <GameModesAdminSection />}
           {section === "skywarssmp" && <SkywarsSMPAdminSection />}
+          {section === "dupeh" && <DupeHAdminSection />}
           {section === "mod-skripts" && <SkriptsModerationSection />}
           {section === "mod-servers" && <ServersModerationSection />}
           {section === "mod-mods" && <ModsModerationSection />}

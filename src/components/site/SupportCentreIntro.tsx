@@ -13,12 +13,12 @@ export const supportOptions = [
   { title: "Player report", topic: "Server help", subject: "Player report: ", icon: ShieldAlert, description: "Report cheating, scams or a breach of the rules." },
 ] as const;
 
-export function SupportCentreHeader({ onCreate }: { onCreate: () => void }) {
+export function SupportCentreHeader({ onCreate, network }: { onCreate: () => void; network?: "DupeH" }) {
   return <header className="relative overflow-hidden border-b border-border">
     <img src={guardian} alt="" className="absolute right-4 top-8 h-64 w-64 object-contain opacity-10 pointer-events-none md:right-16 md:h-80 md:w-80" />
     <div className="container max-w-6xl relative py-12 md:py-16">
       <div className="flex items-center gap-2 text-primary text-sm font-semibold"><ShieldCheck className="h-4 w-4" /> WARDENMC · SUPPORT CENTRE</div>
-      <h1 className="font-display text-5xl sm:text-6xl md:text-7xl mt-4 leading-none tracking-normal">PLAYER SUPPORT<br /><span className="text-primary">CENTRE</span></h1>
+      <h1 className="font-display text-5xl sm:text-6xl md:text-7xl mt-4 leading-none tracking-normal">{network ? "DUPEH" : "PLAYER"} SUPPORT<br /><span className="text-primary">CENTRE</span></h1>
       <p className="text-muted-foreground mt-5 max-w-lg text-lg">A place to get help, report a problem and talk privately with the WardenMC team.</p>
       <div className="flex flex-wrap gap-3 mt-7"><Button onClick={onCreate}><Headset className="h-4 w-4 mr-2" /> Create ticket</Button><Button asChild variant="outline"><Link to="/status">Network status <ArrowRight className="h-4 w-4 ml-2" /></Link></Button></div>
     </div>
