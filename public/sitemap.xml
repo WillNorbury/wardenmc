@@ -162,4 +162,5 @@
   </url>
   <url><loc>https://warden.rip/clip-share/90588f73-f7e1-431f-8df2-d8646e8cab1d.html</loc></url>
   <url><loc>https://warden.rip/clip-share/0c870500-10d2-42b0-91a6-765a8cd84d46.html</loc></url>
+  <url><loc>https://warden.rip/dupeh/status</loc><changefreq>hourly</changefreq><priority>0.6</priority></url>
 </urlset>

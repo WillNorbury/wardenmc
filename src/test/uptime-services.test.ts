@@ -9,7 +9,7 @@ type Check = { service_key: string; is_up: boolean; latency_ms: number | null; s
 function loadChecker(fetchImpl: () => Promise<Response>) {
   const source =
     readFileSync("supabase/functions/uptime-check/index.ts", "utf8").replace(/^import[^\n]*\n/gm, "") +
-    "\n;globalThis.__checkBot = checkBot; globalThis.__names = SERVICE_NAMES;";
+    "\n;globalThis.__checkBot = checkBot; globalThis.__checkMinecraft = checkMinecraft; globalThis.__names = SERVICE_NAMES;";
 
   const context: Record<string, unknown> = {
     createClient: () => ({}),
@@ -31,7 +31,7 @@ function loadChecker(fetchImpl: () => Promise<Response>) {
   const checkBot = context.__checkBot as ((k: string, t: string) => Promise<Check>) | undefined;
   const names = context.__names as Record<string, string> | undefined;
   if (!checkBot || !names) throw new Error("uptime-check internals were not exposed");
-  return { checkBot, names };
+  return { checkBot, names, checkMinecraft: context.__checkMinecraft as (k: string, host: string) => Promise<Check> };
 }
 
 const statusPage = readFileSync("src/pages/Status.tsx", "utf8");
@@ -57,5 +57,19 @@ describe("WardenBot on the status page", () => {
     const down = await rejected.checkBot("bot", "token");
     expect(down).toMatchObject({ service_key: "bot", is_up: false, status_code: 401 });
     expect(down.error).toContain("401");
+  });
+});
+
+ describe("DupeH monitoring", () => {
+  it("checks the confirmed DupeH address and labels alerts correctly", async () => {
+    const fetcher = vi.fn(async (_url?: string, _options?: unknown) => Response.json({ online: true }));
+    const checker = loadChecker(fetcher);
+    expect(checker.names.dupeh).toBe("DupeH");
+    expect(await checker.checkMinecraft("dupeh", "dupeh.minehut.gg")).toMatchObject({ service_key: "dupeh", is_up: true });
+    expect(fetcher.mock.calls[0][0]).toBe("https://api.mcstatus.io/v2/status/java/dupeh.minehut.gg?query=false");
+  });
+  it("records an offline DupeH response as down", async () => {
+    const checker = loadChecker(async () => Response.json({ online: false }));
+    expect(await checker.checkMinecraft("dupeh", "dupeh.minehut.gg")).toMatchObject({ service_key: "dupeh", is_up: false, error: "offline" });
   });
 });

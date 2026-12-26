@@ -22,6 +22,7 @@ export default function DupeH() {
       <nav aria-label="DupeH pages" className="flex flex-wrap gap-2 mb-10">
         <Button asChild variant={slug === "dupeh" ? "secondary" : "outline"}><Link to="/dupeh">DupeH home</Link></Button>
         <Button asChild variant="outline"><Link to="/dupeh/support">DupeH support</Link></Button>
+        <Button asChild variant="outline"><Link to="/dupeh/status">DupeH status</Link></Button>
         <Button asChild variant="outline"><Link to="/dupeh/apply">Staff applications</Link></Button>
         {pages.data?.filter(row => row.slug !== "dupeh").map(row => <Button key={row.slug} asChild variant={row.slug === slug ? "secondary" : "outline"}><Link to={`/${row.slug}`}>{row.title}</Link></Button>)}
       </nav>

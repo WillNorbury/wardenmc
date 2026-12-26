@@ -1,3 +1,4 @@
+import { DUPEH_SERVICE, withDupeHService } from "@/lib/dupeh-status";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -67,6 +68,7 @@ const RANGES: { label: string; value: Range }[] = [
 ];
 
 const DEFAULT_SERVICES: Service[] = [
+  DUPEH_SERVICE,
   { key: "website", name: "Website", desc: "Main site & dashboard", url: "https://warden.rip" },
   { key: "minecraft", name: "Minecraft Server", desc: "mc.warden.rip", url: "" },
   { key: "api", name: "API & Database", desc: "Backend services", url: "" },
@@ -311,7 +313,7 @@ const Status = () => {
         if (value.title) setPageTitle(value.title);
         if (value.subtitle) setPageSubtitle(value.subtitle);
         if (typeof value.footnote === "string") setPageFootnote(value.footnote);
-        if (Array.isArray(value.services) && value.services.length) setServices(value.services);
+        if (Array.isArray(value.services) && value.services.length) setServices(withDupeHService(value.services));
       });
   }, []);
 

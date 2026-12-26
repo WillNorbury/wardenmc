@@ -10,6 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 const SERVICE_NAMES: Record<string, string> = {
   website: "Website",
   minecraft: "Minecraft Server",
+  dupeh: "DupeH",
   api: "API & Database",
   panel: "Panel",
   discord: "Discord",

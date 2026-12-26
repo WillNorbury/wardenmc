@@ -5,7 +5,7 @@ import { ADMIN_SECTIONS, SECTION_PERMISSIONS, resolveAdminSection } from "@/comp
 describe("DupeH page addresses", () => {
   it("allows the main page", () => expect(dupeHSlugError("dupeh")).toBeNull());
   it("allows DupeH subpages", () => expect(dupeHSlugError("dupeh/server-rules")).toBeNull());
-  it.each(["dupeh/apply", "dupeh/support"])("preserves the existing %s form", slug => expect(dupeHSlugError(slug)).toContain("already have their own pages"));
+  it.each(["dupeh/apply", "dupeh/support", "dupeh/status"])("preserves the existing %s form", slug => expect(dupeHSlugError(slug)).toContain("already have their own pages"));
   it.each(["admin", "dupeh/../admin", "dupeh/rules/other", "dupeh/Rules", "dupeh/", "dupeh/a?x=1"])("rejects invalid address %s", slug => expect(dupeHSlugError(slug)).not.toBeNull());
   it("registers the DupeH Admin area", () => {
     expect(ADMIN_SECTIONS).toContain("dupeh");

@@ -49,6 +49,7 @@ import Apply from "./pages/Apply.tsx";
 import SkywarsSMPApply from "./pages/SkywarsSMPApply.tsx";
 import DupeHApply from "./pages/DupeHApply.tsx";
 import DupeH from "./pages/DupeH";
+import DupeHStatus from "./pages/DupeHStatus";
 import Support from "./pages/Support";
 import Partners from "./pages/Partners.tsx";
 import PartnerDetail from "./pages/PartnerDetail.tsx";
@@ -180,6 +181,7 @@ const Shell = () => {
               <Route path="/skywarssmp" element={<CombinedPage group="network" legacyView="skywarssmp" />} />
               <Route path="/skywarssmp/apply" element={<SkywarsSMPApply />} />
               <Route path="/dupeh/apply" element={<DupeHApply />} />
+              <Route path="/dupeh/status" element={<DupeHStatus />} />
               <Route path="/dupeh/support" element={<Support network="DupeH" />} />
               <Route path="/dupeh" element={<DupeH />} />
               <Route path="/dupeh/:page" element={<DupeH />} />

@@ -1,3 +1,4 @@
+import { withDupeHService } from "@/lib/dupeh-status";
 import { AdminOverviewDashboard } from "@/components/admin/AdminOverviewDashboard";
 import { confirm } from "@/lib/confirm";
 import { changelogSendResult } from "@/lib/changelog-send-result";
@@ -1761,7 +1762,7 @@ const StatusTab = () => {
           subtitle: v.subtitle ?? p.subtitle,
           footnote: v.footnote ?? "",
           website_webhook_url: v.website_webhook_url ?? "",
-          services:
+          services: withDupeHService(
             Array.isArray(v.services) && v.services.length
               ? v.services
               : [
@@ -1781,7 +1782,7 @@ const StatusTab = () => {
                     desc: "Discord bot · warden.rip/bot",
                     url: "https://warden.rip/bot",
                   },
-                ],
+                ]),
         }));
       });
   }, []);

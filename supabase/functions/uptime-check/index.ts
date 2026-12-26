@@ -24,6 +24,7 @@ const SERVICE_NAMES: Record<string, string> = {
   panel: "Panel",
   discord: "Discord",
   bot: "WardenBot",
+  dupeh: "DupeH",
 };
 
 const SERVICE_ENDPOINTS: Record<string, string> = {
@@ -33,6 +34,7 @@ const SERVICE_ENDPOINTS: Record<string, string> = {
   panel: "https://dash.nightly.host",
   discord: "https://discord.gg/V8xYY2DasZ",
   bot: "https://warden.rip/bot",
+  dupeh: "dupeh.minehut.gg",
 };
 
 // WardenBot counts as up while Discord still accepts its credentials — that is
@@ -105,10 +107,10 @@ async function checkHttp(
 }
 
 
-async function checkMinecraft(service_key: string, host: string): Promise<Check> {
+async function checkMinecraft(service_key: string, host: string, signal?: AbortSignal): Promise<Check> {
   const start = Date.now();
   try {
-    const r = await fetch(`https://api.mcstatus.io/v2/status/java/${encodeURIComponent(host)}?query=false`);
+    const r = await fetch(`https://api.mcstatus.io/v2/status/java/${encodeURIComponent(host)}?query=false`, { signal });
     const j = await r.json();
     return {
       service_key,
@@ -369,6 +371,7 @@ Deno.serve(async (req) => {
     // being reissued, producing false-positive incidents.
     checkHttp("website", siteUrl, true, {}, false),
     checkMinecraft("minecraft", mcHost),
+    checkMinecraft("dupeh", SERVICE_ENDPOINTS.dupeh, AbortSignal.timeout(10_000)),
     checkHttp("api", apiHealth, false),
     checkHttp("panel", "https://dash.nightly.host"),
     checkHttp("discord", "https://discord.gg/V8xYY2DasZ"),
