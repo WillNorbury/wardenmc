@@ -330,7 +330,8 @@ Deno.serve(async (req) => {
     .eq("id", 1)
     .maybeSingle();
 
-  const webhookUrls = (alertSettings?.webhook_urls ?? []) as string[];
+  // Addresses saved from Admin may only point at Discord.
+  const webhookUrls = ((alertSettings?.webhook_urls ?? []) as string[]).filter(isDiscordWebhookUrl);
   const envUrls = (Deno.env.get("ALERT_WEBHOOK_URL") || "")
     .split(/[\s,;\n]+/)
     .map((s) => s.trim())

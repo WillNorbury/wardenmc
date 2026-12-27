@@ -379,6 +379,13 @@
       "when": 1798342711658,
       "tag": "0053_limit_watch_comment_reading_to_linked_channels",
       "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1798372366204,
+      "tag": "0054_lock_dates_verified_applications_private_email_history",
+      "breakpoints": true
     }
   ]
 }

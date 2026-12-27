@@ -1,4 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { isDiscordWebhookUrl } from "../_shared/discord-webhook-url.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -54,7 +55,8 @@ Deno.serve(async (req) => {
       .eq("id", 1)
       .maybeSingle();
 
-    const webhookUrls = (alertSettings?.webhook_urls ?? []) as string[];
+    // Addresses saved from Admin may only point at Discord.
+    const webhookUrls = ((alertSettings?.webhook_urls ?? []) as string[]).filter(isDiscordWebhookUrl);
     const envUrls = (Deno.env.get("ALERT_WEBHOOK_URL") || "")
       .split(/[\s,;\n]+/)
       .map((s) => s.trim())

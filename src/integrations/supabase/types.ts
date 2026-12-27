@@ -73,6 +73,7 @@ export type Database = {
           sender_id: string | null
           subject: string
           test_email: string | null
+          test_email_masked: string | null
           total_recipients: number
         }
         ComputedFields: never
@@ -88,6 +89,7 @@ export type Database = {
           sender_id?: string | null
           subject: string
           test_email?: string | null
+          test_email_masked?: never
           total_recipients?: number
         }
         Update: {
@@ -102,6 +104,7 @@ export type Database = {
           sender_id?: string | null
           subject?: string
           test_email?: string | null
+          test_email_masked?: never
           total_recipients?: number
         }
         Relationships: []
@@ -1042,6 +1045,7 @@ export type Database = {
           message_id: string | null
           metadata: Json | null
           recipient_email: string
+          recipient_masked: string | null
           status: string
           template_name: string
         }
@@ -1053,6 +1057,7 @@ export type Database = {
           message_id?: string | null
           metadata?: Json | null
           recipient_email: string
+          recipient_masked?: never
           status: string
           template_name: string
         }
@@ -1063,6 +1068,7 @@ export type Database = {
           message_id?: string | null
           metadata?: Json | null
           recipient_email?: string
+          recipient_masked?: never
           status?: string
           template_name?: string
         }
@@ -2212,6 +2218,7 @@ export type Database = {
           message_id: string | null
           news_id: string
           recipient_email: string
+          recipient_masked: string | null
           status: string
           updated_at: string
         }
@@ -2224,6 +2231,7 @@ export type Database = {
           message_id?: string | null
           news_id: string
           recipient_email: string
+          recipient_masked?: never
           status?: string
           updated_at?: string
         }
@@ -2235,6 +2243,7 @@ export type Database = {
           message_id?: string | null
           news_id?: string
           recipient_email?: string
+          recipient_masked?: never
           status?: string
           updated_at?: string
         }

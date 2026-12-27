@@ -48,7 +48,8 @@ function fixture(ownerAllowed = true, suppressedError = false) {
   const source = readFileSync("supabase/functions/admin-send-broadcast/index.ts", "utf8").replace(/^import[^\n]*\n/gm, "");
   runInNewContext(ts.transpile(source, { target: ts.ScriptTarget.ES2022 }), {
     Deno: { env: { get: () => "test" }, serve: (fn: typeof handler) => { handler = fn; } },
-    createClient: () => client, Request, Response, Set, Date,
+    createClient: () => client, Request, Response, Set, Date, scrubEmails: (text: string) => text,
+    optedOutUserIds: async () => new Set<string>(),
   });
   return { invoke, insert, rpc, run: async (category = "all") => {
     if (!handler) throw new Error("Missing handler");

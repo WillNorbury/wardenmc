@@ -1,5 +1,6 @@
 import { optedOutUserIds } from '../_shared/email-opt-outs.ts'
 import { createClient } from 'npm:@supabase/supabase-js@2.108.2'
+import { scrubEmails } from '../_shared/mask-email.ts'
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -272,10 +273,10 @@ Deno.serve(async (req) => {
             },
           },
         })
-        if (error) errors.push(`${email}: ${await describeInvokeError(error)}`)
+        if (error) errors.push(scrubEmails(`${email}: ${await describeInvokeError(error)}`))
         else queued += 1
       } catch (e) {
-        errors.push(`${email}: ${(e as Error).message}`)
+        errors.push(scrubEmails(`${email}: ${(e as Error).message}`))
       }
     }
 
@@ -283,7 +284,6 @@ Deno.serve(async (req) => {
     try {
       await admin.from('admin_broadcast_logs').insert({
         sender_id: userData.user.id,
-        sender_email: userData.user.email ?? null,
         category: categoryLabel,
         from_address: fromAddress,
         subject,

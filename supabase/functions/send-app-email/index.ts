@@ -4,6 +4,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2'
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { EmailAPIError } from 'npm:@lovable.dev/email-js@0.1.0'
 import { sendTemplateEmail } from '../_shared/transactional-email-templates/send-email.ts'
+import { maskEmail, scrubEmails } from '../_shared/mask-email.ts'
 
 // Sends an app email through Lovable's managed email API.
 // Suppression, retries, rate limits and unsubscribe are handled by Lovable.
@@ -207,14 +208,9 @@ Deno.serve(async (req) => {
     }
   }
 
-  const maskEmail = (email: string) => {
-    const [local, domain] = String(email ?? '').split('@')
-    return local && domain ? `${local.slice(0, 1)}***@${domain}` : ''
-  }
   const loggedEmail = (email: string) => (callerChoseRecipient ? maskEmail(email) : email)
-  // Keep a member's address out of stored and printed error text too.
-  const scrub = (text: string) =>
-    callerChoseRecipient ? text.replace(/[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+/g, '[email]') : text
+  // Staff can read the send log, so its error text never carries a full address.
+  const scrub = scrubEmails
   const log = async (status: string, errorMessage?: string) => {
     const { error } = await supabase.from('email_send_log').insert({
       template_name: templateName,

@@ -3,6 +3,7 @@ import { runInNewContext } from "node:vm";
 import ts from "typescript";
 import { describe, expect, it, vi } from "vitest";
 import { memberAllowsEmail } from "../../supabase/functions/_shared/email-opt-outs";
+import { maskEmail, scrubEmails } from "../../supabase/functions/_shared/mask-email";
 
 class MockEmailAPIError extends Error {}
 
@@ -22,6 +23,8 @@ function loadEdgeFunction(name: string, context: Record<string, unknown>) {
     crypto,
     atob,
     corsHeaders: {},
+    maskEmail,
+    scrubEmails,
     EmailAPIError: MockEmailAPIError,
     console: { log: vi.fn(), error: vi.fn() },
     ...context,

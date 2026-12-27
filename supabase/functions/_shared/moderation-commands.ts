@@ -2,6 +2,7 @@
 import { getDiscordBotToken } from "./discord-token.ts";
 import { DEFAULT_REPLY_TEXTS, pickReplyLine, renderReply, type ReplyTexts } from "./discord-reply-texts.ts";
 import { nickRefusalKey } from "./discord-nick-model.ts";
+import { cleanModText, isServerMember, modDmContent } from "./discord-mod-dm.ts";
 import type { ModerationOutcome } from "./discord-moderation-outcome.ts";
 
 import { MODERATION_COMMANDS } from "./discord-command-catalog.ts";
@@ -60,7 +61,11 @@ export async function handleModeration(body: any, texts: ReplyTexts = { ...DEFAU
   const fail = async (r: Response, what: string) =>
     t("mod_api_fail", { what, status: String(r.status), detail: r.status === 403 ? t("mod_api_fail_403") : (await r.text()).slice(0, 200) });
   const id = (v: unknown) => String(v ?? "").replace(/\D/g, "");
-  const dm = async (userId: string, content: string) => {
+  const inServer = (userId: string) => isServerMember(body.data?.resolved, userId);
+  const dm = async (userId: string, message: string) => {
+    if (!inServer(userId)) return false;
+    const g = await api("GET", `/guilds/${guild}`);
+    const content = modDmContent(g.ok ? (await g.json())?.name : null, message);
     const ch = await api("POST", "/users/@me/channels", { recipient_id: userId });
     if (!ch.ok) return false;
     const { id: cid } = await ch.json();
@@ -148,7 +153,7 @@ export async function handleModeration(body: any, texts: ReplyTexts = { ...DEFAU
     }
     case "ban": {
       const u = id(o.user);
-      await dm(u, t("ban_dm", { reason: why }));
+      await dm(u, t("ban_dm", { reason: cleanModText(why) }));
       const r = await api("PUT", `/guilds/${guild}/bans/${u}`, { delete_message_seconds: Math.min(7, Number(o.delete_days ?? 0)) * 86400 }, why);
       return r.ok ? t("ban", { user: u, reason: why }) : fail(r, "ban that member");
     }
@@ -160,7 +165,7 @@ export async function handleModeration(body: any, texts: ReplyTexts = { ...DEFAU
     }
     case "kick": {
       const u = id(o.user);
-      await dm(u, t("kick_dm", { reason: why }));
+      await dm(u, t("kick_dm", { reason: cleanModText(why) }));
       const r = await api("DELETE", `/guilds/${guild}/members/${u}`, undefined, why);
       return r.ok ? t("kick", { user: u, reason: why }) : fail(r, "kick that member");
     }
@@ -178,7 +183,8 @@ export async function handleModeration(body: any, texts: ReplyTexts = { ...DEFAU
     }
     case "warn": {
       const u = id(o.user);
-      const sent = await dm(u, t("warn_dm", { reason: why }));
+      if (!inServer(u)) return "⛔ That person isn't a member of this server, so no warning was sent.";
+      const sent = await dm(u, t("warn_dm", { reason: cleanModText(why) }));
       outcome.warningIssued = true;
       return t(sent ? "warn" : "warn_no_dm", { user: u, reason: why });
     }

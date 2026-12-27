@@ -1,5 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { isDiscordWebhookUrl } from "../_shared/discord-webhook-url.ts";
 
 interface Payload {
   kind: string;
@@ -96,9 +97,10 @@ Deno.serve(async (req) => {
       .eq("id", 1)
       .maybeSingle();
 
-    const urls = (alertSettings?.webhook_urls ?? []) as string[];
+    // Addresses saved from Admin may only point at Discord.
+    const urls = ((alertSettings?.webhook_urls ?? []) as string[]).filter(isDiscordWebhookUrl);
     const url = urls[0];
-    if (!url || !/^https?:\/\//i.test(url)) {
+    if (!url) {
       return new Response(JSON.stringify({ skipped: true, reason: "no webhook url" }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });

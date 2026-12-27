@@ -23,6 +23,7 @@
 - WebM profile photos become a still PNG frame before upload (photos render as images).
 - Organization membership management policies use `is_org_owner(org_id)` rather than directly reading `organizations`, so ownership checks remain valid when organization table permissions are restricted.
 - Organization directory, profiles and owner settings reuse `organizations` and `organization_members`; canonical links use `/organization/:slug` with `/org/:slug` aliases, so existing project and member links remain valid without parallel storage.
+- Email history is column-granted with masked addresses only (select by name); full addresses stay server-only to protect contacts.
 - Server-side notifiers call `send-app-email` with the project's own key, and that function trusts an exact match of it as well as a `service_role` JWT claim, because newer API keys are not JWTs and the JWT-only check silently rejected every bulk send.
 - `discord-presence-keepalive` is REST-only; never open a gateway session there (per-minute Identify exhausts Discord's limit). Real presence needs one persistent external client.
 - Images the site displays are imported from `src/assets` as real files, not Lovable CDN pointer JSON, because the preview server answers `/__l5e/assets-v1/...` with the app HTML instead of the image.

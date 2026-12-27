@@ -1,5 +1,6 @@
 import { optedOutUserIds } from '../_shared/email-opt-outs.ts'
 import { createClient } from 'npm:@supabase/supabase-js@2.108.2'
+import { maskEmail, scrubEmails } from '../_shared/mask-email.ts'
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -176,12 +177,12 @@ Deno.serve(async (req) => {
           },
         })
         if (error) {
-          errors.push(`${email}: ${error.message}`)
+          errors.push(scrubEmails(`${email}: ${error.message}`))
           await admin.from('news_email_deliveries').insert({
             news_id: entry.id,
             recipient_email: email,
             status: 'failed',
-            error: error.message,
+            error: scrubEmails(error.message),
             message_id: idempotencyKey,
             is_test: !!testEmail,
           })
@@ -196,8 +197,8 @@ Deno.serve(async (req) => {
           })
         }
       } catch (e) {
-        const msg = (e as Error).message
-        errors.push(`${email}: ${msg}`)
+        const msg = scrubEmails((e as Error).message)
+        errors.push(`${maskEmail(email)}: ${msg}`)
         await admin.from('news_email_deliveries').insert({
           news_id: entry.id,
           recipient_email: email,

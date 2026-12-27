@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
+import { isDiscordWebhookUrl } from "../../supabase/functions/_shared/discord-webhook-url";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -4605,9 +4606,9 @@ const AlertsTab = () => {
     const urls = webhookInput
       .split(/\n+/)
       .map((s) => s.trim())
-      .filter((s) => /^https?:\/\//i.test(s));
+      .filter(isDiscordWebhookUrl);
     if (urls.length === 0) {
-      toast.error("No valid webhook URLs configured");
+      toast.error("No Discord webhook links configured");
       return;
     }
     setSendingTest(true);
@@ -4702,7 +4703,12 @@ const AlertsTab = () => {
     const urls = webhookInput
       .split(/\n+/)
       .map((s) => s.trim())
-      .filter((s) => /^https?:\/\//i.test(s));
+      .filter(Boolean);
+    if (!urls.every(isDiscordWebhookUrl)) {
+      setSaving(false);
+      toast.error("Alert webhooks must be Discord webhook links");
+      return;
+    }
     const emails = emailInput
       .split(/\n+/)
       .map((s) => s.trim())
@@ -4737,7 +4743,7 @@ const AlertsTab = () => {
               rows={4}
               placeholder="https://discord.com/api/webhooks/..."
             />
-            <p className="text-xs text-muted-foreground mt-1">Each URL gets the payload in parallel.</p>
+            <p className="text-xs text-muted-foreground mt-1">Discord webhook links only. Each one gets the alert.</p>
           </div>
           <div>
             <Label>Email Recipients (one per line)</Label>

@@ -4,6 +4,8 @@ import { runInNewContext } from "node:vm";
 import ts from "typescript";
 import { describe, expect, it, vi } from "vitest";
 import { downloadResponse } from "../../supabase/functions/_shared/download-response";
+import { isDiscordWebhookUrl } from "../../supabase/functions/_shared/discord-webhook-url";
+import { maskEmail, scrubEmails } from "../../supabase/functions/_shared/mask-email";
 
 function load(name: string, createClient: (...args: unknown[]) => unknown, extras: Record<string, unknown> = {}) {
   let handler: (req: Request) => Promise<Response>;
@@ -11,7 +13,7 @@ function load(name: string, createClient: (...args: unknown[]) => unknown, extra
   runInNewContext(ts.transpile(source, { target: ts.ScriptTarget.ES2022 }), {
     Deno: { env: { get: () => "test-config" }, serve: (fn: typeof handler) => { handler = fn; } },
     createClient, Response, Request, URL, Date, Set, Map, crypto, atob,
-    corsHeaders: {}, downloadResponse, console: { log: vi.fn(), error: vi.fn() },
+    corsHeaders: {}, downloadResponse, isDiscordWebhookUrl, maskEmail, scrubEmails, console: { log: vi.fn(), error: vi.fn() },
     authenticateCronRequest: () => new Response("Unauthorized", { status: 401 }),
     ...extras,
   });

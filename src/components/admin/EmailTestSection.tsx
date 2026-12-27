@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { maskEmail } from "../../../supabase/functions/_shared/mask-email";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -11,7 +12,7 @@ import { Mail, KeyRound, RefreshCw, Loader2 } from "lucide-react";
 type LogRow = {
   message_id: string;
   template_name: string;
-  recipient_email: string;
+  recipient_masked: string;
   status: string;
   error_message: string | null;
   created_at: string;
@@ -37,11 +38,11 @@ export const EmailTestSection = () => {
     setLoadingLog(true);
     let q = supabase
       .from("email_send_log")
-      .select("message_id, template_name, recipient_email, status, error_message, created_at")
+      .select("message_id, template_name, recipient_masked, status, error_message, created_at")
       .in("template_name", TEMPLATES as unknown as string[])
       .order("created_at", { ascending: false })
       .limit(50);
-    if (filterEmail) q = q.eq("recipient_email", filterEmail.toLowerCase());
+    if (filterEmail) q = q.eq("recipient_masked", maskEmail(filterEmail.toLowerCase()));
     const { data, error } = await q;
     if (error) {
       toast({ title: "Failed to load email log", description: error.message, variant: "destructive" });
@@ -158,7 +159,7 @@ export const EmailTestSection = () => {
                       </Badge>
                       <Badge variant={statusVariant(r.status)}>{r.status}</Badge>
                     </div>
-                    <span className="truncate text-muted-foreground">{r.recipient_email}</span>
+                    <span className="truncate text-muted-foreground">{r.recipient_masked}</span>
                     {r.error_message && (
                       <span className="text-destructive text-xs break-all">{r.error_message}</span>
                     )}

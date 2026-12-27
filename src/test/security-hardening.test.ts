@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { isDiscordWebhookUrl } from "../../supabase/functions/_shared/discord-webhook-url";
 import { resolveSiteInvite } from "../../supabase/functions/discord-invite/invites";
+import { scrubEmails } from "../../supabase/functions/_shared/mask-email";
+import { cleanModText, isServerMember, modDmContent } from "../../supabase/functions/_shared/discord-mod-dm";
 
 describe("outage webhook destinations", () => {
   it("accepts a Discord webhook link", () => {
@@ -74,5 +76,49 @@ describe("server-owned records", () => {
   it("masks the address whenever a signed-in person chose the recipient", () => {
     const sendAppEmail = readFileSync("supabase/functions/send-app-email/index.ts", "utf8");
     expect(sendAppEmail).toContain("(callerChoseRecipient ? maskEmail(email) : email)");
+  });
+});
+
+describe("dates, device check and email history", () => {
+  const migration = readFileSync("drizzle/migrations/0054_lock_dates_verified_applications_private_email_history.sql", "utf8");
+  it("sets the posting date on the server for issues, tickets, replies, reports, scripts and reviews", () => {
+    for (const table of ["issues", "support_tickets", "support_ticket_messages", "user_reports", "user_skripts", "reviews"]) {
+      expect(migration).toContain(`CREATE TRIGGER protect_created_at BEFORE INSERT OR UPDATE ON public.${table} `);
+    }
+  });
+  it("requires the device check before anyone reads applications", () => {
+    expect(migration).toMatch(/ON public\.applications\s+AS RESTRICTIVE FOR SELECT TO authenticated\s+USING \(\(SELECT public\.current_device_session_verified\(\)\)\)/);
+  });
+  it("never lets a signed-in person read a full address from email history", () => {
+    for (const grant of migration.match(/GRANT SELECT \([^)]*\)/g) ?? []) {
+      expect(grant).not.toMatch(/\b(recipient_email|sender_email|test_email|metadata)\b/);
+    }
+    for (const table of ["email_send_log", "news_email_deliveries", "admin_broadcast_logs"]) {
+      expect(migration).toContain(`REVOKE SELECT ON public.${table} FROM anon, authenticated;`);
+    }
+  });
+  it("masks addresses in stored error text", () => {
+    expect(scrubEmails("alex@example.com: rejected for <sam@mail.co.uk>")).toBe("a***@example.com: rejected for <s***@mail.co.uk>");
+  });
+  it("only sends saved alerts to Discord", () => {
+    for (const name of ["uptime-check", "maintenance-notify", "website-log-event"]) {
+      expect(readFileSync(`supabase/functions/${name}/index.ts`, "utf8")).toContain(".filter(isDiscordWebhookUrl)");
+    }
+  });
+});
+
+describe("moderator messages sent by the Discord bot", () => {
+  it("only reach members of the moderator's server", () => {
+    expect(isServerMember({ members: { "111": {} } }, "111")).toBe(true);
+    expect(isServerMember({ members: { "111": {} } }, "222")).toBe(false);
+    expect(isServerMember(undefined, "111")).toBe(false);
+  });
+  it("say which server sent them", () => {
+    expect(modDmContent("Block Party", "You received a warning.")).toBe("Sent by the moderators of the Discord server **Block Party**:\nYou received a warning.");
+  });
+  it("remove outside links but keep the network's own", () => {
+    expect(cleanModText("claim at https://evil.example/x or discord.gg/abc")).toBe("claim at [link removed] or [link removed]");
+    expect(cleanModText("https://warden.rip@evil.example")).toBe("[link removed]");
+    expect(cleanModText("appeal at https://appeals.warden.rip")).toBe("appeal at https://appeals.warden.rip");
   });
 });

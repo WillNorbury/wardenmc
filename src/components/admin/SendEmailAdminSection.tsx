@@ -19,14 +19,15 @@ import {
 
 type AuditRow = {
   id: string;
-  sender_email: string | null;
+  sender_id: string | null;
+  sender_name?: string;
   category: string;
   from_address: string | null;
   subject: string;
   total_recipients: number;
   queued_count: number;
   failed_count: number;
-  test_email: string | null;
+  test_email_masked: string | null;
   created_at: string;
 };
 
@@ -68,11 +69,19 @@ export const SendEmailAdminSection = ({ isOwner }: { isOwner: boolean }) => {
     setLoadingLogs(true);
     const { data, error } = await supabase
       .from("admin_broadcast_logs")
-      .select("id,sender_email,category,from_address,subject,total_recipients,queued_count,failed_count,test_email,created_at")
+      .select("id,sender_id,category,from_address,subject,total_recipients,queued_count,failed_count,test_email_masked,created_at")
       .order("created_at", { ascending: false })
       .limit(50);
+    if (!error && data) {
+      // Senders are shown by their profile name, never their email address.
+      const ids = [...new Set(data.map((l) => l.sender_id).filter(Boolean))] as string[];
+      const { data: people } = ids.length
+        ? await supabase.from("profiles").select("id,display_name").in("id", ids)
+        : { data: [] };
+      const names = new Map((people ?? []).map((p) => [p.id, p.display_name]));
+      setLogs(data.map((l) => ({ ...l, sender_name: names.get(l.sender_id ?? "") ?? undefined })) as AuditRow[]);
+    }
     setLoadingLogs(false);
-    if (!error && data) setLogs(data as AuditRow[]);
   }, []);
 
   useEffect(() => { loadLogs(); }, [loadLogs]);
@@ -291,11 +300,11 @@ export const SendEmailAdminSection = ({ isOwner }: { isOwner: boolean }) => {
                     <td className="py-2 pr-3 whitespace-nowrap text-muted-foreground">
                       {new Date(l.created_at).toLocaleString()}
                     </td>
-                    <td className="py-2 pr-3">{l.sender_email ?? "—"}</td>
+                    <td className="py-2 pr-3">{l.sender_name ?? (l.sender_id ? "Staff member" : "—")}</td>
                     <td className="py-2 pr-3"><Badge variant="secondary">{l.category}</Badge></td>
                     <td className="py-2 pr-3 max-w-xs truncate" title={l.subject}>
                       {l.subject}
-                      {l.test_email && <span className="ml-1 text-xs text-muted-foreground">→ {l.test_email}</span>}
+                      {l.test_email_masked && <span className="ml-1 text-xs text-muted-foreground">→ {l.test_email_masked}</span>}
                     </td>
                     <td className="py-2 pr-3 text-right">{l.total_recipients}</td>
                     <td className="py-2 pr-3 text-right text-emerald-600">{l.queued_count}</td>
