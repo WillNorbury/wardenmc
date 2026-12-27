@@ -1,3 +1,10 @@
+# Current announcement policy
+
+Changelog emails are disabled, including all pending email retries below. Pending Discord announcements still require staff sign-in.
+
+- [x] Disable changelog email announcements in Admin and both live sending paths; subscriber, test and direct template requests return no-send results. 18 tests pass; build OK.
+- [ ] Announce Discord-only changelog 58b66d25-013b-4f08-8756-4c630220ca17 on Discord — returned 401; requires staff sign-in.
+
 # Roadmap
 - [x] Add DupeH Home, Support, Status and Applications to the sidebar; desktop and phone link/navigation checks and build pass.
 - [ ] Announce DupeH sidebar changelog 807c63a9-bec7-4727-b29f-1de82214c8c2 — Discord and email returned 401; requires staff sign-in.

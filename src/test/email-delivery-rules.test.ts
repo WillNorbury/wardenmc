@@ -122,6 +122,16 @@ function staffEmailFixture(templateName: string, storedAddress = true) {
 }
 
 describe("staff transactional replies", () => {
+  it("blocks direct changelog template sends without affecting other email templates", async () => {
+    const f = staffEmailFixture("changelog-update");
+    const response = await f.run();
+
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ sent: false, skipped: true, reason: "changelog_email_disabled" });
+    expect(f.sendTemplateEmail).not.toHaveBeenCalled();
+    expect(f.listUsers).not.toHaveBeenCalled();
+  });
+
   it.each(["contact-reply"])("allows %s to reach a guest address", async (templateName) => {
     const f = staffEmailFixture(templateName);
     const response = await f.run();

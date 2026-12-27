@@ -67,6 +67,17 @@ Deno.serve(async (req) => {
     })
   }
 
+  // Block legacy/direct callers as well as the retired changelog notifier.
+  if (templateName === 'changelog-update') {
+    return new Response(JSON.stringify({
+      sent: false,
+      skipped: true,
+      reason: 'changelog_email_disabled',
+    }), {
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    })
+  }
+
   const supabase = createClient(supabaseUrl, supabaseServiceKey)
 
   // ---------------------------------------------------------------------

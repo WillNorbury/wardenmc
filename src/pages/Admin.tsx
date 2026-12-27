@@ -1,7 +1,6 @@
 import { withDupeHService } from "@/lib/dupeh-status";
 import { AdminOverviewDashboard } from "@/components/admin/AdminOverviewDashboard";
 import { confirm } from "@/lib/confirm";
-import { changelogSendResult } from "@/lib/changelog-send-result";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "@/lib/auth";
@@ -3971,52 +3970,6 @@ const ChangelogTab = () => {
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState<typeof emptyChangelog | null>(null);
   const [saving, setSaving] = useState(false);
-  const [testFor, setTestFor] = useState<string | null>(null);
-  const [testEmail, setTestEmail] = useState("");
-  const [testSending, setTestSending] = useState(false);
-  const [broadcastingId, setBroadcastingId] = useState<string | null>(null);
-
-  const sendBroadcast = async (entry: ChangelogRow) => {
-    if (!entry.published) {
-      toast.error("Publish the entry before sending to subscribers");
-      return;
-    }
-    if (
-      !(await confirm({
-        title: "Send changelog email?",
-        description: `This will email "${entry.title}" to every subscribed user on the site. Continue?`,
-        confirmText: "Send",
-      }))
-    )
-      return;
-    setBroadcastingId(entry.id);
-    const { data, error } = await supabase.functions.invoke("notify-changelog", {
-      body: { entryId: entry.id },
-    });
-    setBroadcastingId(null);
-    const result = await changelogSendResult(data, error);
-    toast[result.kind](result.message);
-  };
-
-  const sendTest = async (entryId: string) => {
-    const email = testEmail.trim().toLowerCase();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      toast.error("Enter a valid email address");
-      return;
-    }
-    setTestSending(true);
-    const { data, error } = await supabase.functions.invoke("notify-changelog", {
-      body: { entryId, testEmail: email },
-    });
-    setTestSending(false);
-    const result = await changelogSendResult(data, error);
-    toast[result.kind](result.message);
-    if (result.kind === "success") {
-      setTestFor(null);
-      setTestEmail("");
-    }
-  };
-
   const load = async () => {
     setLoading(true);
     const { data, error } = await supabase
@@ -4067,14 +4020,6 @@ const ChangelogTab = () => {
       });
     }
 
-    // Notify all subscribed users when a new published entry is created
-    if (!editing.id && saved?.id && saved?.published) {
-      supabase.functions.invoke("notify-changelog", { body: { entryId: saved.id } }).then(async ({ data, error: ne }) => {
-        const result = await changelogSendResult(data, ne);
-        toast[result.kind](result.message);
-      });
-    }
-
     setEditing(null);
     load();
   };
@@ -4097,6 +4042,7 @@ const ChangelogTab = () => {
 
   return (
     <div className="space-y-6">
+      <p className="text-sm text-muted-foreground">Email announcements are disabled. Published updates still announce to Discord.</p>
       <div className="flex justify-end">
         <Button onClick={() => setEditing({ ...emptyChangelog })}>
           <Plus className="h-4 w-4 mr-1" /> New entry
@@ -4203,27 +4149,6 @@ const ChangelogTab = () => {
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => {
-                      setTestFor(testFor === e.id ? null : e.id);
-                      setTestEmail("");
-                    }}
-                    title="Send a test notification email"
-                  >
-                    <Mail className="h-4 w-4 mr-1" /> Test
-                  </Button>
-                  <Button
-                    variant="default"
-                    size="sm"
-                    onClick={() => sendBroadcast(e)}
-                    disabled={broadcastingId === e.id || !e.published}
-                    title={e.published ? "Email this entry to all subscribers" : "Publish the entry first"}
-                  >
-                    <Mail className="h-4 w-4 mr-1" />
-                    {broadcastingId === e.id ? "Sending…" : "Send Changelog"}
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="sm"
                     onClick={() =>
                       setEditing({
                         id: e.id,
@@ -4244,40 +4169,7 @@ const ChangelogTab = () => {
                 </div>
               </div>
 
-              {testFor === e.id && (
-                <div className="mt-3 pt-3 border-t border-border flex flex-wrap items-end gap-2">
-                  <div className="flex-1 min-w-[220px]">
-                    <Label className="text-xs">Send test notification to</Label>
-                    <Input
-                      type="email"
-                      autoFocus
-                      placeholder="you@example.com"
-                      value={testEmail}
-                      onChange={(ev) => setTestEmail(ev.target.value)}
-                      onKeyDown={(ev) => {
-                        if (ev.key === "Enter") sendTest(e.id);
-                      }}
-                    />
-                    <p className="text-[11px] text-muted-foreground mt-1">
-                      Sends a one-off "[TEST]" email from updates@warden.rip. Bypasses subscriber list and suppression.
-                      {!e.published && " Works on drafts too."}
-                    </p>
-                  </div>
-                  <Button size="sm" onClick={() => sendTest(e.id)} disabled={testSending}>
-                    {testSending ? "Sending…" : "Send test"}
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    onClick={() => {
-                      setTestFor(null);
-                      setTestEmail("");
-                    }}
-                  >
-                    Cancel
-                  </Button>
-                </div>
-              )}
+
             </Card>
           ))}
         </div>
