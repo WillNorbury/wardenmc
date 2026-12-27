@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Add DupeH Home, Support, Status and Applications to the sidebar; desktop and phone link/navigation checks and build pass.
+- [ ] Announce DupeH sidebar changelog 807c63a9-bec7-4727-b29f-1de82214c8c2 — Discord and email returned 401; requires staff sign-in.
 - [x] Remove Minecraft chat, SkywarsSMP (and its apply form), punishments and ban appeals; link appeals to https://appeals.warden.rip; skywars869's Staff card reads “DupeH Founder”; suggest what else to remove. Desktop/phone checks and build pass; saved records kept. 3 older test failures remain (Gmail-draft and device-verify test fixtures).
 - [ ] Announce removals changelog 4d6fc28f-0f8a-4260-a5b5-66d56b2a42ee — requires staff sign-in.
 - [x] Add profile-linked /watch Twitch player, live/broadcast links, Twitch chat and Warden comments/replies. Desktop/phone navigation, reload, invalid links and public broadcasts checked; 10 tests and typecheck pass; review clean. Temporary member comment/reply saves and cross-broadcast, impersonation and blank-comment denial verified and test rows removed. Twitch iframe playback itself not confirmed in headless browser.

@@ -89,6 +89,17 @@ const communityGroup: NavGroup = {
   ],
 };
 
+const dupeHGroup: NavGroup = {
+  id: "dupeh",
+  label: "DupeH",
+  items: [
+    { to: "/dupeh", label: "DupeH home", icon: Home },
+    { to: "/dupeh/support", label: "DupeH support", icon: Headset },
+    { to: "/dupeh/status", label: "DupeH status", icon: Activity },
+    { to: "/dupeh/apply", label: "DupeH applications", icon: FileText },
+  ],
+};
+
 const discordGroup: NavGroup = {
   id: "discord",
   label: "Discord",
@@ -209,6 +220,7 @@ export function AppSidebar() {
     spectorclientGroup,
     mainGroup,
     browseGroup,
+    dupeHGroup,
     communityGroup,
     discordGroup,
     mediaGroup,
