@@ -51,4 +51,13 @@ describe('clip share previews', () => {
   it('rejects malformed clip ids before fetching storage', async () => {
     const f = playbackFixture(clip); expect((await f.call('invalid')).status).toBe(400); expect(f.fetchVideo).not.toHaveBeenCalled();
   });
+  it('copies the dedicated share address rather than the in-app viewer link', () => {
+    const source = readFileSync('src/pages/Clips.tsx', 'utf8');
+    const copyBody = source.slice(source.indexOf('async function copyLink'), source.indexOf('return <div className="flex min-h-screen flex-col">'));
+    expect(copyBody).toContain('https://warden.rip${sharePath}');
+    expect(copyBody).not.toContain('/clips?clip=');
+  });
+  it('keeps a clip share address resolvable in the app', () => {
+    expect(readFileSync('src/App.tsx', 'utf8')).toContain('path="/clip-share/:clipId"');
+  });
 });

@@ -31,6 +31,7 @@ import BotStatus from "./pages/BotStatus.tsx";
 import Posts from "./pages/Posts.tsx";
 import PostCompose from "./pages/PostCompose.tsx";
 import UserProfile from "./pages/UserProfile.tsx";
+import ClipShare from "./pages/ClipShare.tsx";
 import Plugins from "./pages/Plugins.tsx";
 import PluginCategories from "./pages/PluginCategories.tsx";
 import PluginDevelopers from "./pages/PluginDevelopers.tsx";
@@ -93,6 +94,7 @@ const Shell = () => {
     pathname.startsWith("/admin") ||
     pathname === "/clips" ||
     pathname.startsWith("/clips/") ||
+    pathname.startsWith("/clip-share") ||
     pathname.startsWith("/@");
   return (
     <MaintenanceGate>
@@ -213,6 +215,7 @@ const Shell = () => {
               <Route path="/chat" element={<MinecraftChat />} />
               <Route path="/chat/:slug" element={<MinecraftChat />} />
               <Route path="/clips" element={<Clips />} />
+              <Route path="/clip-share/:clipId" element={<ClipShare />} />
               <Route path="/status" element={<CombinedPage group="information" legacyView="status" />} />
               <Route path="/status/unsubscribe" element={<StatusUnsubscribe />} />
               <Route path="/subscribe" element={<EmailSubscription mode="subscribe" />} />

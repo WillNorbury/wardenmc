@@ -130,12 +130,14 @@ export default function Clips() {
   </article>;
   async function copyLink(clip: Clip) {
     try {
+      // The dedicated share address is what people post; the ?clip= viewer stays
+      // an internal watching state, not a share link.
       const sharePath = `/clip-share/${clip.id}.html`;
       const response = await fetch(sharePath).catch(() => null);
       const html = response?.ok ? await response.text() : "";
       const hasPreview = html.includes(`<meta name="warden-clip-id" content="${clip.id}">`);
-      await navigator.clipboard.writeText(`https://warden.rip${hasPreview ? sharePath : `/clips?clip=${clip.id}`}`);
-      toast.success(hasPreview ? "Clip share link copied" : "Clip link copied — Discord preview available after the next site publish");
+      await navigator.clipboard.writeText(`https://warden.rip${sharePath}`);
+      toast.success(hasPreview ? "Clip share link copied" : "Clip share link copied — Discord preview available after the next site publish");
     } catch { toast.error("Could not copy the link."); }
   }
   return <div className="flex min-h-screen flex-col">
