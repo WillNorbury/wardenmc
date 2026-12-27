@@ -18,14 +18,12 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   ArrowDown,
   ArrowRight,
-  Gavel,
   LifeBuoy,
   MessageSquare,
   Newspaper,
   Search,
   ShoppingBag,
   Swords,
-  Cloud,
   BookOpen,
   ClipboardList,
   Download,
@@ -39,7 +37,6 @@ import {
 import DiscordMark from "@/components/site/DiscordMark";
 
 const EXPLORE = [
-  { to: "/skywarssmp", icon: Cloud, title: "SkywarsSMP", text: "Sky islands survival multiplayer." },
   { to: "/lifesteal", icon: Swords, title: "Lifesteal", text: "Hearts, clans, and PvP." },
 ];
 
@@ -51,7 +48,6 @@ const COMMUNITY = [
   { to: "/posts", icon: MessageCircle, title: "Posts" },
   { to: "/faq", icon: HelpCircle, title: "FAQ" },
   { to: "/support", icon: LifeBuoy, title: "Support" },
-  { to: "/punishments", icon: Gavel, title: "Punishments" },
 ];
 
 type Plugin = { id: string; name: string; slug: string | null; short_id: string; description: string | null };

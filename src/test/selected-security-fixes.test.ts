@@ -57,22 +57,10 @@ describe("selected security fixes", () => {
     expect((await run({ kind: "apply_type", title: "Updated application" })).status).toBe(200);
     expect(from).toHaveBeenCalledWith("alert_settings");
   });
-  it("appeal lookup requires the matched record to belong to the caller", async () => {
-    const appeal = query({ data: null }), send = vi.fn();
-    const run = load("send-app-email", () => ({
-      from: () => appeal.q,
-      auth: { getUser: async () => ({ data: { user: { id: "member", email: "member@example.test" } } }) },
-      rpc: async () => ({ data: false }),
-    }), { sendTemplateEmail: send });
-    expect((await run({ templateName: "ban-appeal-received", templateData: { minecraftUsername: "SomeoneElse" } })).status).toBe(403);
-    expect(appeal.calls.eq).toContainEqual(["user_id", "member"]);
-    expect(send).not.toHaveBeenCalled();
-  });
-  it("anonymous callers cannot look up private appeal addresses", async () => {
+  it.each(["ban-appeal-received", "ban-appeal-admin", "ban-appeal-status"])("no longer lets anonymous callers send the retired %s email", async (templateName) => {
     const from = vi.fn(), send = vi.fn();
     const run = load("send-app-email", () => ({ from, auth: { getUser: async () => ({ data: { user: null } }) } }), { sendTemplateEmail: send });
-    expect((await run({ templateName: "ban-appeal-received" })).status).toBe(403);
-    expect(from).not.toHaveBeenCalled();
+    expect((await run({ templateName })).status).toBe(401);
     expect(send).not.toHaveBeenCalled();
   });
   function pluginFixture(matches: boolean) {

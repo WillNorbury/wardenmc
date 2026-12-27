@@ -5,7 +5,7 @@ import { GAMEMODES, getGamemode } from "@/lib/network-servers";
 
 // Routes that were deliberately deleted from src/App.tsx. Nothing may still
 // navigate or link to them — people would land on the 404 screen.
-const REMOVED_ROUTES = ["/link-account", "/tickets", "/vote", "/news", "/4dupe", "/roxxmc", "/eclipsesmp", "/hall-of-fame", "/creator-hub", "/famous-streamers"];
+const REMOVED_ROUTES = ["/link-account", "/tickets", "/vote", "/news", "/4dupe", "/roxxmc", "/eclipsesmp", "/hall-of-fame", "/creator-hub", "/famous-streamers", "/chat", "/punishments", "/skywarssmp", "/skywarssmp/apply", "/skywarssmp/discord"];
 
 const SEARCH_DIRS = ["src/pages", "src/components", "scripts"];
 
@@ -18,9 +18,9 @@ function filesIn(dir: string): string[] {
 }
 
 describe("removed routes", () => {
-  it("keeps only SkywarsSMP and Lifesteal in the joining directory", () => {
-    expect(GAMEMODES.map((mode) => mode.slug)).toEqual(["skywarssmp", "lifesteal"]);
-    for (const slug of ["4dupe", "roxxmc", "eclipsesmp"]) {
+  it("keeps only Lifesteal in the joining directory", () => {
+    expect(GAMEMODES.map((mode) => mode.slug)).toEqual(["lifesteal"]);
+    for (const slug of ["4dupe", "roxxmc", "eclipsesmp", "skywarssmp"]) {
       expect(getGamemode(slug)).toBeUndefined();
     }
   });

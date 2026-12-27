@@ -1,4 +1,3 @@
-export const SKYWARSSMP_APPLICATION_ALERT_DISCORD_ID = "1384337259108630598";
 
 /** Discord accounts that get a DM for every DupeH application. */
 export const DUPEH_APPLICATION_ALERT_DISCORD_IDS = ["1384337259108630598", "1222382483190845480"];
@@ -12,7 +11,6 @@ export const APPLICATION_ALERT_EMAIL_ACCOUNT_IDS: Record<string, string[]> = {
 };
 
 const EXTRA_DISCORD_IDS: Record<string, string[]> = {
-  skywarssmp: [SKYWARSSMP_APPLICATION_ALERT_DISCORD_ID],
   dupeh: DUPEH_APPLICATION_ALERT_DISCORD_IDS,
 };
 

@@ -484,7 +484,6 @@ const UserProfile = () => {
           <DropdownMenuItem onClick={copyLink}>
             <LinkIcon className="h-4 w-4 mr-2" /> Copy profile link
           </DropdownMenuItem>
-          {profile.mc_username && <DropdownMenuItem onSelect={() => navigate(`/punishments/${encodeURIComponent(profile.mc_username ?? "")}`)}><Flag className="h-4 w-4 mr-2" /> Punishment history</DropdownMenuItem>}
           {isOwn ? (
             <DropdownMenuItem onClick={() => navigate("/profile")}>
               <Pencil className="h-4 w-4 mr-2" /> Account settings
@@ -559,9 +558,6 @@ const UserProfile = () => {
               </div>
 
               <div className="flex flex-wrap gap-2 mt-6">
-                <Button asChild variant="outline">
-                  <Link to={`/punishments/${encodeURIComponent(ign)}`}>View punishment history</Link>
-                </Button>
                 <Button asChild variant="ghost">
                   <Link to="/leaderboard">Back to leaderboard</Link>
                 </Button>
@@ -575,9 +571,6 @@ const UserProfile = () => {
               </p>
               <div className="flex flex-wrap gap-2 justify-center">
                 <Button asChild><Link to="/users">Browse all members</Link></Button>
-                <Button asChild variant="outline">
-                  <Link to={`/punishments/${encodeURIComponent(slug ?? "")}`}>Check punishments</Link>
-                </Button>
               </div>
             </div>
           )}

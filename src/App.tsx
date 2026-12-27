@@ -48,7 +48,6 @@ const LegacyUserRedirect = () => {
 };
 import ApplicationStatus from "./pages/ApplicationStatus.tsx";
 import Apply from "./pages/Apply.tsx";
-import SkywarsSMPApply from "./pages/SkywarsSMPApply.tsx";
 import DupeHApply from "./pages/DupeHApply.tsx";
 import DupeH from "./pages/DupeH";
 import DupeHStatus from "./pages/DupeHStatus";
@@ -57,17 +56,13 @@ import Partners from "./pages/Partners.tsx";
 import PartnerDetail from "./pages/PartnerDetail.tsx";
 import Changelog from "./pages/Changelog.tsx";
 import Search from "./pages/Search.tsx";
-import BanAppeals from "./pages/BanAppeals";
 import Live from "./pages/Live.tsx";
 import Watch from "./pages/Watch";
 import Clips from "./pages/Clips";
-import Punishments from "./pages/Punishments";
 import StatusIncident from "./pages/StatusIncident.tsx";
 import StatusUnsubscribe from "./pages/StatusUnsubscribe.tsx";
 import EmailSubscription from "./pages/EmailSubscription.tsx";
-import MinecraftChat from "./pages/MinecraftChat.tsx";
 import GameModeDetail from "./pages/GameModeDetail.tsx";
-import SkywarsDiscord from "./pages/SkywarsDiscord";
 import ServerDetail from "./pages/ServerDetail.tsx";
 import Organizations from "./pages/Organizations.tsx";
 import Organization from "./pages/Organization.tsx";
@@ -75,6 +70,7 @@ import OrganizationSettings from "./pages/OrganizationSettings.tsx";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/site/AppSidebar";
 import { Menu } from "lucide-react";
+import AppealsRedirect from "@/components/site/AppealsRedirect";
 
 const queryClient = new QueryClient();
 
@@ -185,14 +181,11 @@ const Shell = () => {
               <Route path="/apply/:slug" element={<Apply />} />
               <Route path="/lifesteal" element={<CombinedPage group="network" legacyView="lifesteal" />} />
               <Route path="/connect" element={<CombinedPage group="network" legacyView="connect" />} />
-              <Route path="/skywarssmp" element={<CombinedPage group="network" legacyView="skywarssmp" />} />
-              <Route path="/skywarssmp/apply" element={<SkywarsSMPApply />} />
               <Route path="/dupeh/apply" element={<DupeHApply />} />
               <Route path="/dupeh/status" element={<DupeHStatus />} />
               <Route path="/dupeh/support" element={<Support network="DupeH" />} />
               <Route path="/dupeh" element={<DupeH />} />
               <Route path="/dupeh/:page" element={<DupeH />} />
-              <Route path="/skywarssmp/discord" element={<SkywarsDiscord />} />
               <Route path="/team" element={<Navigate to="/staff#team" replace />} />
               <Route path="/applications" element={<CombinedPage group="staff" legacyView="applications" />} />
               <Route path="/applications/:id" element={<ApplicationStatus />} />
@@ -205,18 +198,14 @@ const Shell = () => {
               <Route path="/search" element={<Search />} />
               <Route path="/discover" element={<Discover />} />
               <Route path="/support" element={<CombinedPage group="information" legacyView="support" />} />
-              <Route path="/ban-appeals" element={<BanAppeals />} />
-              <Route path="/appeal" element={<Navigate to="/ban-appeals" replace />} />
-              <Route path="/punishments" element={<Punishments />} />
-              <Route path="/punishments/:player" element={<Punishments />} />
+              <Route path="/ban-appeals" element={<AppealsRedirect />} />
+              <Route path="/appeal" element={<AppealsRedirect />} />
               <Route path="/cart" element={<CombinedPage group="account" legacyView="cart" />} />
               <Route path="/store" element={<CombinedPage group="account" legacyView="store" />} />
               <Route path="/checkout" element={<CombinedPage group="account" legacyView="checkout" />} />
 
               <Route path="/watch" element={<Watch />} />
               <Route path="/live" element={<Live />} />
-              <Route path="/chat" element={<MinecraftChat />} />
-              <Route path="/chat/:slug" element={<MinecraftChat />} />
               <Route path="/clips" element={<Clips />} />
               <Route path="/clip-share/:clipId" element={<ClipShare />} />
               <Route path="/status" element={<CombinedPage group="information" legacyView="status" />} />

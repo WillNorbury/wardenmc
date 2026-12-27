@@ -74,7 +74,6 @@ export type AdminSection =
   | "alerts"
   | "maintenance"
   | "faqs"
-  | "ban-appeals"
   | "contact"
   | "email-test"
   | "send-email"
@@ -84,9 +83,7 @@ export type AdminSection =
   | "bot-dashboard"
   | "bot-management"
   | "bot-config"
-  | "punishments"
   | "console"
-  | "mc-chats"
   | "mysql"
   | "database"
   | "servers-status"
@@ -100,7 +97,6 @@ export type AdminSection =
   | "server-panel"
   | "skripts"
   | "game-modes"
-  | "skywarssmp"
   | "dupeh"
   | "dupeh-support"
   | "mod-skripts"
@@ -113,11 +109,11 @@ export const ADMIN_SECTIONS: AdminSection[] = [
   "dashboard", "users", "roles", "permissions", "news", "content", "status",
   "logs", "tickets", "plugins", "changelog", "applications", "apply",
   "rules", "alerts", "maintenance", "faqs",
-  "ban-appeals", "contact", "email-test", "send-email", "live-announcement",
+  "contact", "email-test", "send-email", "live-announcement",
   "email-diagnostics", "reports", "bot-dashboard", "bot-management",
-  "bot-config", "punishments", "console", "mc-chats", "mysql", "database", "servers-status", "store", "orders",
+  "bot-config", "console", "mysql", "database", "servers-status", "store", "orders",
   "signup-funnel",
-  "partners", "memberships", "account-removals", "tab-animations", "server-panel", "skripts", "game-modes", "skywarssmp",
+  "partners", "memberships", "account-removals", "tab-animations", "server-panel", "skripts", "game-modes",
   "mod-skripts", "mod-servers", "mod-mods", "mod-reviews", "dupeh", "dupeh-support",
 ];
 
@@ -144,7 +140,6 @@ export const ADMIN_SECTION_ALIASES: Record<string, AdminSection> = {
   user: "users",
   ticket: "tickets",
   application: "applications",
-  appeals: "ban-appeals",
   bot: "bot-dashboard",
   emails: "send-email",
   mods: "mod-mods",
@@ -189,7 +184,6 @@ export const SECTION_PERMISSIONS: Partial<Record<AdminSection, string>> = {
   permissions: "permissions.edit",
   news: "news.view",
   content: "content.edit",
-  skywarssmp: "content.edit",
   dupeh: "content.edit",
   status: "status.view",
   logs: "admin.logs.view",
@@ -227,7 +221,6 @@ const items: NavItem[] = [
   { kind: "link", id: "apply", icon: ClipboardList, label: "Apply (types)" },
   { kind: "link", id: "rules", icon: Gavel, label: "Rules" },
   { kind: "link", id: "game-modes", icon: Sparkles, label: "Game Modes" },
-  { kind: "link", id: "skywarssmp", icon: Server, label: "SkywarsSMP" },
   { kind: "link", id: "dupeh", icon: Server, label: "DupeH Pages" },
   { kind: "link", id: "dupeh-support", icon: Ticket, label: "DupeH Support" },
 
@@ -235,8 +228,6 @@ const items: NavItem[] = [
   { kind: "link", id: "faqs", icon: HelpCircle, label: "FAQs" },
   
   { kind: "link", id: "maintenance", icon: Wrench, label: "Maintenance" },
-  { kind: "link", id: "ban-appeals", icon: Gavel, label: "Ban Appeals" },
-  { kind: "link", id: "punishments", icon: ShieldCheck, label: "Punishments" },
   { kind: "link", id: "account-removals", icon: UserX, label: "Deleted / Banned Accounts" },
   { kind: "link", id: "mysql", icon: Database, label: "LiteBans MySQL" },
   { kind: "link", id: "database", icon: Database, label: "Site database" },
@@ -247,7 +238,6 @@ const items: NavItem[] = [
   { kind: "link", id: "email-diagnostics", icon: ShieldCheck, label: "Email Diagnostics" },
   { kind: "link", id: "reports", icon: Flag, label: "Reports" },
   { kind: "link", id: "console", icon: Code, label: "Console" },
-  { kind: "link", id: "mc-chats", icon: Code, label: "Minecraft Chats" },
   { kind: "section", title: "Moderation Tools", icon: ShieldCheck },
   { kind: "link", id: "mod-skripts", icon: FileText, label: "Community Skripts" },
   { kind: "link", id: "mod-servers", icon: Server, label: "Community Servers" },

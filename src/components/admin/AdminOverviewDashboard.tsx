@@ -29,7 +29,7 @@ export const AdminOverviewDashboard = ({ onNavigate }: { onNavigate: (s: any) =>
       const c = { count: "exact" as const, head: true };
       const [
         members, newMembers, plugins, published, featured, discord, discordFail, status,
-        newestP, latestPl, dLog, modLog, apps, appeals, reports, tickets, contact,
+        newestP, latestPl, dLog, modLog, apps, reports, tickets, contact,
       ] = await Promise.all([
         supabase.from("profiles").select("id", c),
         supabase.from("profiles").select("id", c).gte("created_at", since(7)),
@@ -44,7 +44,6 @@ export const AdminOverviewDashboard = ({ onNavigate }: { onNavigate: (s: any) =>
         supabase.from("discord_bot_action_logs").select("id, action, status, error, request, created_at").order("created_at", { ascending: false }).limit(8),
         supabase.from("discord_bot_action_logs").select("id, action, error, request, created_at").in("action", ["/ban", "/unban", "/kick", "/timeout", "/warn"]).order("created_at", { ascending: false }).limit(8),
         supabase.from("applications").select("id, type, mc_username, created_at").eq("status", "pending").order("created_at").limit(20),
-        supabase.from("ban_appeals").select("id, minecraft_username, created_at").eq("status", "pending").order("created_at").limit(20),
         supabase.from("user_reports").select("id, target_type, target_label, reason, created_at").eq("status", "open").order("created_at").limit(20),
         supabase.from("support_tickets").select("id, subject, created_at").eq("status", "open").order("created_at").limit(20),
         supabase.from("contact_messages").select("id, name, subject, created_at").eq("handled", false).order("created_at").limit(20),
@@ -61,7 +60,6 @@ export const AdminOverviewDashboard = ({ onNavigate }: { onNavigate: (s: any) =>
       setModLog(modLog.data ?? []);
       const q: QueueItem[] = [
         ...(apps.data ?? []).map((a: any) => ({ id: a.id, kind: "Application", tab: "applications", title: a.mc_username || "Unknown", sub: String(a.type), created_at: a.created_at })),
-        ...(appeals.data ?? []).map((a: any) => ({ id: a.id, kind: "Ban appeal", tab: "ban-appeals", title: a.minecraft_username, sub: "Awaiting review", created_at: a.created_at })),
         ...(reports.data ?? []).map((r: any) => ({ id: r.id, kind: "Report", tab: "reports", title: r.target_label || r.target_type, sub: r.reason, created_at: r.created_at })),
         ...(tickets.data ?? []).map((t: any) => ({ id: t.id, kind: "Ticket", tab: "tickets", title: t.subject, sub: "Open ticket", created_at: t.created_at })),
         ...(contact.data ?? []).map((m: any) => ({ id: m.id, kind: "Contact", tab: "contact", title: m.subject || "Message", sub: m.name, created_at: m.created_at })),

@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import skywarsLogo from "@/assets/skywarssmp-logo.png";
 import wardenmcLogo from "@/assets/warden-network-icon.png";
 type Member = { icon: string; name: string; role: string; bio: string; facts: string[]; askFor?: string };
 const TEAM: Member[] = [
@@ -12,12 +11,11 @@ const TEAM: Member[] = [
     askFor: "Ask Will about partnerships and anything technical.",
   },
   {
-    icon: skywarsLogo,
+    icon: wardenmcLogo,
     name: "skywars869",
-    role: "SkywarsSMP Founder",
-    bio: "skywars869 runs SkywarsSMP, reviews staff applications for it and keeps the server fair and fun.",
-    facts: ["Reviews SkywarsSMP applications", "Moderates SkywarsSMP"],
-    askFor: "Ask skywars869 questions about SkywarsSMP",
+    role: "DupeH Founder",
+    bio: "skywars869 founded DupeH and reviews its applications.",
+    facts: ["Reviews DupeH applications"],
   },
 ];
 

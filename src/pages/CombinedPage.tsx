@@ -7,7 +7,6 @@ import Privacy from "./Privacy";
 import Status from "./Status";
 import Connect from "./Connect";
 import GameModes from "./GameModes";
-import SkywarsSMP from "./SkywarsSMP";
 import Gamemode from "./Gamemode";
 import Servers from "./Servers";
 import Staff from "./Staff";
@@ -26,7 +25,7 @@ export const PAGE_GROUPS = {
   ] },
   network: { title: "Network", path: "/network", views: [
     { id: "connect", label: "Joining information" }, { id: "gamemodes", label: "Game modes" },
-    { id: "skywarssmp", label: "SkywarsSMP" }, { id: "lifesteal", label: "Lifesteal" }, { id: "servers", label: "Server directory" },
+    { id: "lifesteal", label: "Lifesteal" }, { id: "servers", label: "Server directory" },
   ] },
   staff: { title: "Staff & Applications", path: "/staff", views: [
     { id: "staff", label: "Staff" }, { id: "apply", label: "Apply for staff" }, { id: "applications", label: "My applications" },
@@ -55,7 +54,7 @@ export default function CombinedPage({ group, legacyView }: { group: PageGroup; 
   const view = config.views.find(item => item.id === requested)?.id ?? config.views[0].id;
   const content = {
     support: <Support />, faq: <Faq />, rules: <Rules />, terms: <Terms />, privacy: <Privacy />, status: <Status />,
-    connect: <Connect />, gamemodes: <GameModes />, skywarssmp: <SkywarsSMP />, lifesteal: <Gamemode slug="lifesteal" />, servers: <Servers />,
+    connect: <Connect />, gamemodes: <GameModes />, lifesteal: <Gamemode slug="lifesteal" />, servers: <Servers />,
     staff: <Staff />, apply: <Apply />, applications: <ApplicationStatus />,
     dashboard: <Dashboard />, profile: <Profile />, store: <Store />, cart: <Cart />, checkout: <Checkout />,
   }[view];

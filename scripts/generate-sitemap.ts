@@ -26,7 +26,6 @@ export const entries: SitemapEntry[] = [
   { path: "/plugins/developers", changefreq: "weekly", priority: "0.7" },
   { path: "/organizations", changefreq: "weekly", priority: "0.7" },
   { path: "/posts", changefreq: "daily", priority: "0.7" },
-  { path: "/chat", changefreq: "daily", priority: "0.6" },
   { path: "/subscribe", changefreq: "yearly", priority: "0.3" },
   { path: "/unsubscribe", changefreq: "yearly", priority: "0.3" },
   { path: "/partners", changefreq: "weekly", priority: "0.7" },
@@ -40,9 +39,6 @@ export const entries: SitemapEntry[] = [
   // /watch requires a channel/video query; profile shelves provide those links.
   { path: "/live", changefreq: "hourly", priority: "0.6" },
   { path: "/clips", changefreq: "daily", priority: "0.6" },
-  { path: "/punishments", changefreq: "daily", priority: "0.5" },
-  { path: "/ban-appeals", changefreq: "monthly", priority: "0.6" },
-  { path: "/skywarssmp/apply", changefreq: "monthly", priority: "0.6" },
   { path: "/dupeh/apply", changefreq: "monthly", priority: "0.6" },
   { path: "/dupeh", changefreq: "weekly", priority: "0.6" },
   { path: "/dupeh/status", changefreq: "hourly", priority: "0.6" },

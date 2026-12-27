@@ -91,7 +91,6 @@ Routes live in `src/App.tsx`; the sidebar grouping lives in `src/components/site
 | Support       | `/support`                         | Player Support Centre: category cards, ticket form, replies, My Tickets, published FAQs |
 | FAQ           | `/faq`                             | FAQ entries with voting                                             |
 | Rules         | `/rules`                           | Five-section community code of conduct                              |
-| Punishments   | `/punishments`, `/punishments/:player` | Public ban/mute/warning/kick lookup by username or UUID, with an appeal link to `/support` |
 | Status        | `/status`                          | WardenMC status: WardenBot, Minecraft servers/players, incidents    |
 | Incident      | `/status/:number`                  | Individual incident detail                                          |
 | Unsubscribe   | `/status/unsubscribe`              | Status-alert unsubscribe                                            |
@@ -138,7 +137,7 @@ Role-gated; staff see an **Admin** button in the navbar. `/admin/*` redirects un
 | Content      | News, Site Content, Site Pages, Site database, FAQs, Rules, Events, Features, Game Modes, Seasons, Changelog |
 | Store        | Store, Order Inbox, Membership Tiers, Player Tiers, Vote Links, Partners, Tab Animations              |
 | Infrastructure | Server Status, Servers (Public Status), Alert Settings, Maintenance, Server Panel, Console          |
-| Moderation   | Support Tickets, Ban Appeals, Punishments, Reports, Applications, Apply (types)                        |
+| Moderation   | Support Tickets, Reports, Applications, Apply (types)                        |
 | Data tools   | LiteBans MySQL (owner-only writes), Site database                                                     |
 | Email        | Email Test, Send Email, Live Email Draft, Email Diagnostics, Contact                                   |
 | Discord bot  | Bot Dashboard, Management, Commands & Templates                                                       |
@@ -204,7 +203,7 @@ Clip playback requires the storage path to match a listed `community_clips` row 
 | Admin | `admin-create-user`, `admin-delete-user`, `admin-update-user-email`, `admin-send-broadcast`, `admin-test-auth-email`, `litebans-mysql-health`, `litebans-mysql-query`, `mc-console-send` |
 | Auth & email | `auth-email-hook`, `device-verify`, `send-app-email`, `preview-transactional-email`, `handle-email-events`, `handle-email-subscribe`, `unsubscribe-news`, `email-diagnostics` |
 | Discord bot | `discord-interactions` (slash commands), `discord-register-commands`, `discord-bot-action`, `discord-bot-invite`, `discord-bot-test`, `discord-presence`, `discord-supporter-role`, `discord-sync-user-roles`, `discord-link-start`, `discord-link-callback`, `discord-invite`, `discord-modules-api`, `discord-reply-texts-api`, `bot-status` |
-| Status & uptime | `uptime-check`, `refresh-server-status`, `server-panel-status`, `twitch-status`, `punishments-lookup` |
+| Status & uptime | `uptime-check`, `refresh-server-status`, `server-panel-status`, `twitch-status` |
 | Notifications | `notify-changelog`, `notify-news`, `notify-post`, `notify-new-mod`, `notify-new-report`, `notify-application-discord`, `changelog-discord-post`, `maintenance-notify`, `mcp` |
 | Site tools | `generate-business-bio`, `plugin-file-url`, `skript-file-url`, `submit-support`, `website-log-event`, `website-webhook-test`, `og-image` |
 
@@ -245,7 +244,6 @@ WardenBot is the site's Discord bot, driven entirely by edge functions (no gatew
 - **Plugin directory** — filtering by loader/version/tag, version history, downloads for signed-in and anonymous visitors, developer and category indexes, owner-only plugin settings
 - **Community clips** — upload MP4/WebM/MOV up to 50 MB, built-in player, search, "My clips", shareable links, uploader-only deletion
 - **Live streams** — Twitch player, chat and clip recaps with 24h/7d/30d filters
-- **Punishments** — public lookup by username or UUID across bans, mutes, warnings and kicks, with an appeal path into Support
 - **Player Support Centre** — category cards that prefill supported topics, private tickets and replies, staff inbox in Admin, published FAQs reused rather than duplicated
 - **Organizations** — directory, public profile, owner-only settings and member management
 - **Applications** — apply by type, staff review in Admin, applicant-facing status page with private reviewer notes

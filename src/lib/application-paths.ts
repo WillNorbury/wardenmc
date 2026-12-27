@@ -1,7 +1,6 @@
 /** Custom addresses cannot shadow existing website sections. */
 export const RESERVED_APPLICATION_SECTIONS = [".lovable", "404", "4dupe", "account", "admin", "api", "appeal", "applications", "apply", "assets", "auth", "ban-appeals", "bot", "cart", "changelog", "chat", "checkout", "clip-share", "clips", "community", "connect", "creator-hub", "dashboard", "discord", "discover", "dupeh", "eclipsesmp", "famous-streamers", "faq", "forums", "gamemodes", "hall-of-fame", "information", "lifesteal", "link-account", "live", "members", "network", "news", "org", "organization", "organizations", "partners", "plugin", "plugins", "posts", "privacy", "privacy-policy", "profile", "punishments", "reset-password", "roxxmc", "rules", "search", "server", "servers", "skywarssmp", "src", "staff", "status", "store", "subscribe", "support", "team", "terms", "tickets", "tos", "unsubscribe", "user", "users", "vote", "yapin", "yapper"] as const;
 export const DEFAULT_APPLICATION_PATHS: Record<string, string> = {
-  skywarssmp: "/skywarssmp/apply",
   dupeh: "/dupeh/apply",
 };
 export function applicationPath(type: { slug: string; custom_path?: string | null }) {

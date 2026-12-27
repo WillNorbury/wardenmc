@@ -1,12 +1,11 @@
 # Project architecture
 <!-- LOVABLE:BEGIN -->
-- Ban appeals reuse the existing ban_appeals table and Admin inbox; /appeal redirects to /ban-appeals so existing notifications stay valid.
+- Ban appeals are handled on https://appeals.warden.rip; /ban-appeals and /appeal redirect there so old emails keep working, and saved ban_appeals records are kept.
 <!-- LOVABLE:END -->
 - MaintenanceScreen is presentation only; MaintenanceGate keeps config/bypass checks.
 - Community clip playback uses ClipPlayer with browser video playback and shared design-system controls; gallery previews stay muted and lightweight so watch controls never appear on every thumbnail.
 - The signed-in store reuses store_items and the existing staff-assisted cart checkout; rank prefixes stay on distinct cart lines and are included in order tickets, while currency conversion is display-only and checkout retains the product's base currency.
 - Retired Admin sections must be removed from the section type, registry, navigation and renderer together; old tab links fall back to the dashboard without deleting saved records.
-- Public punishment pages use only the existing GET player lookup; bulk records and mutation actions remain admin-only to preserve current access boundaries.
 - Community clips use a private video bucket; playback links come only from the clip-playback-urls function for listed clips in the uploader folder, and direct storage access stays uploader-only.
 - Mount the custom pointer once at app level through a body portal, with theme-token effects and native fallbacks for touch and text editing, so it cannot block clicks or disappear behind dialogs.
 - Warning execution passes an explicit outcome to the shared log/visibility classifier, because the warning success symbol is also used for usage errors and cannot determine success alone.

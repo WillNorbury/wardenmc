@@ -17,7 +17,6 @@ import { useAuth } from "@/lib/auth";
 import logo from "@/assets/warden-network-icon.png";
 import DiscordMark from "./DiscordMark";
 import spectorLogo from "@/assets/spectorclient-logo.png";
-import skywarsLogo from "@/assets/skywarssmp-logo.png";
 import {
   Home,
   Gamepad2,
@@ -42,9 +41,9 @@ import {
   ShoppingBag,
   ShoppingCart,
   Compass,
-  MessagesSquare,
 } from "lucide-react";
 import AccountControls from "./AccountControls";
+import { APPEALS_URL } from "@/lib/appeals";
 
 type NavItem = { to: string; label: string; icon?: typeof Home; image?: string; external?: boolean };
 type NavGroup = { id: string; label: string; items: NavItem[]; defaultOpen?: boolean };
@@ -105,7 +104,6 @@ const mediaGroup: NavGroup = {
   label: "Streaming",
   items: [
     { to: "/live", label: "Live", icon: Radio },
-    { to: "/chat", label: "Minecraft Chat", icon: MessagesSquare },
     { to: "/clips", label: "Clips", icon: Film },
   ],
 };
@@ -115,18 +113,8 @@ const helpGroup: NavGroup = {
   label: "Help & Info",
   items: [
     { to: "/information", label: "Information & support", icon: Headset },
-    { to: "/ban-appeals", label: "Ban Appeals", icon: Shield },
-    { to: "/punishments", label: "Punishments", icon: Shield },
+    { to: APPEALS_URL, label: "Ban Appeals", icon: Shield },
     { to: "/changelog", label: "Changelog", icon: FileText },
-  ],
-};
-
-const skywarssmpGroup: NavGroup = {
-  id: "skywarssmp",
-  label: "SkywarsSMP",
-  items: [
-    { to: "/network?view=skywarssmp", label: "SkywarsSMP", image: skywarsLogo },
-    { to: "/skywarssmp/apply", label: "Apply", icon: FileText },
   ],
 };
 
@@ -226,7 +214,6 @@ export function AppSidebar() {
     mediaGroup,
     storeGroup,
     helpGroup,
-    skywarssmpGroup,
     ...(user ? [accountGroup] : []),
     ...(isAdmin
       ? [

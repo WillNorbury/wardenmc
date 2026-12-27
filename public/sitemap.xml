@@ -46,11 +46,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://warden.rip/chat</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://warden.rip/subscribe</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
@@ -111,21 +106,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://warden.rip/punishments</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://warden.rip/ban-appeals</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://warden.rip/skywarssmp/apply</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://warden.rip/dupeh/apply</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -165,7 +145,4 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-  <url><loc>https://warden.rip/clip-share/451c55f7-3257-4875-a908-4b80f4e3be7f.html</loc></url>
-  <url><loc>https://warden.rip/clip-share/90588f73-f7e1-431f-8df2-d8646e8cab1d.html</loc></url>
-  <url><loc>https://warden.rip/clip-share/0c870500-10d2-42b0-91a6-765a8cd84d46.html</loc></url>
 </urlset>

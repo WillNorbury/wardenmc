@@ -63,11 +63,9 @@ import {
   resolveAdminSection,
   isUnknownAdminTab,
 } from "@/components/admin/AdminLayout";
-import { BanAppealsAdminSection } from "@/components/admin/BanAppealsAdminSection";
 import { ContactAdminSection } from "@/components/admin/ContactAdminSection";
 import { EmailTestSection } from "@/components/admin/EmailTestSection";
 import { ApplyTypesAdminSection } from "@/components/admin/ApplyTypesAdminSection";
-import { SkywarsSMPAdminSection } from "@/components/admin/SkywarsSMPAdminSection";
 import DupeHAdminSection from "@/components/admin/DupeHAdminSection";
 import { supportTicketPath } from "@/lib/support";
 
@@ -97,9 +95,7 @@ const edgeErrorMessage = async (error: unknown): Promise<string> => {
     return fallback;
   }
 };
-import { PunishmentsAdminSection } from "@/components/admin/PunishmentsAdminSection";
 import { ConsoleAdminSection } from "@/components/admin/ConsoleAdminSection";
-import { MinecraftChatsAdminSection } from "@/components/admin/MinecraftChatsAdminSection";
 import { SendEmailAdminSection } from "@/components/admin/SendEmailAdminSection";
 import { EmailDiagnosticsSection } from "@/components/admin/EmailDiagnosticsSection";
 import { ApplicationStatusEmailEditor } from "@/components/admin/ApplicationStatusEmailEditor";
@@ -171,7 +167,6 @@ const sectionMeta: Record<AdminSection, { title: string; description: string }> 
     title: "Discord Bot — Commands & Templates",
     description: "Configure slash commands, channel routing, and message templates.",
   },
-  "ban-appeals": { title: "Ban Appeals", description: "Review and respond to user ban appeals." },
   contact: { title: "Contact", description: "Manage contact methods and inbox." },
   "email-test": {
     title: "Email Test",
@@ -187,13 +182,7 @@ const sectionMeta: Record<AdminSection, { title: string; description: string }> 
     title: "Email Diagnostics",
     description: "Verify the notify.warden.rip sender domain and From-address allowlist.",
   },
-  punishments: {
-    title: "Punishments",
-    description:
-      "Browse bans, mutes, kicks, and warnings from the network database. Unban or unmute players from the web (silent by default).",
-  },
   console: { title: "Owner Console", description: "Terminal-style admin console. Type `help` for available commands." },
-  "mc-chats": { title: "Minecraft Chats", description: "Link website chats to the Discord channels your game chat bridge uses." },
   mysql: { title: "LiteBans MySQL", description: "Connect and edit the LiteBans database directly. Use with caution." },
   database: {
     title: "Site database",
@@ -231,10 +220,6 @@ const sectionMeta: Record<AdminSection, { title: string; description: string }> 
   "game-modes": {
     title: "Game Modes",
     description: "Manage the game modes shown on /gamemodes and their detail pages.",
-  },
-  skywarssmp: {
-    title: "SkywarsSMP",
-    description: "Edit the server address, queue command and joining steps shown on /skywarssmp.",
   },
 };
 
@@ -375,11 +360,9 @@ const Admin = () => {
           {section === "alerts" && <AlertsTab />}
           {section === "maintenance" && <MaintenanceTab />}
           {section === "faqs" && <AdminFaqsPage />}
-          {section === "ban-appeals" && <BanAppealsAdminSection />}
           {section === "contact" && <ContactAdminSection />}
           {section === "email-test" && <EmailTestSection />}
           {section === "reports" && <ReportsAdminSection />}
-          {section === "punishments" && <PunishmentsAdminSection />}
           {section === "send-email" && <SendEmailAdminSection isOwner={isOwner} />}
           {section === "live-announcement" && <LiveAnnouncementDraftSection />}
           {section === "email-diagnostics" && <EmailDiagnosticsSection />}
@@ -388,7 +371,6 @@ const Admin = () => {
           {section === "bot-management" && (isOwner ? <BotManagementSection /> : denied)}
           {section === "bot-config" && (isOwner ? <DiscordConfigSection /> : denied)}
           {section === "console" && (isOwner ? <ConsoleAdminSection /> : denied)}
-          {section === "mc-chats" && <MinecraftChatsAdminSection />}
           {section === "mysql" && (isOwner ? <MySqlAdminSection /> : denied)}
           {section === "database" && (isOwner ? <DbAdminSection /> : denied)}
           {section === "servers-status" && <ServersStatusAdminSection />}
@@ -412,7 +394,6 @@ const Admin = () => {
           )}
           {section === "skripts" && <AdminSkriptsSection />}
           {section === "game-modes" && <GameModesAdminSection />}
-          {section === "skywarssmp" && <SkywarsSMPAdminSection />}
           {section === "dupeh" && <DupeHAdminSection />}
           {section === "mod-skripts" && <SkriptsModerationSection />}
           {section === "mod-servers" && <ServersModerationSection />}

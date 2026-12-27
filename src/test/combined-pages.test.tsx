@@ -9,7 +9,6 @@ vi.mock("../pages/Privacy", () => ({ default: () => <div data-testid="content-Pr
 vi.mock("../pages/Status", () => ({ default: () => <div data-testid="content-Status" /> }));
 vi.mock("../pages/Connect", () => ({ default: () => <div data-testid="content-Connect" /> }));
 vi.mock("../pages/GameModes", () => ({ default: () => <div data-testid="content-GameModes" /> }));
-vi.mock("../pages/SkywarsSMP", () => ({ default: () => <div data-testid="content-SkywarsSMP" /> }));
 vi.mock("../pages/Gamemode", () => ({ default: () => <div data-testid="content-Gamemode" /> }));
 vi.mock("../pages/Servers", () => ({ default: () => <div data-testid="content-Servers" /> }));
 vi.mock("../pages/Staff", () => ({ default: () => <div data-testid="content-Staff" /> }));

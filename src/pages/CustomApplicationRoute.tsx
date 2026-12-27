@@ -23,7 +23,7 @@ export default function CustomApplicationRoute({ fallback }: { fallback: React.R
   if (isLoading) return <div className="p-12"><Loader2 aria-label="Loading application" className="mx-auto animate-spin" /></div>;
   if (error) return <p className="p-12 text-center text-destructive">Unable to load this page. Please try again.</p>;
   if (!type) return <>{fallback}</>;
-  if (type.slug === "dupeh" || type.slug === "skywarssmp")
-    return <ServerStaffApply key={pathname} category={type.slug} server={type.slug === "dupeh" ? "DupeH" : "SkywarsSMP"} path={pathname} />;
+  if (type.slug === "dupeh")
+    return <ServerStaffApply key={pathname} category="dupeh" server="DupeH" path={pathname} />;
   return <Apply key={pathname} fixedSlug={type.slug} applicationPath={pathname} />;
 }

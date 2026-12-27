@@ -75,7 +75,7 @@ Deno.serve(async (req) => {
   // Everyone else may only trigger a small set of transactional templates.
   // Client-supplied subject/body/from overrides are ignored for them, and
   // the recipient is derived server-side (account email, fixed staff inbox,
-  // or the contact address on a verified ban appeal row).
+  // or the address on a stored contact message).
   // ---------------------------------------------------------------------
   const SELF_TEMPLATES = new Set([
     'order-confirmation',
@@ -84,21 +84,13 @@ Deno.serve(async (req) => {
   // Templates that always go to the site's own staff inbox — the client
   // never chooses the recipient for these.
   const STAFF_INBOX_TEMPLATES = new Set([
-    'ban-appeal-admin',
     'application-admin',
     'report-admin',
   ])
-  // Staff may reply to the address supplied on a contact message or appeal,
-  // including guests who do not have a site account.
+  // Staff may reply to the address supplied on a contact message, including
+  // guests who do not have a site account.
   const STAFF_EXTERNAL_RECIPIENT_TEMPLATES = new Set([
     'contact-reply',
-    'ban-appeal-status',
-  ])
-  // Ban appeals may be filed without an account, so these two are reachable
-  // by anonymous callers, but only when a matching appeal row exists.
-  const APPEAL_TEMPLATES = new Set([
-    'ban-appeal-received',
-    'ban-appeal-admin',
   ])
   // Free-text broadcasts only go out through the audited broadcast sender,
   // which calls this function with the project's own key.
@@ -138,22 +130,6 @@ Deno.serve(async (req) => {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     })
 
-  // Confirms an appeal matching the supplied details was really filed here.
-  const findRecentAppeal = async (username: unknown, callerId: string) => {
-    if (typeof username !== 'string' || !username.trim()) return null
-    const since = new Date(Date.now() - 15 * 60 * 1000).toISOString()
-    const { data } = await supabase
-      .from('ban_appeals')
-      .select('id, email, minecraft_username, created_at')
-      .eq('minecraft_username', username.trim())
-      .eq('user_id', callerId)
-      .gte('created_at', since)
-      .order('created_at', { ascending: false })
-      .limit(1)
-      .maybeSingle()
-    return data ?? null
-  }
-
   // Any signed-in person choosing the recipient, staff included, leaves only a masked address behind.
   let callerChoseRecipient = false
   if (!isInternalCaller && callerRole !== 'service_role') {
@@ -176,13 +152,7 @@ Deno.serve(async (req) => {
       bodyTextOverride = undefined
       fromOverride = TEMPLATE_FROM[templateName]
 
-      if (APPEAL_TEMPLATES.has(templateName)) {
-        if (!caller) return forbidden()
-        const appeal = await findRecentAppeal(templateData?.minecraftUsername, caller.id)
-        if (!appeal) return forbidden()
-        recipientEmail = templateName === 'ban-appeal-admin' ? '' : (appeal.email ?? '')
-        if (!recipientEmail && templateName === 'ban-appeal-received') return forbidden()
-      } else if (!caller) {
+      if (!caller) {
         return new Response(JSON.stringify({ error: 'unauthorized' }), {
           status: 401,
           headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -198,7 +168,7 @@ Deno.serve(async (req) => {
       }
     } else {
       // Staff sends use the template's own wording and sender. Except for
-      // replies to a supplied contact or appeal address, recipients must be
+      // replies to a supplied contact address, recipients must be
       // confirmed accounts on this site (or the fixed staff inbox).
       subjectOverride = undefined
       bodyHtmlOverride = undefined
@@ -208,8 +178,7 @@ Deno.serve(async (req) => {
       let storedExternal = false
       if (STAFF_EXTERNAL_RECIPIENT_TEMPLATES.has(templateName) && wanted) {
         // Replies may only go to an address someone actually wrote in from.
-        const table = templateName === 'contact-reply' ? 'contact_messages' : 'ban_appeals'
-        const { data: match } = await supabase.from(table).select('id').ilike('email', wanted.replace(/[\\%_]/g, (c) => '\\' + c)).limit(1)
+        const { data: match } = await supabase.from('contact_messages').select('id').ilike('email', wanted.replace(/[\\%_]/g, (c) => '\\' + c)).limit(1)
         storedExternal = (match?.length ?? 0) > 0
       }
       if (!STAFF_INBOX_TEMPLATES.has(templateName) && !storedExternal) {

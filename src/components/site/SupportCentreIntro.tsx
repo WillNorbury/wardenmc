@@ -4,11 +4,12 @@ import { ArrowRight, Bug, Gavel, Headset, ShieldAlert, ShieldCheck } from "lucid
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { supabase } from "@/integrations/supabase/client";
+import { APPEALS_URL } from "@/lib/appeals";
 import guardian from "@/assets/warden-network-icon.png";
 
 export const supportOptions = [
   { title: "Support ticket", topic: "General question", subject: "", icon: Headset, description: "Server, account or plugin trouble? Ask the team." },
-  { title: "Punishment appeal", topic: "Server help", subject: "Punishment appeal: ", icon: Gavel, description: "Request a review of a ban, mute or other punishment." },
+  { title: "Punishment appeal", topic: "Server help", subject: "Punishment appeal: ", icon: Gavel, description: "Request a review of a ban, mute or other punishment.", href: APPEALS_URL },
   { title: "Bug report", topic: "Bug report", subject: "Bug report: ", icon: Bug, description: "Report a glitch, crash or exploit to the team." },
   { title: "Player report", topic: "Server help", subject: "Player report: ", icon: ShieldAlert, description: "Report cheating, scams or a breach of the rules." },
 ] as const;
@@ -28,7 +29,14 @@ export function SupportCentreHeader({ onCreate, network }: { onCreate: () => voi
 export function SupportCategories({ onChoose }: { onChoose: (option: typeof supportOptions[number]) => void }) {
   return <section className="container max-w-6xl py-9 md:py-12">
     <div className="flex items-center justify-between gap-4 mb-6"><h2 className="font-display text-3xl tracking-normal">HOW CAN WE HELP?</h2><Link to="/rules" className="text-sm text-muted-foreground hover:text-primary">Community rules <ArrowRight className="inline h-3 w-3 ml-1" /></Link></div>
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">{supportOptions.map((option) => <Button key={option.title} variant="outline" className="h-auto min-h-52 p-6 rounded-lg bg-card text-card-foreground whitespace-normal items-start justify-start text-left hover:border-primary/60" onClick={() => onChoose(option)}><span className="block w-full"><option.icon className="h-7 w-7 text-primary mb-6" /><span className="flex items-center justify-between gap-2 font-display text-2xl tracking-normal">{option.title}<ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" /></span><span className="block font-normal text-sm text-muted-foreground leading-relaxed mt-2">{option.description}</span></span></Button>)}</div>
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">{supportOptions.map((option) => {
+      const card = <span className="block w-full"><option.icon className="h-7 w-7 text-primary mb-6" /><span className="flex items-center justify-between gap-2 font-display text-2xl tracking-normal">{option.title}<ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" /></span><span className="block font-normal text-sm text-muted-foreground leading-relaxed mt-2">{option.description}</span></span>;
+      const style = "h-auto min-h-52 p-6 rounded-lg bg-card text-card-foreground whitespace-normal items-start justify-start text-left hover:border-primary/60";
+      // Appeals live on their own site; every other card opens a ticket here.
+      return "href" in option
+        ? <Button key={option.title} asChild variant="outline" className={style}><a href={option.href} target="_blank" rel="noopener noreferrer">{card}</a></Button>
+        : <Button key={option.title} variant="outline" className={style} onClick={() => onChoose(option)}>{card}</Button>;
+    })}</div>
   </section>;
 }
 

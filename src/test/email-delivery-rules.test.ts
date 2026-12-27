@@ -122,7 +122,7 @@ function staffEmailFixture(templateName: string, storedAddress = true) {
 }
 
 describe("staff transactional replies", () => {
-  it.each(["contact-reply", "ban-appeal-status"])("allows %s to reach a guest address", async (templateName) => {
+  it.each(["contact-reply"])("allows %s to reach a guest address", async (templateName) => {
     const f = staffEmailFixture(templateName);
     const response = await f.run();
 

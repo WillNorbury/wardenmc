@@ -21,8 +21,7 @@ Warden Network runs on Paper 1.21.x with heart-stealing PvP, custom enchantments
 - [Seasons](/seasons): Season dates, themes, highlights, and winners.
 - [Servers](/servers): Community server directory.
 - [Search](/search): Search news, plugins, players, guides, and pages.
-- [Punishments](/punishments): Public ban, mute, and warning history.
-- [Ban Appeals](/appeals): Appeal a punishment.
+- [Ban Appeals](https://appeals.warden.rip): Appeal a punishment.
 - [Apply](/apply): Staff applications.
 - [Live](/live): Live Twitch stream from the Warden Network team.
 - [Status](/status): Live network status and incident history.

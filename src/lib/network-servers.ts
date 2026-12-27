@@ -29,13 +29,6 @@ const base = (name: string, slug: string) => ({
 /** Network servers. Add an `ip` once known to show the copy-address button. */
 export const GAMEMODES: Gamemode[] = [
   {
-    slug: "skywarssmp", name: "SkywarsSMP", tagline: "Sky islands survival multiplayer.",
-    about: "Survival multiplayer up in the sky.",
-    ...base("SkywarsSMP", "skywarssmp"),
-    ip: "skywarsmp.warden.rip",
-    gameplay: [], howToPlay: [], features: [],
-  },
-  {
     slug: "lifesteal", name: "Lifesteal", tagline: "Hearts, clans, and PvP.",
     about: "Kill a player to steal a heart. Lose all of yours and you're out. Team up in clans and fight for the top.",
     ...base("Lifesteal", "lifesteal"),

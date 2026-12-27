@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { APPEALS_URL } from "@/lib/appeals";
 import LegalPage, { type LegalDoc } from "@/components/site/LegalPage";
 
 const doc: LegalDoc = {
@@ -8,7 +9,7 @@ const doc: LegalDoc = {
   highlight: "Service",
   intro: "The terms for using WardenMC’s website, community features, Minecraft services and store.",
   seoDescription: "WardenMC Terms of Service covering accounts, community conduct, uploads, staff applications, digital purchases and support.",
-  updated: "20 December 2026",
+  updated: "27 December 2026",
   sections: [
     { id: "about", heading: "1. About these terms", body: [
       "WardenMC (also branded Warden Network), ‘we’, ‘us’ and ‘our’, refers to the team operating this website and its community services. ‘You’ means the person using them. These terms cover warden.rip and the WardenMC services linked from it; independent third-party services have their own terms.",
@@ -40,11 +41,11 @@ const doc: LegalDoc = {
     ] },
     { id: "applications", heading: "7. Staff applications and support", body: [
       "Submitting an application does not guarantee a position, payment or access to staff tools. Provide truthful answers and do not include information that is unnecessary for the application. Successful appointments and any separate working arrangements must be confirmed by the team.",
-      "Applications, support requests and appeals may be shared with authorised reviewers, including through email and Discord notifications. They are not intended as public posts. Use the appropriate form and avoid submitting passwords, verification codes or sensitive documents unless the team has explained a necessary, secure way to provide them.",
+      "Applications and support requests may be shared with authorised reviewers, including through email and Discord notifications. They are not intended as public posts. Use the appropriate form and avoid submitting passwords, verification codes or sensitive documents unless the team has explained a necessary, secure way to provide them.",
     ] },
     { id: "moderation", heading: "8. Moderation and access restrictions", body: [
       "We may warn, restrict, suspend or remove accounts or content to enforce the rules, investigate misuse, protect others or comply with law. Where practical and appropriate, we will explain the restriction. We may act immediately where a safety or security risk requires it.",
-      <>If you believe a moderation decision is wrong, use <Link to="/ban-appeals">Ban Appeals</Link> or the <Link to="/support">Support Centre</Link>. A paid rank does not prevent moderation, and moderation does not remove any mandatory rights relating to a purchase.</>,
+      <>If you believe a moderation decision is wrong, use <a href={APPEALS_URL} target="_blank" rel="noopener noreferrer">Ban Appeals</a> or the <Link to="/support">Support Centre</Link>. A paid rank does not prevent moderation, and moderation does not remove any mandatory rights relating to a purchase.</>,
     ] },
     { id: "availability", heading: "9. Availability and changes", body: [
       "Services may be interrupted by maintenance, outages or third-party failures. Features, server worlds and community events may change. We do not promise uninterrupted access, permanent storage or a particular game outcome; keep your own copies of important uploads and files.",

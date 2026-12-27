@@ -8,7 +8,7 @@ const doc: LegalDoc = {
   highlight: "Policy",
   intro: "What WardenMC collects, what is public, why we use information and how to contact us about your privacy.",
   seoDescription: "WardenMC Privacy Policy explaining account data, public content, applications, cookies, visitor analytics and connected services.",
-  updated: "20 December 2026",
+  updated: "27 December 2026",
   sections: [
     { id: "scope", heading: "1. Who this policy covers", body: [
       "This policy describes the WardenMC website and related community features, also branded Warden Network. WardenMC’s operating team is responsible for the information it collects through these features. Independent Minecraft servers, plugin creators and external websites may have their own policies.",
@@ -18,7 +18,7 @@ const doc: LegalDoc = {
     { id: "information", heading: "2. Information you provide", body: [
       "Account information includes your email address, authentication details, account identifier and profile information you choose to add, such as your display name, photo, Minecraft username, bio and linked social accounts. When you use Google sign-in, we receive the account information needed for sign-in and may use your Google name and photo to fill an otherwise empty profile.",
       "Community information includes posts, comments, reviews, follows, reactions, clips, uploaded files, organisation memberships and other content or interactions you create. Public-facing features display the relevant profile and content information to other visitors.",
-      "Private submissions include staff applications, support tickets, appeals, replies and staff-assisted order details. These can include your contact information, answers, evidence and purchase selections. Do not include passwords, banking credentials or unnecessary sensitive information.",
+      "Private submissions include staff applications, support tickets, replies and staff-assisted order details. These can include your contact information, answers, evidence and purchase selections. Do not include passwords, banking credentials or unnecessary sensitive information.",
     ] },
     { id: "technical", heading: "3. Security and service records", body: [
       "We use account and device records to verify sign-ins, recognise trusted devices and protect restricted features. These include a browser device identifier, user-agent information, verification records and session information. Service and moderation records may also contain account identifiers, action details, timestamps and request information needed to investigate errors or misuse.",
@@ -31,8 +31,7 @@ const doc: LegalDoc = {
     ] },
     { id: "public", heading: "5. Public content and private requests", body: [
       "Public profiles, staff listings, posts, reviews, published listings, organisation pages and listed clips can be viewed by visitors and may appear in search engines or shared-link previews. Only publish information you are comfortable sharing publicly. Other people may keep copies even if the original is removed.",
-      "Applications, support conversations, order tickets and appeals are intended for you and authorised staff or reviewers, not the public. Application information is sent in staff email and Discord alerts. DupeH applications are also emailed to the designated WillNorbury and skywars869 accounts and sent by Discord DM to the designated reviewers. Do not assume information submitted to an application remains only on the website.",
-      "Minecraft Chat retrieves messages from configured Discord channels and sends messages you submit to the corresponding channel. Your messages and associated identity can therefore be visible to participants on both services.",
+      "Applications, support conversations and order tickets are intended for you and authorised staff or reviewers, not the public. Ban appeals are submitted on a separate site, appeals.warden.rip. Application information is sent in staff email and Discord alerts. DupeH applications are also emailed to the designated WillNorbury and skywars869 accounts and sent by Discord DM to the designated reviewers. Do not assume information submitted to an application remains only on the website.",
     ] },
     { id: "analytics", heading: "6. Visitor analytics", body: [
       "Our published site uses Lovable’s visitor analytics. It uses no cookies, stores nothing on your device, does not keep IP addresses and does not identify visitors. It records pages visited, where visitors came from, country, browser, operating system and device type, time on page, page loading speed, errors, and clicks on buttons and links.",

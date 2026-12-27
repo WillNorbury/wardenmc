@@ -7,7 +7,6 @@ import { runInNewContext } from "node:vm";
 import ts from "typescript";
 import { describe, expect, it, vi } from "vitest";
 import { verifiedTokenSession } from "../../supabase/functions/_shared/device-session";
-import { punishmentFailure } from "../../supabase/functions/_shared/punishments-failure";
 import { downloadResponse } from "../../supabase/functions/_shared/download-response";
 
 const sessionId = "11111111-1111-4111-8111-111111111111";
@@ -80,15 +79,6 @@ describe("website finding protections", () => {
     approved = false;
     expect((await run({ plugin_id: "plugin" })).status).toBe(403);
     expect(download).toHaveBeenCalledOnce();
-  });
-
-  it("reports database-login failure as unavailable without disclosing credentials", () => {
-    const error = { code: "ER_ACCESS_DENIED_ERROR", message: "Access denied for secret-user" };
-    const publicResult = punishmentFailure(error, true);
-    expect(publicResult.status).toBe(200);
-    expect(publicResult.body).toHaveProperty("unavailable", true);
-    expect(JSON.stringify(publicResult)).not.toContain("secret-user");
-    expect(punishmentFailure(error, false).status).toBe(503);
   });
 
   it("rejects private, mapped, loopback and mixed DNS database destinations", async () => {
