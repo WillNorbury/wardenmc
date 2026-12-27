@@ -148,7 +148,7 @@ export default function Clips() {
       {loading ? <div className="py-16 text-center" role="status"><Loader2 className="mx-auto h-7 w-7 animate-spin text-primary" /><p className="mt-3 text-muted-foreground">Loading clips…</p></div> : error ? <div role="alert" className="py-10"><p className="text-destructive">{error}</p><Button className="mt-4" variant="outline" onClick={() => void load()}>Try again</Button></div> : selected ?
         <div className="grid items-start gap-8 xl:grid-cols-[minmax(0,1fr)_340px] 2xl:grid-cols-[minmax(0,1fr)_380px]">
           <div className="min-w-0">
-            <ClipPlayer key={selected.url} src={selected.url} title={selected.title} />
+            <ClipPlayer key={selected.id} src={selected.url} title={selected.title} autoPlay />
             <h2 className="mt-4 break-words font-sans text-xl font-semibold leading-tight tracking-normal">{selected.title}</h2>
             <div className="my-4 flex flex-wrap items-center justify-between gap-4">
               <div className="flex min-w-0 items-center gap-3">{creatorAvatar(selected)}<div className="min-w-0"><p className="truncate text-sm font-semibold">{creatorLink(selected)}</p><p className="text-xs text-muted-foreground">Community creator</p></div></div>

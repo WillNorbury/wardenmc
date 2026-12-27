@@ -9,7 +9,7 @@ function timestamp(seconds: number) {
   return `${Math.floor(value / 60)}:${String(value % 60).padStart(2, "0")}`;
 }
 
-export default function ClipPlayer({ src, title }: { src: string; title: string }) {
+export default function ClipPlayer({ src, title, autoPlay = false }: { src: string; title: string; autoPlay?: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -21,6 +21,20 @@ export default function ClipPlayer({ src, title }: { src: string; title: string 
   const [muted, setMuted] = useState(false);
   const [rate, setRate] = useState("1");
   const [fullscreen, setFullscreen] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !autoPlay) return;
+    let cancelled = false;
+    // A direct link or mobile browser may disallow sound without a fresh gesture.
+    void video.play().catch(async error => {
+      if (cancelled || error?.name !== "NotAllowedError") return;
+      video.muted = true;
+      setMuted(true);
+      try { await video.play(); } catch { if (!cancelled) setWaiting(false); }
+    });
+    return () => { cancelled = true; };
+  }, [src, autoPlay]);
 
   useEffect(() => {
     const update = () => setFullscreen(document.fullscreenElement === frameRef.current);
@@ -61,7 +75,7 @@ export default function ClipPlayer({ src, title }: { src: string; title: string 
     if (event.key === "ArrowLeft") { event.preventDefault(); seek(time - 10); }
   }} tabIndex={0}>
     <div className="clip-player-screen relative flex aspect-video items-center justify-center bg-video">
-      <video ref={videoRef} src={src} playsInline preload="metadata" aria-label={title} className="h-full w-full object-contain" onClick={() => void togglePlayback()} onDoubleClick={() => void toggleFullscreen()}
+      <video ref={videoRef} src={src} autoPlay={autoPlay} playsInline preload="metadata" aria-label={title} className="h-full w-full object-contain" onClick={() => void togglePlayback()} onDoubleClick={() => void toggleFullscreen()}
         onLoadedMetadata={event => setDuration(Number.isFinite(event.currentTarget.duration) ? event.currentTarget.duration : 0)}
         onDurationChange={event => setDuration(Number.isFinite(event.currentTarget.duration) ? event.currentTarget.duration : 0)}
         onTimeUpdate={event => setTime(event.currentTarget.currentTime)} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)}

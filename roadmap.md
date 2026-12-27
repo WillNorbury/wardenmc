@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Start opened clips automatically through the shared watch player; keep thumbnails paused and muted, retry muted when automatic sound is blocked, and preserve manual controls. All 16 related tests and build pass; real playable clip gallery and related-selection autoplay plus pause/resume verified on desktop and phone.
+- [ ] Announce clip-autoplay changelog d4c4629b-b220-4a39-a800-afde2aae9b3c — email and Discord returned 401; requires staff sign-in.
 - [ ] Render approved silent 60-second New Year website tour (agent sub_nzg3j462); replace homepage video after frame review and desktop/phone playback checks.
 - [x] Replace the homepage Christmas video with the approved silent 15-second Home/Discover/Network/Clips tour and Warden Christmas ending; desktop/phone playback, pause/resume, 16:9 framing and reduced-motion checks pass.
 - [ ] Announce longer-tour changelog c63d0166-c2d1-434f-81eb-c0546d5190c9 — email and Discord returned 401; requires staff sign-in.
