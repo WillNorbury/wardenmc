@@ -65,6 +65,7 @@ import { fetchPosts, toggleLike, type Post } from "@/lib/posts";
 import AvatarFilePicker from "@/components/profile/AvatarFilePicker";
 import { uploadAvatar, uploadBanner } from "@/lib/avatarUpload";
 import { fetchLiveTwitchLogins } from "@/lib/twitch-live";
+import { twitchWatchPath } from "@/lib/twitch-watch";
 import ProfileRecentBroadcasts from "@/components/site/ProfileRecentBroadcasts";
 
 type Profile = {
@@ -634,12 +635,12 @@ const UserProfile = () => {
         <div data-context-user-id={profile.id} className="mt-5 flex items-start gap-4 sm:mt-7 sm:gap-6">
           <div className="relative shrink-0">
             {twitchLive && profile.twitch_login ? (
-              <a href={`https://twitch.tv/${profile.twitch_login}`} target="_blank" rel="noreferrer" aria-label="Watch live on Twitch">
+              <Link to={twitchWatchPath(profile.twitch_login)} aria-label="Watch livestream on website">
                 <Avatar className="h-20 w-20 sm:h-40 sm:w-40 rounded-full bg-card twitch-live-glow">
                   <AvatarImage src={avatar} />
                   <AvatarFallback className="text-3xl">{initials}</AvatarFallback>
                 </Avatar>
-              </a>
+              </Link>
             ) : (
               <Avatar className="h-20 w-20 sm:h-40 sm:w-40 rounded-full bg-card">
                 <AvatarImage src={avatar} />

@@ -1,3 +1,4 @@
+import { MemoryRouter } from "react-router-dom";
 import { cleanup, render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -6,7 +7,7 @@ import { recentPublicBroadcasts } from "../../supabase/functions/twitch-status/b
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 function show(login: string | null) {
-  return render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><ProfileRecentBroadcasts login={login} /></QueryClientProvider>);
+  return render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter><ProfileRecentBroadcasts login={login} /></MemoryRouter></QueryClientProvider>);
 }
 
 describe("recent public broadcasts", () => {
@@ -29,7 +30,7 @@ describe("recent public broadcasts", () => {
     expect(videos![0]).toMatchObject({ url: "https://www.twitch.tv/videos/12", thumbnailUrl: "https://static-cdn.jtvnw.net/thumb-640x360.jpg" });
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => ({ broadcasts: videos }) }));
     show("linked");
-    expect(await screen.findByRole("link", { name: "Watch broadcast: Minecraft stream" })).toHaveAttribute("href", "https://www.twitch.tv/videos/12");
+    expect(await screen.findByRole("link", { name: "Watch broadcast: Minecraft stream" })).toHaveAttribute("href", "/watch?v=12&channel=linked");
   });
 
   it("distinguishes missing saved broadcasts from a failed lookup", async () => {

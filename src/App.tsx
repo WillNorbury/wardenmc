@@ -59,6 +59,7 @@ import Changelog from "./pages/Changelog.tsx";
 import Search from "./pages/Search.tsx";
 import BanAppeals from "./pages/BanAppeals";
 import Live from "./pages/Live.tsx";
+import Watch from "./pages/Watch";
 import Clips from "./pages/Clips";
 import Punishments from "./pages/Punishments";
 import StatusIncident from "./pages/StatusIncident.tsx";
@@ -92,6 +93,7 @@ const Shell = () => {
   // are full-width pages, so the site sidebar is hidden on all three.
   const hideSidebar =
     pathname.startsWith("/admin") ||
+    pathname === "/watch" ||
     pathname === "/clips" ||
     pathname.startsWith("/clips/") ||
     pathname.startsWith("/clip-share") ||
@@ -211,6 +213,7 @@ const Shell = () => {
               <Route path="/store" element={<CombinedPage group="account" legacyView="store" />} />
               <Route path="/checkout" element={<CombinedPage group="account" legacyView="checkout" />} />
 
+              <Route path="/watch" element={<Watch />} />
               <Route path="/live" element={<Live />} />
               <Route path="/chat" element={<MinecraftChat />} />
               <Route path="/chat/:slug" element={<MinecraftChat />} />

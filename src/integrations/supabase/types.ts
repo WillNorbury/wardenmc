@@ -3805,6 +3805,52 @@ export type Database = {
         }
         Relationships: []
       }
+      twitch_watch_comments: {
+        Row: {
+          body: string
+          channel: string
+          created_at: string
+          id: string
+          parent_id: string | null
+          user_id: string
+          video_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          channel: string
+          created_at?: string
+          id?: string
+          parent_id?: string | null
+          user_id: string
+          video_id?: string
+        }
+        Update: {
+          body?: string
+          channel?: string
+          created_at?: string
+          id?: string
+          parent_id?: string | null
+          user_id?: string
+          video_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "twitch_watch_comments_channel_video_id_parent_id_fkey"
+            columns: ["channel", "video_id", "parent_id"]
+            isOneToOne: false
+            referencedRelation: "twitch_watch_comments"
+            referencedColumns: ["channel", "video_id", "id"]
+          },
+          {
+            foreignKeyName: "twitch_watch_comments_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       uptime_checks: {
         Row: {
           checked_at: string

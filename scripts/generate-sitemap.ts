@@ -37,6 +37,7 @@ export const entries: SitemapEntry[] = [
   { path: "/bot/commands", changefreq: "weekly", priority: "0.6" },
   { path: "/forums", changefreq: "weekly", priority: "0.6" },
   { path: "/forums/how-to-apply-for-staff", changefreq: "monthly", priority: "0.6" },
+  // /watch requires a channel/video query; profile shelves provide those links.
   { path: "/live", changefreq: "hourly", priority: "0.6" },
   { path: "/clips", changefreq: "daily", priority: "0.6" },
   { path: "/punishments", changefreq: "daily", priority: "0.5" },
