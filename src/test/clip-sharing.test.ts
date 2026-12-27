@@ -29,7 +29,8 @@ describe('clip share previews', () => {
   it('escapes member content rather than allowing scripts into share HTML', () => {
     const html = renderClipSharePage({ ...clip, title: '"><script>alert(1)</script>', description: '<img onerror="alert(1)">' }, 'https://backend.example.test');
     const doc = new DOMParser().parseFromString(html, 'text/html');
-    expect(doc.querySelector('script')).toBeNull();
+    expect(doc.querySelectorAll('script')).toHaveLength(1);
+    expect(doc.querySelector('script')?.textContent).not.toContain('alert(1)');
     expect(doc.querySelector('h1')?.textContent).toBe('"><script>alert(1)</script>');
     expect(doc.querySelector('img')).toBeNull();
   });
@@ -59,5 +60,20 @@ describe('clip share previews', () => {
   });
   it('keeps a clip share address resolvable in the app', () => {
     expect(readFileSync('src/App.tsx', 'utf8')).toContain('path="/clip-share/:clipId"');
+  });
+  it('leads visitors from the published share page to the clips viewer', () => {
+    const html = renderClipSharePage(clip, 'https://backend.example.test');
+    expect(html).toContain(`location.replace("/clips?clip=${id}");`);
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    expect(doc.querySelector('meta[property="og:title"]')?.getAttribute('content')).toBe(clip.title);
+    expect(doc.querySelector('meta[property="og:video"]')?.getAttribute('content')).toBe(`https://backend.example.test/functions/v1/clip-playback-urls?clip=${id}`);
+  });
+  it('redirects the in-app clip share route to the clips viewer', () => {
+    expect(readFileSync('src/pages/ClipShare.tsx', 'utf8')).toContain('navigate(`/clips?clip=${id}`, { replace: true })');
+  });
+  it('opens a shared clip that is outside the page’s most recent load', () => {
+    const source = readFileSync('src/pages/Clips.tsx', 'utf8');
+    expect(source).toContain('const selected = clips.find(clip => clip.id === requestedId) ?? directClip;');
+    expect(source).toContain('.eq("id", requestedId).maybeSingle()');
   });
 });

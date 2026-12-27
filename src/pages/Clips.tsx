@@ -46,7 +46,40 @@ export default function Clips() {
   const [deleteClip, setDeleteClip] = useState<Clip | null>(null);
   const [formError, setFormError] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
-  const selected = clips.find(clip => clip.id === params.get("clip"));
+  const requestedId = params.get("clip") ?? "";
+  const [directClip, setDirectClip] = useState<Clip | null>(null);
+  const [directLoading, setDirectLoading] = useState(Boolean(requestedId));
+  const selected = clips.find(clip => clip.id === requestedId) ?? directClip;
+
+  // A share link can point at a clip outside the page's most recent load, so
+  // fetch that one clip directly instead of reporting it as unavailable.
+  useEffect(() => {
+    let cancelled = false;
+    setDirectClip(null);
+    if (!requestedId) { setDirectLoading(false); return; }
+    if (loading) return;
+    if (clips.some(clip => clip.id === requestedId)) { setDirectLoading(false); return; }
+    setDirectLoading(true);
+    void (async () => {
+      try {
+        const { data, error } = await supabase.from("community_clips").select("*").eq("id", requestedId).maybeSingle();
+        if (cancelled) return;
+        if (error || !data) { setDirectClip(null); return; }
+        const { data: links, error: linkError } = await supabase.functions.invoke("clip-playback-urls", { body: { clip_ids: [data.id] } });
+        if (cancelled) return;
+        const url = (links?.urls as Record<string, string> | undefined)?.[data.id] ?? "";
+        if (linkError || !url) { setDirectClip(null); return; }
+        setDirectClip({ ...data, url });
+        const { data: profile } = await supabase.from("profiles").select("id,display_name,mc_username,avatar_url").eq("id", data.user_id).maybeSingle();
+        if (!cancelled && profile) setCreators(previous => previous[profile.id] ? previous : { ...previous, [profile.id]: profile });
+      } catch {
+        if (!cancelled) setDirectClip(null);
+      } finally {
+        if (!cancelled) setDirectLoading(false);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [requestedId, loading, clips]);
 
   const load = useCallback(async () => {
     setLoading(true); setError("");
@@ -147,7 +180,7 @@ export default function Clips() {
         <div className="relative order-3 w-full sm:order-none sm:max-w-md sm:flex-1"><Search className="absolute left-4 top-3 h-4 w-4 text-muted-foreground" /><Input className="rounded-full bg-card pl-11" placeholder="Search clips…" aria-label="Search clips" value={query} onChange={e => setQuery(e.target.value)} /></div>
         {user ? <Button variant="secondary" className="rounded-full" onClick={() => setUploadOpen(true)}><Upload className="mr-2 h-4 w-4" />Upload clip</Button> : <Button asChild variant="secondary" className="rounded-full"><Link to="/auth"><Upload className="mr-2 h-4 w-4" />Sign in to upload</Link></Button>}
       </header>
-      {loading ? <div className="py-16 text-center" role="status"><Loader2 className="mx-auto h-7 w-7 animate-spin text-primary" /><p className="mt-3 text-muted-foreground">Loading clips…</p></div> : error ? <div role="alert" className="py-10"><p className="text-destructive">{error}</p><Button className="mt-4" variant="outline" onClick={() => void load()}>Try again</Button></div> : selected ?
+      {loading || directLoading ? <div className="py-16 text-center" role="status"><Loader2 className="mx-auto h-7 w-7 animate-spin text-primary" /><p className="mt-3 text-muted-foreground">Loading clips…</p></div> : error ? <div role="alert" className="py-10"><p className="text-destructive">{error}</p><Button className="mt-4" variant="outline" onClick={() => void load()}>Try again</Button></div> : selected ?
         <div className="grid items-start gap-8 xl:grid-cols-[minmax(0,1fr)_340px] 2xl:grid-cols-[minmax(0,1fr)_380px]">
           <div className="min-w-0">
             <ClipPlayer key={selected.id} src={selected.url} title={selected.title} autoPlay />
