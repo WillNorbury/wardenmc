@@ -233,3 +233,4 @@ Changelog emails are disabled, including all pending email retries below. Pendin
 - [x] Add dedicated DupeH Support Admin inbox at /admin/dupeh-support, durable network tagging, shared reply/close controls and scoped member ticket lists; 65 tests and build pass, public desktop/phone routes checked, deployed submission rejects unsigned requests, review clean. Live staff reply and close were not exercised; tests used simulated records.
 - [ ] Announce DupeH Support inbox changelog dcee1ccc-6a3e-4edc-ace5-907aa08f3361 — Discord and subscriber functions returned 401; requires staff sign-in in Admin → Changelog.
 - [ ] Announce security changelog f2a9a95f-e2b0-482b-8e3f-1bdf115c379c — not sent to Discord or subscribers; the senders require a signed-in staff session.
+- [ ] Announce privacy and safety changelog 80219a7e-6c25-4352-87c7-15f88bde9756 on Discord — returned 401; requires staff sign-in.
