@@ -65,6 +65,7 @@ import { fetchPosts, toggleLike, type Post } from "@/lib/posts";
 import AvatarFilePicker from "@/components/profile/AvatarFilePicker";
 import { uploadAvatar, uploadBanner } from "@/lib/avatarUpload";
 import { fetchLiveTwitchLogins } from "@/lib/twitch-live";
+import ProfileRecentBroadcasts from "@/components/site/ProfileRecentBroadcasts";
 
 type Profile = {
   id: string;
@@ -704,7 +705,8 @@ const UserProfile = () => {
           </TabsList>
 
           <TabsContent value="home" className="mt-0 space-y-10 py-6">
-            {clips.length === 0 && posts.length === 0 && projects.length === 0 ? (
+            <ProfileRecentBroadcasts login={profile.twitch_login} />
+            {clips.length === 0 && posts.length === 0 && projects.length === 0 && !profile.twitch_login ? (
               <div className="py-16 text-center">
                 <Film className="mx-auto h-10 w-10 text-muted-foreground" />
                 <h2 className="mt-4 font-display text-xl font-bold">Nothing posted yet</h2>

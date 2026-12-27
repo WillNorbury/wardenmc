@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Add Recently live to linked member profiles using recent public archived Twitch broadcasts, with thumbnails, dates and watch links. Real WillNorbury broadcast and desktop/phone tabs/display pass; linked channel without broadcasts, unknown/invalid channel denial and error/retry/empty states verified. All 16 related tests and build pass; review clean.
+- [ ] Announce recent-broadcasts changelog 9775469e-f128-4e7d-9890-d7fcc6277b53 — email and Discord returned 401; requires staff sign-in.
 - [x] Start opened clips automatically through the shared watch player; keep thumbnails paused and muted, retry muted when automatic sound is blocked, and preserve manual controls. All 16 related tests and build pass; real playable clip gallery and related-selection autoplay plus pause/resume verified on desktop and phone.
 - [ ] Announce clip-autoplay changelog d4c4629b-b220-4a39-a800-afde2aae9b3c — email and Discord returned 401; requires staff sign-in.
 - [ ] Render approved silent 60-second New Year website tour (agent sub_nzg3j462); replace homepage video after frame review and desktop/phone playback checks.

@@ -1,5 +1,6 @@
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { isAllowedTwitchLogin, parseLiveLogins } from "./channels.ts";
+import { recentPublicBroadcasts } from "./broadcasts.ts";
 
 const GATEWAY_URL = "https://connector-gateway.lovable.dev/twitch";
 const DEFAULT_LOGIN = "will_norbury";
@@ -84,6 +85,11 @@ Deno.serve(async (req) => {
     const rawLogin = (url.searchParams.get("login") ?? DEFAULT_LOGIN).trim().toLowerCase();
     if (!/^[a-z0-9_]{2,32}$/.test(rawLogin)) {
       return json({ error: "invalid login" }, 400);
+    }
+    if (url.searchParams.get("mode") === "broadcasts") {
+      const broadcasts = await recentPublicBroadcasts(rawLogin, twitchGet, filterKnownLogins);
+      if (broadcasts === null) return json({ error: "channel not allowed" }, 403);
+      return json({ login: rawLogin, broadcasts });
     }
     if (!isAllowedTwitchLogin(rawLogin)) {
       return json({ error: "channel not allowed" }, 403);
