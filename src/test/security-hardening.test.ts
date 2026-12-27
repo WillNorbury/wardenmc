@@ -49,6 +49,15 @@ describe("email and account safeguards", () => {
   });
 });
 
+describe("stream comments", () => {
+  const migration = readFileSync("drizzle/migrations/0053_limit_watch_comment_reading_to_linked_channels.sql", "utf8");
+  it("shows the public only comments for a linked member channel, and members their own", () => {
+    expect(migration).toContain("user_id = (select auth.uid())");
+    expect(migration).toContain("WHERE p.twitch_login = twitch_watch_comments.channel");
+    expect(migration).not.toMatch(/USING\s*\(\s*true\s*\)/i);
+  });
+});
+
 describe("server-owned records", () => {
   const migration = readFileSync("drizzle/migrations/0051_lock_timestamps_uploader_rankings_self_verification.sql", "utf8");
   it("sets the posting date on the server for everything members and visitors submit", () => {

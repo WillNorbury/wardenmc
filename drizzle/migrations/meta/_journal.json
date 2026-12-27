@@ -372,6 +372,13 @@
       "when": 1798342309638,
       "tag": "0052_twitch_watch_comments",
       "breakpoints": true
+    },
+    {
+      "idx": 53,
+      "version": "7",
+      "when": 1798342711658,
+      "tag": "0053_limit_watch_comment_reading_to_linked_channels",
+      "breakpoints": true
     }
   ]
 }
