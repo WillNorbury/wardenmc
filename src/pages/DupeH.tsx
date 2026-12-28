@@ -24,6 +24,7 @@ export default function DupeH() {
         <Button asChild variant="outline"><Link to="/dupeh/support">DupeH support</Link></Button>
         <Button asChild variant="outline"><Link to="/dupeh/status">DupeH status</Link></Button>
         <Button asChild variant="outline"><Link to="/dupeh/apply">Staff applications</Link></Button>
+        <Button asChild variant="outline"><Link to="/dupeh/media">Media applications</Link></Button>
         {pages.data?.filter(row => row.slug !== "dupeh").map(row => <Button key={row.slug} asChild variant={row.slug === slug ? "secondary" : "outline"}><Link to={`/${row.slug}`}>{row.title}</Link></Button>)}
       </nav>
       {pages.isPending ? <p role="status">Loading DupeH pages…</p> : pages.isError ? <div role="alert"><p>DupeH pages couldn’t load.</p><Button onClick={() => pages.refetch()} className="mt-4">Try again</Button></div> : current ? <>

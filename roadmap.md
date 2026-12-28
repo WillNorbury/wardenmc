@@ -5,6 +5,10 @@ Changelog emails are disabled, including all pending email retries below. Pendin
 - [x] Disable changelog email announcements in Admin and both live sending paths; subscriber, test and direct template requests return no-send results. 18 tests pass; build OK.
 - [ ] Announce Discord-only changelog 58b66d25-013b-4f08-8756-4c630220ca17 on Discord — returned 401; requires staff sign-in.
 
+# DupeH Media application
+- [x] Add /dupeh/media with a required channel or portfolio link, DupeH reviewer alerts, navigation and sitemap. 41 related tests and desktop/phone browser checks pass; both alert handlers deployed. No real application or reviewer alert was submitted.
+- [ ] Announce DupeH Media changelog da80637c-38cb-45b8-b871-7bcecde8757d on Discord — returned 401; requires staff sign-in. Changelog emails remain disabled.
+
 # Roadmap
 - [ ] Announce news-delivery-status changelog 84ec69e4-9c86-48cc-9f72-b55f79db9a3c — Discord returned 401; requires staff sign-in.
 - [x] Add DupeH Home, Support, Status and Applications to the sidebar; desktop and phone link/navigation checks and build pass.

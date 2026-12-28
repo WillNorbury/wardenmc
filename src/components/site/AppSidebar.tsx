@@ -97,6 +97,7 @@ const dupeHGroup: NavGroup = {
     { to: "/dupeh/support", label: "DupeH support", icon: Headset },
     { to: "/dupeh/status", label: "DupeH status", icon: Activity },
     { to: "/dupeh/apply", label: "DupeH applications", icon: FileText },
+    { to: "/dupeh/media", label: "DupeH media", icon: Film },
   ],
 };
 

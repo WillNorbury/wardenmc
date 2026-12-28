@@ -23,6 +23,7 @@ describe("Application custom addresses", () => {
   it("uses the custom address ahead of defaults, while retaining server defaults", () => {
     expect(applicationPath({ slug: "dupeh", custom_path: "/recruit/dupeh" })).toBe("/recruit/dupeh");
     expect(applicationPath({ slug: "dupeh" })).toBe("/dupeh/apply");
+    expect(applicationPath({ slug: "dupeh-media" })).toBe("/dupeh/media");
     expect(applicationPath({ slug: "builder" })).toBe("/apply/builder");
   });
   it("accepts optional local addresses", () => {

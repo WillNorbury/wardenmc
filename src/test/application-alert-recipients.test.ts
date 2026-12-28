@@ -10,16 +10,16 @@ describe("application alert recipients", () => {
     expect(applicationAlertRecipients("builder", [])).toEqual([]);
   });
 
-  it("DMs DupeH applications to both named Discord accounts, once each", () => {
+  it.each(["dupeh", "dupeh-media"])("DMs %s applications to both named Discord accounts, once each", (applicationType) => {
     const linked = [{ id: "will", discord_id: "1222382483190845480" }];
-    expect(applicationAlertRecipients("dupeh", linked).map((r) => r.discord_id)).toEqual([
+    expect(applicationAlertRecipients(applicationType, linked).map((r) => r.discord_id)).toEqual([
       "1222382483190845480",
       "1384337259108630598",
     ]);
   });
 
-  it("emails DupeH applications to WillNorbury and skywars869", () => {
-    expect(APPLICATION_ALERT_EMAIL_ACCOUNT_IDS.dupeh).toEqual([
+  it.each(["dupeh", "dupeh-media"])("emails %s applications to WillNorbury and skywars869", (applicationType) => {
+    expect(APPLICATION_ALERT_EMAIL_ACCOUNT_IDS[applicationType]).toEqual([
       "a9ff5e2f-cad4-4805-9acd-095065d18179",
       "4f65e079-e955-4cf4-b4ad-d117dc6f1b7e",
     ]);

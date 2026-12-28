@@ -111,6 +111,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://warden.rip/dupeh/media</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://warden.rip/dupeh</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>

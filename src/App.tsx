@@ -182,6 +182,7 @@ const Shell = () => {
               <Route path="/lifesteal" element={<CombinedPage group="network" legacyView="lifesteal" />} />
               <Route path="/connect" element={<CombinedPage group="network" legacyView="connect" />} />
               <Route path="/dupeh/apply" element={<DupeHApply />} />
+              <Route path="/dupeh/media" element={<Apply fixedSlug="dupeh-media" applicationPath="/dupeh/media" />} />
               <Route path="/dupeh/status" element={<DupeHStatus />} />
               <Route path="/dupeh/support" element={<Support network="DupeH" />} />
               <Route path="/dupeh" element={<DupeH />} />

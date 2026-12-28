@@ -40,6 +40,7 @@ export const entries: SitemapEntry[] = [
   { path: "/live", changefreq: "hourly", priority: "0.6" },
   { path: "/clips", changefreq: "daily", priority: "0.6" },
   { path: "/dupeh/apply", changefreq: "monthly", priority: "0.6" },
+  { path: "/dupeh/media", changefreq: "monthly", priority: "0.6" },
   { path: "/dupeh", changefreq: "weekly", priority: "0.6" },
   { path: "/dupeh/status", changefreq: "hourly", priority: "0.6" },
   { path: "/dupeh/support", changefreq: "monthly", priority: "0.6" },

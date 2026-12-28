@@ -29,6 +29,7 @@ import { cn } from "@/lib/utils";
 /** Applications that live at their own address instead of /apply/:slug. */
 export const APPLICATION_PATHS: Record<string, string> = {
   dupeh: "/dupeh/apply",
+  "dupeh-media": "/dupeh/media",
 };
 
 export type ApplicationType = {
