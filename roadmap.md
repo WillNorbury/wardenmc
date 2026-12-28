@@ -1,3 +1,7 @@
+# Website domain links
+- [x] Move public website, clip-sharing, sitemap, email and bot links to wardenhq.xyz; keep old origins accepted and operational game, Discord and email addresses unchanged. 97 focused tests and desktop browser checks pass; live functions deployed; custom domains await DNS.
+- [ ] Announce domain-links changelog 4d0e0303-6f79-4b3f-97cc-166357942258 on Discord — returned 401; requires staff sign-in. Changelog emails remain disabled.
+
 # Current announcement policy
 
 Changelog emails are disabled, including all pending email retries below. Pending Discord announcements still require staff sign-in.
