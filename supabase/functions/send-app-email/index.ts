@@ -211,10 +211,11 @@ Deno.serve(async (req) => {
   const loggedEmail = (email: string) => (callerChoseRecipient ? maskEmail(email) : email)
   // Staff can read the send log, so its error text never carries a full address.
   const scrub = scrubEmails
-  const log = async (status: string, errorMessage?: string) => {
+  const log = async (status: string, errorMessage?: string, messageId?: string) => {
     const { error } = await supabase.from('email_send_log').insert({
       template_name: templateName,
       recipient_email: loggedEmail(recipientEmail ?? ''),
+      message_id: messageId ?? null,
       status,
       error_message: errorMessage ? scrub(errorMessage) : null,
     })
@@ -277,8 +278,8 @@ Deno.serve(async (req) => {
       )
     }
 
-    await log('sent')
-    return new Response(JSON.stringify({ success: true, sent: true }), {
+    await log('sent', undefined, result.messageId)
+    return new Response(JSON.stringify({ success: true, sent: true, messageId: result.messageId }), {
       status: 200,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     })

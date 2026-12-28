@@ -14,6 +14,7 @@ async function record(
   status: 'bounced' | 'complained' | 'suppressed',
   message: string,
   eventId: string,
+  messageId: string,
 ) {
   const email = recipient.toLowerCase()
 
@@ -32,6 +33,7 @@ async function record(
   const { error: logError } = await supabase.from('email_send_log').insert({
     template_name: 'system',
     recipient_email: email,
+    message_id: messageId,
     status,
     error_message: message,
     metadata: null,
@@ -56,6 +58,7 @@ const handler = createEmailWebhookHandler({
         'bounced',
         'Permanent bounce — email address is invalid or rejected',
         event.event_id,
+        event.data.message_id,
       )
     },
     'email.complaint': async (event) => {
@@ -65,6 +68,7 @@ const handler = createEmailWebhookHandler({
         'complained',
         'Spam complaint — recipient marked email as spam',
         event.event_id,
+        event.data.message_id,
       )
     },
     'email.unsubscribed': async (event) => {
@@ -74,6 +78,7 @@ const handler = createEmailWebhookHandler({
         'suppressed',
         'Recipient unsubscribed',
         event.event_id,
+        event.data.message_id,
       )
     },
   },

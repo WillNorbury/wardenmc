@@ -4517,6 +4517,17 @@ export type Database = {
           plugin_id: string
         }[]
       }
+      get_news_email_delivery_log: {
+        Args: { p_news_id: string }
+        Returns: {
+          created_at: string
+          error: string
+          id: string
+          is_test: boolean
+          recipient_masked: string
+          status: string
+        }[]
+      }
       get_player_stats_by_name: {
         Args: { _player_name: string }
         Returns: {

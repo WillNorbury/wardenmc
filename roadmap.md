@@ -6,6 +6,7 @@ Changelog emails are disabled, including all pending email retries below. Pendin
 - [ ] Announce Discord-only changelog 58b66d25-013b-4f08-8756-4c630220ca17 on Discord — returned 401; requires staff sign-in.
 
 # Roadmap
+- [ ] Announce news-delivery-status changelog 84ec69e4-9c86-48cc-9f72-b55f79db9a3c — Discord returned 401; requires staff sign-in.
 - [x] Add DupeH Home, Support, Status and Applications to the sidebar; desktop and phone link/navigation checks and build pass.
 - [ ] Announce DupeH sidebar changelog 807c63a9-bec7-4727-b29f-1de82214c8c2 — Discord and email returned 401; requires staff sign-in.
 - [x] Remove Minecraft chat, SkywarsSMP (and its apply form), punishments and ban appeals; link appeals to https://appeals.warden.rip; skywars869's Staff card reads “DupeH Founder”; suggest what else to remove. Desktop/phone checks and build pass; saved records kept. 3 older test failures remain (Gmail-draft and device-verify test fixtures).

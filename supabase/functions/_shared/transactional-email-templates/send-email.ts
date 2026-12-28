@@ -16,7 +16,7 @@ const SENDER_DOMAIN = "notify.warden.rip"
 const FROM_DOMAIN = "warden.rip"
 
 export type SendTemplateEmailResult =
-  | { sent: true }
+  | { sent: true; messageId?: string }
   | { sent: false; reason: 'recipient_suppressed' }
 
 export interface SendTemplateEmailOptions {
@@ -93,7 +93,7 @@ export async function sendTemplateEmail(
       : template.subject)
 
   try {
-    await sendLovableEmail(
+    const response = await sendLovableEmail(
       {
         to: recipient,
         from: resolveFrom(options.from),
@@ -116,5 +116,5 @@ export async function sendTemplateEmail(
     throw error
   }
 
-  return { sent: true }
+  return { sent: true, messageId: response.message_id }
 }

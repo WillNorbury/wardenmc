@@ -40,7 +40,7 @@ function loadEdgeFunction(name: string, context: Record<string, unknown>) {
 }
 
 function notifyPostFixture(preferences?: Record<string, unknown>) {
-  const sendTemplateEmail = vi.fn(async () => ({ sent: true }));
+  const sendTemplateEmail = vi.fn(async (): Promise<{ sent: boolean; messageId?: string }> => ({ sent: true }));
   const postRows = [
     { id: "reply", user_id: "replier", content: "Reply", reply_to: "parent", created_at: new Date().toISOString() },
     { id: "parent", user_id: "author", content: "Original" },
@@ -101,7 +101,7 @@ describe("post reply notifications", () => {
 });
 
 function staffEmailFixture(templateName: string, storedAddress = true) {
-  const sendTemplateEmail = vi.fn(async () => ({ sent: true }));
+  const sendTemplateEmail = vi.fn(async (): Promise<{ sent: boolean; messageId?: string }> => ({ sent: true }));
   const listUsers = vi.fn(async () => ({ data: { users: [] } }));
   const insert = vi.fn(async () => ({ error: null }));
   const client = {
@@ -121,6 +121,7 @@ function staffEmailFixture(templateName: string, storedAddress = true) {
     run: () => run({ templateName, recipientEmail: "guest@example.test", templateData: {} }),
     sendTemplateEmail,
     listUsers,
+    insert,
   };
 }
 
@@ -154,6 +155,17 @@ describe("staff transactional replies", () => {
 
     expect(response.status).toBe(403);
     expect(f.sendTemplateEmail).not.toHaveBeenCalled();
+  });
+
+  it("returns and stores the provider message ID for delivery tracking", async () => {
+    const f = staffEmailFixture("contact-reply");
+    f.sendTemplateEmail.mockResolvedValue({ sent: true, messageId: "provider-message-1" });
+
+    const response = await f.run();
+
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ sent: true, messageId: "provider-message-1" });
+    expect(f.insert).toHaveBeenCalledWith(expect.objectContaining({ status: "sent", message_id: "provider-message-1" }));
   });
 
   it("keeps unrelated staff templates restricted to confirmed members", async () => {

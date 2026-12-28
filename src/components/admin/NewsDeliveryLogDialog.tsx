@@ -56,11 +56,9 @@ export const NewsDeliveryLogDialog = ({ open, onOpenChange, newsId, newsTitle }:
     let cancelled = false;
     (async () => {
       setLoading(true);
-      const { data: deliveries } = await (supabase
-        .from("news_email_deliveries") as any)
-        .select("id,recipient_masked,status,error,is_test,created_at")
-        .eq("news_id", newsId)
-        .order("created_at", { ascending: false });
+      const { data: deliveries } = await supabase.rpc("get_news_email_delivery_log", {
+        p_news_id: newsId,
+      });
       if (cancelled) return;
       setRows((deliveries ?? []) as Delivery[]);
       setLoading(false);

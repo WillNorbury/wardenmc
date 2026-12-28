@@ -1,6 +1,7 @@
 import { optedOutUserIds } from '../_shared/email-opt-outs.ts'
 import { createClient } from 'npm:@supabase/supabase-js@2.108.2'
 import { maskEmail, scrubEmails } from '../_shared/mask-email.ts'
+import { newsDeliveryOutcome } from './delivery.ts'
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -167,7 +168,7 @@ Deno.serve(async (req) => {
           newsUnsubscribeUrl,
         }
 
-        const { error } = await admin.functions.invoke('send-app-email', {
+        const { data: sendResult, error } = await admin.functions.invoke('send-app-email', {
           body: {
             templateName: 'news-update',
             recipientEmail: email,
@@ -183,16 +184,17 @@ Deno.serve(async (req) => {
             recipient_email: email,
             status: 'failed',
             error: scrubEmails(error.message),
-            message_id: idempotencyKey,
+            message_id: null,
             is_test: !!testEmail,
           })
         } else {
           queued += 1
+          const { status, messageId } = newsDeliveryOutcome(sendResult)
           await admin.from('news_email_deliveries').insert({
             news_id: entry.id,
             recipient_email: email,
-            status: 'queued',
-            message_id: idempotencyKey,
+            status,
+            message_id: messageId,
             is_test: !!testEmail,
           })
         }
@@ -204,7 +206,7 @@ Deno.serve(async (req) => {
           recipient_email: email,
           status: 'failed',
           error: msg,
-          message_id: idempotencyKey,
+          message_id: null,
           is_test: !!testEmail,
         })
       }
