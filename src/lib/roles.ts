@@ -40,6 +40,9 @@ export const ALL_ROLES = [
 
 export type AppRole = typeof ALL_ROLES[number]["value"];
 
+/** Only owners may give or take these; database policies enforce it. */
+export const OWNER_LEVEL_ROLES = ["owner", "founder", "star"] as const;
+
 /** Public directory hierarchy; legacy staff roles remain assignable separately. */
 export const STAFF_DIRECTORY_ROLES = [
   "founder", "owner", "director", "exec_manager", "manager", "staff_manager",

@@ -393,6 +393,13 @@
       "when": 1798429743125,
       "tag": "0055_restore_news_delivery_status_lookup",
       "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "7",
+      "when": 1798458476616,
+      "tag": "0056_lock_more_dates_favorites_check_owner_roles",
+      "breakpoints": true
     }
   ]
 }

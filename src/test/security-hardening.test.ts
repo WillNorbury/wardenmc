@@ -79,6 +79,27 @@ describe("server-owned records", () => {
   });
 });
 
+describe("more dates, favorites check and owner roles", () => {
+  const migration = readFileSync("drizzle/migrations/0056_lock_more_dates_favorites_check_owner_roles.sql", "utf8");
+  it("sets the date on the server for posts, plugins, releases, servers, organizations and profiles", () => {
+    for (const table of ["posts", "plugins", "plugin_versions", "user_servers", "organizations", "profiles"]) {
+      expect(migration).toContain(`CREATE TRIGGER protect_created_at BEFORE INSERT OR UPDATE ON public.${table} `);
+    }
+  });
+  it("requires a verified sign-in to add or remove a plugin favorite", () => {
+    expect(migration).toContain("IF NOT public.current_device_session_verified() THEN");
+    for (const action of ["INSERT", "UPDATE", "DELETE"]) {
+      expect(migration).toMatch(new RegExp(`ON public\\.plugin_favorites\\s+AS RESTRICTIVE FOR ${action} TO authenticated`));
+    }
+  });
+  it("lets only owners give, change or remove owner-level roles", () => {
+    for (const action of ["INSERT", "UPDATE", "DELETE"]) {
+      expect(migration).toMatch(new RegExp(`ON public\\.user_roles\\s+AS RESTRICTIVE FOR ${action} TO authenticated`));
+    }
+    expect(migration).toContain("role::text NOT IN ('owner', 'founder', 'star') OR private.has_role((SELECT auth.uid()), 'owner'::public.app_role)");
+  });
+});
+
 describe("dates, device check and email history", () => {
   const migration = readFileSync("drizzle/migrations/0054_lock_dates_verified_applications_private_email_history.sql", "utf8");
   it("sets the posting date on the server for issues, tickets, replies, reports, scripts and reviews", () => {

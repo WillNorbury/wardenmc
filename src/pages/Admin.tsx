@@ -71,7 +71,7 @@ import { supportTicketPath } from "@/lib/support";
 
 import { StatCard } from "@/components/admin/StatCard";
 import { CustomRolesManager, type CustomRole } from "@/components/admin/CustomRolesManager";
-import { ALL_ROLES, roleLabel, isStaffRole, type AppRole } from "@/lib/roles";
+import { ALL_ROLES, OWNER_LEVEL_ROLES, roleLabel, isStaffRole, type AppRole } from "@/lib/roles";
 import { usePermissions } from "@/lib/usePermissions";
 import { canManageMemberVerification, saveAdminMemberProfile } from "@/lib/member-verification";
 import { RulesTab } from "@/components/admin/RulesTab";
@@ -488,6 +488,7 @@ const DashboardSection = ({ onNavigate }: { onNavigate: (s: AdminSection) => voi
 const UsersTab = () => {
   const { roles: currentRoles } = usePermissions();
   const canVerify = canManageMemberVerification(currentRoles);
+  const canChangeEmail = currentRoles.includes("owner");
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [roles, setRoles] = useState<RoleRow[]>([]);
   const [creating, setCreating] = useState(false);
@@ -831,10 +832,12 @@ const UsersTab = () => {
                 onChange={(e) => setEditForm({ ...editForm, email: e.target.value })}
                 maxLength={255}
                 placeholder={loadingEmail ? "Loading…" : "user@example.com"}
-                disabled={loadingEmail}
+                disabled={loadingEmail || !canChangeEmail}
               />
               <p className="text-xs text-muted-foreground mt-1">
-                Changing the email will mark it as confirmed and update the login address.
+                {canChangeEmail
+                  ? "Changing the email will mark it as confirmed and update the login address."
+                  : "Only an owner can change a member's sign-in email."}
               </p>
             </div>
           </div>
@@ -866,6 +869,11 @@ const RolesSection = () => {
   const [bulkAdd, setBulkAdd] = useState<Set<string>>(new Set());
   const [bulkRemove, setBulkRemove] = useState<Set<string>>(new Set());
   const [bulkSaving, setBulkSaving] = useState(false);
+  const { roles: currentRoles } = usePermissions();
+  const lockedRoles = useMemo(
+    () => new Set<string>(currentRoles.includes("owner") ? [] : OWNER_LEVEL_ROLES),
+    [currentRoles],
+  );
 
   const builtinKeys = useMemo(() => new Set(ALL_ROLES.map((r) => r.value as string)), []);
   const customKeySet = useMemo(() => new Set(customRoles.map((r) => r.key)), [customRoles]);
@@ -1086,7 +1094,7 @@ const RolesSection = () => {
       <PopoverContent className="w-64 p-2" align="start">
         <div className="max-h-64 overflow-y-auto space-y-0.5">
           {allRoleOptions.map((r) => {
-            const disabled = exclude?.has(r.value);
+            const disabled = exclude?.has(r.value) || lockedRoles.has(r.value);
             const checked = selected.has(r.value);
             return (
               <button
@@ -1216,8 +1224,9 @@ const RolesSection = () => {
                             return (
                               <button
                                 key={r.value}
+                                disabled={lockedRoles.has(r.value)}
                                 onClick={() => toggleDraftRole(p.id, r.value)}
-                                className={`flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left hover:bg-accent ${checked ? "bg-accent/50" : ""}`}
+                                className={`flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left hover:bg-accent disabled:cursor-not-allowed disabled:opacity-40 ${checked ? "bg-accent/50" : ""}`}
                               >
                                 <span className="flex h-4 w-4 items-center justify-center rounded border border-border bg-background">
                                   {checked && <Check className="h-3 w-3 text-primary" />}
@@ -1260,7 +1269,8 @@ const RolesSection = () => {
                         {isNew && <span className="text-[10px] opacity-70">new</span>}
                         <button
                           onClick={() => toggleDraftRole(p.id, role)}
-                          className="ml-1 hover:text-destructive"
+                          disabled={lockedRoles.has(role)}
+                          className="ml-1 hover:text-destructive disabled:cursor-not-allowed disabled:opacity-40"
                           aria-label={`Remove ${labelFor(role)}`}
                         >
                           <X className="h-3 w-3" />

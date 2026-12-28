@@ -49,7 +49,12 @@ Deno.serve(async (req) => {
       return json(200, { ok: true, email: data.user?.email ?? null });
     }
 
-    // Update path
+    // Update path: owners only. A new sign-in address is enough to reset the
+    // password, so any lower role could otherwise take over the account.
+    if (!roleRows.some((row) => row.role === "owner")) {
+      return json(403, { error: "Only an owner can change a member's sign-in email" });
+    }
+
     const trimmed = String(email).trim().toLowerCase();
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(trimmed) || trimmed.length > 255) {

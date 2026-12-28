@@ -33,6 +33,17 @@ function chain(result: unknown) {
 }
 
 describe("website finding protections", () => {
+  it.each([
+    ["admin", 403, 0],
+    ["owner", 200, 1],
+  ])("lets only an owner change a member's sign-in email (%s)", async (role, status, changes) => {
+    const updateUserById = vi.fn(async () => ({ data: { user: { email: "new@example.test" } }, error: null }));
+    const createClient = () => ({ from: () => chain({ data: [{ role }] }), auth: { getUser: async () => ({ data: { user: { id: "caller" } }, error: null }), admin: { getUserById: async () => ({ data: { user: { email: "old@example.test" } } }), updateUserById } }, functions: { invoke: async () => ({}) } });
+    const run = handler("admin-update-user-email", { createClient });
+    expect((await run({ user_id: "member", email: "new@example.test" })).status).toBe(status);
+    expect(updateUserById).toHaveBeenCalledTimes(changes);
+  });
+
   it("binds verification to the signed session ID, not a chosen body identifier", () => {
     expect(verifiedTokenSession(`Bearer ${token({ session_id: sessionId, aal: "aal2" })}`)).toEqual({ sessionId, aal2: true });
     expect(verifiedTokenSession(token({ session_id: "chosen-session", aal: "aal2" }))).toBeNull();
