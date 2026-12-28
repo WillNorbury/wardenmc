@@ -46,7 +46,7 @@ const Bot = () => {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    document.title = "WardenBot — WardenMC";
+    document.title = "WardenBot — WardenHQ";
     let active = true;
     supabase.functions
       .invoke("discord-bot-invite")
@@ -90,7 +90,7 @@ const Bot = () => {
               ADD <span className="text-gradient">WARDENBOT</span>
             </h1>
             <p className="mx-auto mt-5 max-w-xl text-lg text-muted-foreground">
-              Bring WardenMC's own Discord bot to your server — moderation, voice tools and fun commands, free for
+              Bring WardenHQ's own Discord bot to your server — moderation, voice tools and fun commands, free for
               everyone.
             </p>
             <Button asChild variant="link" className="mt-3"><Link to="/bot/commands">Browse commands</Link></Button>

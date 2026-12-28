@@ -23,7 +23,7 @@ const Footer = () => (
         <img src={logo} alt="" aria-hidden className="h-10 w-10" />
         <div>
           <div className="font-display text-3xl leading-none tracking-wider">
-            WARDEN<span className="text-gradient">MC</span>
+            WARDEN<span className="text-gradient">HQ</span>
           </div>
           <p className="text-sm text-muted-foreground">A Minecraft community, guarded.</p>
         </div>
@@ -42,7 +42,7 @@ const Footer = () => (
       </nav>
     </div>
     <div className="border-t border-border/40 py-5 text-center text-xs text-muted-foreground">
-      © {new Date().getFullYear()} WardenMC · wardenhq.xyz
+      © {new Date().getFullYear()} WardenHQ · wardenhq.xyz
     </div>
   </footer>
 );

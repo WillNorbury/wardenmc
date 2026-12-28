@@ -241,10 +241,10 @@ export function AppSidebar() {
       <SidebarHeader>
         <div className="flex items-center gap-2 px-2 py-1">
           <Link to="/" className="flex items-center gap-2 group">
-            <img src={logo} alt="WardenMC" className="h-8 w-8 transition-transform group-hover:scale-110" />
+            <img src={logo} alt="WardenHQ" className="h-8 w-8 transition-transform group-hover:scale-110" />
             {!collapsed && (
               <span className="font-display font-bold text-base tracking-wider">
-                WARDEN<span className="text-gradient">MC</span>
+                WARDEN<span className="text-gradient">HQ</span>
               </span>
             )}
           </Link>

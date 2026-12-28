@@ -67,7 +67,7 @@ const Users = () => {
           eyebrow={<><UsersIcon className="h-3 w-3 mr-1" /> Community</>}
           title="Meet the"
           highlight="Members"
-          description="Everyone who has signed up to WardenMC — newest members first."
+          description="Everyone who has signed up to WardenHQ — newest members first."
         >
           {!loading && (
             <div className="flex flex-wrap items-center gap-2">

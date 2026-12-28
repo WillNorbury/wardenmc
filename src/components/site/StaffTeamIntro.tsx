@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
-import wardenmcLogo from "@/assets/warden-network-icon.png";
+import wardenNetworkLogo from "@/assets/warden-network-icon.png";
 type Member = { icon: string; name: string; role: string; bio: string; facts: string[]; askFor?: string };
 const TEAM: Member[] = [
   {
-    icon: wardenmcLogo,
+    icon: wardenNetworkLogo,
     name: "Will Norbury",
     role: "Founder/CEO",
     bio: "Will founded Warden Network and looks after the big picture: the servers, the website, WardenBot and where the network goes next.",
@@ -11,7 +11,7 @@ const TEAM: Member[] = [
     askFor: "Ask Will about partnerships and anything technical.",
   },
   {
-    icon: wardenmcLogo,
+    icon: wardenNetworkLogo,
     name: "skywars869",
     role: "DupeH Founder",
     bio: "skywars869 founded DupeH and reviews its applications.",

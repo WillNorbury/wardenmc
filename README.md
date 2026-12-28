@@ -1,4 +1,4 @@
-# WardenMC / Warden Network
+# WardenHQ / Warden Network
 
 The official website for **Warden Network** — a Minecraft community and plugin directory with a server listing, game modes, organizations, community clips and streams, a Discord bot, staff applications, partner listings, player support and an admin panel.
 
@@ -32,7 +32,7 @@ Sitemap is generated from public routes only and always points at `https://warde
 
 ## Brand & Design
 
-Branded **Warden Network**, shown in the UI as **WARDENMC**. Deep-teal-to-cyan palette (`#005155`–`#0082A2`) with the Warden guardian icon as the logo mark (`src/assets/warden-network-logo.png`, `src/assets/warden-network-icon.png`).
+Branded **Warden Network**, shown in the UI as **WARDENHQ**. Deep-teal-to-cyan palette (`#005155`–`#0082A2`) with the Warden guardian icon as the logo mark (`src/assets/warden-network-logo.png`, `src/assets/warden-network-icon.png`).
 
 - Dark theme with teal/cyan gradient accents, glassmorphism cards, glow effects
 - `font-display` heading typography
@@ -91,7 +91,7 @@ Routes live in `src/App.tsx`; the sidebar grouping lives in `src/components/site
 | Support       | `/support`                         | Player Support Centre: category cards, ticket form, replies, My Tickets, published FAQs |
 | FAQ           | `/faq`                             | FAQ entries with voting                                             |
 | Rules         | `/rules`                           | Five-section community code of conduct                              |
-| Status        | `/status`                          | WardenMC status: WardenBot, Minecraft servers/players, incidents    |
+| Status        | `/status`                          | WardenHQ status: WardenBot, Minecraft servers/players, incidents    |
 | Incident      | `/status/:number`                  | Individual incident detail                                          |
 | Unsubscribe   | `/status/unsubscribe`              | Status-alert unsubscribe                                            |
 | Changelog     | `/changelog`                       | Dated changelog entries                                             |

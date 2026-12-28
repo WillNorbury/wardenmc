@@ -4,16 +4,16 @@ import LegalPage, { type LegalDoc } from "@/components/site/LegalPage";
 
 const doc: LegalDoc = {
   path: "/terms",
-  eyebrow: "WardenMC · Legal",
+  eyebrow: "WardenHQ · Legal",
   title: "Terms of",
   highlight: "Service",
-  intro: "The terms for using WardenMC’s website, community features, Minecraft services and store.",
-  seoDescription: "WardenMC Terms of Service covering accounts, community conduct, uploads, staff applications, digital purchases and support.",
+  intro: "The terms for using WardenHQ’s website, community features, Minecraft services and store.",
+  seoDescription: "WardenHQ Terms of Service covering accounts, community conduct, uploads, staff applications, digital purchases and support.",
   updated: "27 December 2026",
   sections: [
     { id: "about", heading: "1. About these terms", body: [
-      "WardenMC (also branded Warden Network), ‘we’, ‘us’ and ‘our’, refers to the team operating this website and its community services. ‘You’ means the person using them. These terms cover wardenhq.xyz and the WardenMC services linked from it; independent third-party services have their own terms.",
-      "The service operator is WardenMC, based in Australia. References to WardenMC describe the service operator and do not imply a particular company registration.",
+      "WardenHQ (also branded Warden Network), ‘we’, ‘us’ and ‘our’, refers to the team operating this website and its community services. ‘You’ means the person using them. These terms cover wardenhq.xyz and the WardenHQ services linked from it; independent third-party services have their own terms.",
+      "The service operator is WardenHQ, based in Australia. References to WardenHQ describe the service operator and do not imply a particular company registration.",
       <>Please read these terms and our <Link to="/privacy">Privacy Policy</Link> before using the services. If you do not agree to these terms, do not use them. Nothing here removes rights that applicable law gives you.</>,
     ] },
     { id: "accounts", heading: "2. Accounts and eligibility", body: [
@@ -28,11 +28,11 @@ const doc: LegalDoc = {
     { id: "content", heading: "4. Your content and uploads", body: [
       "You retain ownership of content you submit. Only upload material you own or have permission to share, including clips, images, plugins, posts and reviews. Obtain appropriate permission before sharing another person’s personal information, voice or image.",
       "By submitting content, you give us a non-exclusive permission to store, process, display and deliver it as needed to operate the features you use, including previews and share links for content you list publicly. This permission does not transfer ownership to us or authorise unrelated use of your content.",
-      "Public content may be viewed, linked or copied by other people. Removing it from WardenMC may not remove copies, search results or previews held by others. We may restrict or remove content that breaks the rules, infringes rights or creates a safety risk.",
+      "Public content may be viewed, linked or copied by other people. Removing it from WardenHQ may not remove copies, search results or previews held by others. We may restrict or remove content that breaks the rules, infringes rights or creates a safety risk.",
     ] },
     { id: "downloads", heading: "5. Plugins and external services", body: [
       "Plugins and other downloads may be provided by independent creators and are subject to their stated licences. Check compatibility, permissions and licensing before use, and back up your server before installing software. A listing is not a guarantee that a file is suitable, secure or error-free.",
-      "External download destinations, Discord communities, Twitch streams, YouTube videos and other linked services are operated by third parties. Their terms and privacy practices apply when you use them. WardenMC is not responsible for changes those providers make to their own services.",
+      "External download destinations, Discord communities, Twitch streams, YouTube videos and other linked services are operated by third parties. Their terms and privacy practices apply when you use them. WardenHQ is not responsible for changes those providers make to their own services.",
     ] },
     { id: "store", heading: "6. Store and digital purchases", body: [
       "Read the item description, base price and any stated conditions before ordering. Currency conversions are estimates; the product’s base currency remains the order currency. The current store uses a staff-assisted order request: placing an order ticket does not by itself confirm payment, acceptance or delivery.",
@@ -56,10 +56,10 @@ const doc: LegalDoc = {
       <>Nothing in these terms excludes liability that cannot legally be excluded, including fraud and mandatory consumer protections. Where the Australian Consumer Law applies, your consumer guarantees cannot be excluded by these terms. See the <a href="https://www.accc.gov.au/consumers/buying-products-and-services/consumer-rights-and-guarantees" target="_blank" rel="noopener noreferrer">ACCC’s consumer rights guidance</a>. Any dispute is subject to the laws and courts that have authority under applicable law; these terms do not require you to give up statutory rights.</>,
     ] },
     { id: "minecraft", heading: "11. Minecraft affiliation", body: [
-      "WardenMC is an independent community. It is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft. Minecraft and related names belong to their respective owners.",
+      "WardenHQ is an independent community. It is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft. Minecraft and related names belong to their respective owners.",
     ] },
     { id: "contact", heading: "12. Questions and complaints", body: [
-      <>For account help, purchase problems, content complaints or questions about these terms, contact the WardenMC team through the <Link to="/support">Support Centre</Link>. Include the relevant username, page or order reference, but never your password or verification codes.</>,
+      <>For account help, purchase problems, content complaints or questions about these terms, contact the WardenHQ team through the <Link to="/support">Support Centre</Link>. Include the relevant username, page or order reference, but never your password or verification codes.</>,
       <>If you cannot sign in to the Support Centre, you can contact the team through our <Link to="/discord">Discord community</Link>. Ask staff for a private conversation rather than posting personal information in a public channel.</>,
     ] },
   ],

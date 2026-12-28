@@ -243,3 +243,12 @@ Changelog emails are disabled, including all pending email retries below. Pendin
 - [ ] Announce DupeH Support inbox changelog dcee1ccc-6a3e-4edc-ace5-907aa08f3361 — Discord and subscriber functions returned 401; requires staff sign-in in Admin → Changelog.
 - [ ] Announce security changelog f2a9a95f-e2b0-482b-8e3f-1bdf115c379c — not sent to Discord or subscribers; the senders require a signed-in staff session.
 - [ ] Announce privacy and safety changelog 80219a7e-6c25-4352-87c7-15f88bde9756 on Discord — returned 401; requires staff sign-in.
+
+## Rename WardenMC -> WardenHQ (2026-12-28)
+- [x] Rename the 4 WardenMC profiles (display name + in-game name) to WardenHQ
+- [x] Replace every WardenMC mention in site code, static files, email templates and edge functions (41 files; split WARDEN+MC markup in Footer and AppSidebar fixed too)
+- [x] Replace WardenMC mentions in database content (23 changelog entries, 14 site pages, 5 site settings, 1 post, 1 news item, 1 application type, 4 profile bios, 3 email sender labels)
+- [x] Change the main account's sign-in email to wardenhq@warden.rip
+- [x] Regenerate sitemap + clip share pages, run full test suite (558 passed), deploy 9 affected functions
+- [x] Publish changelog entry 62ef743c-4a64-408b-aed2-a78b52331111 + Discord announcement (message 1587070832734118031)
+- Note: kept unchanged on purpose - yapin.gg/invite/wardenmc (third-party invite), wardenmc-sync gateway property, migration filenames/journal, old applied migrations

@@ -457,7 +457,7 @@ export const AdminLayout = ({
           {/* Header band — matches the Plugin Directory shell */}
           <section className="border-b border-border/70 bg-card/30">
             <div className="container max-w-[1400px] py-8 md:py-12">
-              <div className="mb-3 text-xs font-semibold uppercase text-primary">WARDENMC • ADMIN CONSOLE</div>
+              <div className="mb-3 text-xs font-semibold uppercase text-primary">WARDENHQ • ADMIN CONSOLE</div>
               <Button asChild variant="outline" size="sm" className="mb-4">
                 <Link to="/">
                   <ArrowLeft className="mr-2 h-4 w-4" />

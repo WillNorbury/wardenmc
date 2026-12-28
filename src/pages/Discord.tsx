@@ -15,7 +15,7 @@ const PERKS = [
 
 const Discord = () => {
   useEffect(() => {
-    document.title = "Discord — WardenMC";
+    document.title = "Discord — WardenHQ";
   }, []);
 
   return (
@@ -30,7 +30,7 @@ const Discord = () => {
               JOIN THE <span className="text-gradient">DISCORD</span>
             </h1>
             <p className="mx-auto mt-5 max-w-xl text-lg text-muted-foreground">
-              Talk with the WardenMC community, get help from staff and be first to hear what's next.
+              Talk with the WardenHQ community, get help from staff and be first to hear what's next.
             </p>
             <Button asChild size="lg" className="mt-8 rounded-full px-8 text-base glow">
               <a href={INVITE} target="_blank" rel="noopener noreferrer" className="inline-flex items-center">

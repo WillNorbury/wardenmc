@@ -89,7 +89,7 @@ const Index = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    document.title = "WardenMC — Minecraft Community & Plugin Directory";
+    document.title = "WardenHQ — Minecraft Community & Plugin Directory";
   }, []);
 
   useEffect(() => {
@@ -162,9 +162,9 @@ const Index = () => {
           <div className="container grid max-w-[1400px] items-center gap-10 lg:grid-cols-2">
             <div>
               <div className="flex items-center gap-4">
-                <img src={wardenLogo} alt="WardenMC logo" className="h-20 w-20 drop-shadow-[0_0_24px_hsl(var(--primary)/0.45)] md:h-24 md:w-24" />
+                <img src={wardenLogo} alt="WardenHQ logo" className="h-20 w-20 drop-shadow-[0_0_24px_hsl(var(--primary)/0.45)] md:h-24 md:w-24" />
                 <div>
-                  <h1 className="font-display text-6xl leading-none tracking-wide md:text-7xl">WARDENMC</h1>
+                  <h1 className="font-display text-6xl leading-none tracking-wide md:text-7xl">WARDENHQ</h1>
                   <p className="mt-1 text-sm text-muted-foreground">Minecraft · Plugins · Community</p>
                 </div>
               </div>

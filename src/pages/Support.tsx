@@ -90,7 +90,7 @@ export default function Support({ network }: { network?: "DupeH" } = {}) {
   };
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <SEO title={`${network ? "DupeH" : "Player"} Support Centre — WardenMC`} description="Get help, appeal a punishment, report bugs or players, and follow private replies from the WardenMC support team." path={supportPath} />
+      <SEO title={`${network ? "DupeH" : "Player"} Support Centre — WardenHQ`} description="Get help, appeal a punishment, report bugs or players, and follow private replies from the WardenHQ support team." path={supportPath} />
       <main className={network ? "flex-1 pt-20 md:pt-10" : "flex-1 pt-10 sm:pt-10"}>
         {network && <div className="container max-w-6xl mb-4"><Button asChild variant="outline"><Link to="/dupeh">Back to DupeH</Link></Button></div>}
         <SupportCentreHeader network={network} onCreate={() => { setParams({}); document.getElementById("support-desk")?.scrollIntoView({ block: "start" }); }} />

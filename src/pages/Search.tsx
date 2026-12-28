@@ -113,7 +113,7 @@ export default function Search() {
       <PageHero
         eyebrow="Find anything"
         title="SEARCH"
-        highlight="WARDENMC"
+        highlight="WARDENHQ"
         description="Search plugins, players, posts, partners, FAQs and changelog entries across the whole site."
       />
 

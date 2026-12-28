@@ -209,7 +209,7 @@ const Status = () => {
   const [refreshing, setRefreshing] = useState(false);
   const [autoInterval, setAutoInterval] = useState<number>(0);
   const [isOwner, setIsOwner] = useState(false);
-  const [pageTitle, setPageTitle] = useState("WardenMC Status");
+  const [pageTitle, setPageTitle] = useState("WardenHQ Status");
   const [pageSubtitle, setPageSubtitle] = useState("Live uptime — automated checks every 5 minutes.");
   const [pageFootnote, setPageFootnote] = useState("");
   const [services, setServices] = useState<Service[]>(DEFAULT_SERVICES);
@@ -290,7 +290,7 @@ const Status = () => {
   };
 
   useEffect(() => {
-    document.title = "Status — WardenMC";
+    document.title = "Status — WardenHQ";
 
     supabase.auth.getUser().then(({ data: { user } }) => {
       if (!user) return;

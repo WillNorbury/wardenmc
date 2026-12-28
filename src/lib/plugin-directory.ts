@@ -354,7 +354,7 @@ export async function loadPluginDirectory(userId?: string | null) {
     const profile = row.user_id ? profiles.get(row.user_id) : undefined;
     const ratingInfo = ratingMap.get(row.id) ?? { avg: 0, count: 0 };
     const verified = Boolean(profile?.verified || (row.user_id && staffIds.has(row.user_id)));
-    const developerName = profile?.display_name || profile?.mc_username || row.author || "WardenMC Community";
+    const developerName = profile?.display_name || profile?.mc_username || row.author || "WardenHQ Community";
     const platforms = [
       ...new Set((row.platforms?.length ? row.platforms : row.platform ? [row.platform] : []).map(normalizePlatform)),
     ];

@@ -3,16 +3,16 @@ import LegalPage, { type LegalDoc } from "@/components/site/LegalPage";
 
 const doc: LegalDoc = {
   path: "/privacy",
-  eyebrow: "WardenMC · Legal",
+  eyebrow: "WardenHQ · Legal",
   title: "Privacy",
   highlight: "Policy",
-  intro: "What WardenMC collects, what is public, why we use information and how to contact us about your privacy.",
-  seoDescription: "WardenMC Privacy Policy explaining account data, public content, applications, cookies, visitor analytics and connected services.",
+  intro: "What WardenHQ collects, what is public, why we use information and how to contact us about your privacy.",
+  seoDescription: "WardenHQ Privacy Policy explaining account data, public content, applications, cookies, visitor analytics and connected services.",
   updated: "27 December 2026",
   sections: [
     { id: "scope", heading: "1. Who this policy covers", body: [
-      "This policy describes the WardenMC website and related community features, also branded Warden Network. WardenMC’s operating team is responsible for the information it collects through these features. Independent Minecraft servers, plugin creators and external websites may have their own policies.",
-      "The service operator is WardenMC, based in Australia. References to WardenMC do not imply a particular company registration. This policy describes our practices; it is not a certification of compliance with every privacy law.",
+      "This policy describes the WardenHQ website and related community features, also branded Warden Network. WardenHQ’s operating team is responsible for the information it collects through these features. Independent Minecraft servers, plugin creators and external websites may have their own policies.",
+      "The service operator is WardenHQ, based in Australia. References to WardenHQ do not imply a particular company registration. This policy describes our practices; it is not a certification of compliance with every privacy law.",
       <>For privacy questions or requests, contact the team through the <Link to="/support">Support Centre</Link>. Our <Link to="/terms">Terms of Service</Link> explain the rules for using the services.</>,
     ] },
     { id: "information", heading: "2. Information you provide", body: [
@@ -22,7 +22,7 @@ const doc: LegalDoc = {
     ] },
     { id: "technical", heading: "3. Security and service records", body: [
       "We use account and device records to verify sign-ins, recognise trusted devices and protect restricted features. These include a browser device identifier, user-agent information, verification records and session information. Service and moderation records may also contain account identifiers, action details, timestamps and request information needed to investigate errors or misuse.",
-      "The sign-up screen records sign-up views and completions in WardenMC’s own service records with a session identifier held in session storage. This is separate from Lovable’s visitor analytics described below.",
+      "The sign-up screen records sign-up views and completions in WardenHQ’s own service records with a session identifier held in session storage. This is separate from Lovable’s visitor analytics described below.",
       "Email delivery records can contain recipient addresses, template details and delivery or failure status so the team can manage notifications and investigate delivery problems.",
     ] },
     { id: "purposes", heading: "4. Why we use information", body: [

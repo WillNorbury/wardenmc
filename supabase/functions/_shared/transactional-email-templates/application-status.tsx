@@ -41,7 +41,7 @@ const Email = ({
             </Section>
           )}
           <Button style={{ ...button, backgroundColor: accent }} href={dashboardUrl}>
-            Visit WardenMC
+            Visit WardenHQ
           </Button>
           <Text style={footer}>— Warden Network Staff</Text>
         </Container>

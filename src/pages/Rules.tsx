@@ -15,7 +15,7 @@ const Rules = () => {
   const [sections, setSections] = useState<Section[]>([]);
 
   useEffect(() => {
-    document.title = "Rules — WardenMC";
+    document.title = "Rules — WardenHQ";
   }, []);
 
   useEffect(() => {
@@ -33,8 +33,8 @@ const Rules = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <SEO
-        title="Rules — WardenMC"
-        description="WardenMC Network rules for community conduct, chat, advertising, content safety, and staff enforcement."
+        title="Rules — WardenHQ"
+        description="WardenHQ Network rules for community conduct, chat, advertising, content safety, and staff enforcement."
         path="/rules"
       />
       
@@ -44,9 +44,9 @@ const Rules = () => {
           <div className="absolute inset-0 bg-grid opacity-[0.08]" />
           <div className="container relative text-center">
             <Badge variant="secondary" className="mb-4 text-primary border-primary/40"><ShieldCheck className="h-3 w-3 mr-1" /> Code of Conduct</Badge>
-            <h1 className="font-display text-4xl md:text-6xl font-black mb-3">🩸 <span className="text-gradient">WardenMC</span> Network Rules</h1>
+            <h1 className="font-display text-4xl md:text-6xl font-black mb-3">🩸 <span className="text-gradient">WardenHQ</span> Network Rules</h1>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              <em>By participating in WardenMC, you agree to follow these rules.</em>
+              <em>By participating in WardenHQ, you agree to follow these rules.</em>
             </p>
           </div>
         </section>
@@ -80,8 +80,8 @@ const Rules = () => {
           })}
 
           <blockquote className="border-l-2 border-primary pl-5 space-y-2 text-sm text-muted-foreground">
-            <p>⚠️ By remaining in WardenMC, you agree to follow these rules.</p>
-            <p>🩸 <strong className="text-foreground">WardenMC</strong> — <em>Built for the community.</em></p>
+            <p>⚠️ By remaining in WardenHQ, you agree to follow these rules.</p>
+            <p>🩸 <strong className="text-foreground">WardenHQ</strong> — <em>Built for the community.</em></p>
           </blockquote>
         </div>
       </main>

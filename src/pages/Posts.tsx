@@ -105,7 +105,7 @@ const Posts = () => {
             <h1 className="font-display text-7xl leading-none md:text-8xl">
               THE <span className="text-gradient">FEED</span>
             </h1>
-            <p className="text-muted-foreground">What's happening across WardenMC.</p>
+            <p className="text-muted-foreground">What's happening across WardenHQ.</p>
           </div>
           <div className="flex items-center gap-2">
             <Button variant="ghost" size="icon" onClick={load} aria-label="Refresh posts">

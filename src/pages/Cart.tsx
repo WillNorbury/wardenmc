@@ -49,7 +49,7 @@ const Cart = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <SEO title="Your Cart — WardenMC" description="Review the items in your WardenMC cart." path="/cart" />
+      <SEO title="Your Cart — WardenHQ" description="Review the items in your WardenHQ cart." path="/cart" />
       
       <main className="container mx-auto max-w-5xl px-4 pb-16 pt-10">
         <h1 className="mb-6 flex items-center gap-2 font-display text-3xl font-bold">

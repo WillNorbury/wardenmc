@@ -12,8 +12,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { hasSeenIntro, withIntroSeen } from "@/lib/intro";
 import brandIcon from "@/assets/warden-network-icon.png";
 
-const INTRO_SRC = "/wardenmc-intro.mp4";
-const INTRO_POSTER = "/wardenmc-intro-poster.jpg";
+const INTRO_SRC = "/wardenhq-intro.mp4";
+const INTRO_POSTER = "/wardenhq-intro-poster.jpg";
 // The intro is a site tour, so it never covers the sign-in screens or the Admin console.
 const HIDDEN_PREFIXES = ["/auth", "/reset-password", "/admin"];
 
@@ -65,7 +65,7 @@ export const IntroVideoGate = () => {
             autoPlay
             muted
             playsInline
-            aria-label="WardenMC welcome tour"
+            aria-label="WardenHQ welcome tour"
             className="h-full w-full object-contain"
             onLoadedMetadata={(e) => setProgress(0)}
             onTimeUpdate={(e) => {
@@ -95,7 +95,7 @@ export const IntroVideoGate = () => {
             />
             <div className="space-y-1">
               <DialogTitle className="text-lg font-bold leading-tight">
-                Welcome to WardenMC
+                Welcome to WardenHQ
               </DialogTitle>
               <DialogDescription className="text-sm text-muted-foreground">
                 A Minecraft community, guarded. Here is a quick look around.

@@ -47,10 +47,10 @@ describe("renderModuleMessage", () => {
     expect(
       renderModuleMessage("Welcome {user} to {server}! #{membercount}", {
         user: "@will",
-        server: "WardenMC",
+        server: "WardenHQ",
         membercount: "42",
       }),
-    ).toBe("Welcome @will to WardenMC! #42");
+    ).toBe("Welcome @will to WardenHQ! #42");
   });
 });
 

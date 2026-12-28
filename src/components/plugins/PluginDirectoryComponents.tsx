@@ -276,7 +276,7 @@ export const DeveloperCard = ({ developer }: { developer: PluginDeveloper }) => 
           <div className="text-sm text-muted-foreground">@{developer.username}</div>
         </div>
       </div>
-      <p className="mt-4 line-clamp-3 min-h-[3.75rem] text-sm leading-5 text-muted-foreground">{developer.bio || "Building plugins and tools for the WardenMC community."}</p>
+      <p className="mt-4 line-clamp-3 min-h-[3.75rem] text-sm leading-5 text-muted-foreground">{developer.bio || "Building plugins and tools for the WardenHQ community."}</p>
       <div className="mt-auto grid grid-cols-3 gap-2 border-y border-border/70 py-4 text-center">
         <div><div className="font-display text-base font-bold">{developer.pluginCount}</div><div className="text-[10px] uppercase text-muted-foreground">Plugins</div></div>
         <div><div className="font-display text-base font-bold">{formatCompactNumber(developer.downloads)}</div><div className="text-[10px] uppercase text-muted-foreground">Downloads</div></div>

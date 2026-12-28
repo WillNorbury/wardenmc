@@ -161,7 +161,7 @@ describe("site right-click actions", () => {
     const onClose = vi.fn();
     render(<MemoryRouter><SiteContextMenu><Lightbox src="/image.png" alt="Preview image" onClose={onClose} /></SiteContextMenu></MemoryRouter>);
     fireEvent.contextMenu(screen.getByRole("img", { name: "Preview image" }));
-    const menu = await screen.findByRole("menu", { name: "WardenMC right-click menu" });
+    const menu = await screen.findByRole("menu", { name: "WardenHQ right-click menu" });
     fireEvent.keyDown(menu, { key: "Escape" });
     expect(onClose).not.toHaveBeenCalled();
   });

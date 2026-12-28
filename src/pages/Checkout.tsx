@@ -39,7 +39,7 @@ const Checkout = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <SEO title="Checkout — WardenMC" description="Review and place your WardenMC order." path="/checkout" />
+      <SEO title="Checkout — WardenHQ" description="Review and place your WardenHQ order." path="/checkout" />
       
       <main className="container mx-auto max-w-4xl px-4 pb-16 pt-10">
         <Link to="/cart" className="mb-4 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">

@@ -25,8 +25,9 @@ function handler(name: string, dependencies: Record<string, unknown>) {
 
 function chain(result: unknown) {
   const q: Record<string, unknown> = {};
-  for (const key of ["select", "eq", "is", "gt", "order", "limit", "in"]) q[key] = () => q;
+  for (const key of ["select", "eq", "is", "gt", "order", "limit", "in", "delete"]) q[key] = () => q;
   q.maybeSingle = async () => result;
+  q.single = async () => result;
   q.then = (resolve: (value: unknown) => unknown) => Promise.resolve(result).then(resolve);
   return q;
 }
@@ -39,9 +40,9 @@ describe("website finding protections", () => {
   });
 
   it("does not trust a device or approve a session when email delivery fails", async () => {
-    const trust = vi.fn(), approve = vi.fn(), insert = vi.fn(async () => ({ error: null }));
-    const from = (table: string) => table === "trusted_devices" ? { ...chain({ data: null }), upsert: trust } : table === "verified_device_sessions" ? { upsert: approve } : { ...chain({ data: null }), insert };
-    const run = handler("device-verify", { createClient: () => ({ from, auth: { getUser: async () => ({ data: { user: { id: "member", email: "test@example.test" } } }) } }), sendTemplateEmail: async () => ({ sent: false }) });
+    const trust = vi.fn(), approve = vi.fn();
+    const from = (table: string) => table === "trusted_devices" ? { ...chain({ data: null }), upsert: trust } : table === "verified_device_sessions" ? { upsert: approve } : table === "login_verifications" ? { ...chain({ data: null }), insert: () => chain({ data: { id: "verification" }, error: null }) } : { ...chain({ data: null }) };
+    const run = handler("device-verify", { createClient: () => ({ from, auth: { getClaims: async () => ({ data: { claims: { sub: "member" } }, error: null }), getUser: async () => ({ data: { user: { id: "member", email: "test@example.test" } } }) } }), sendTemplateEmail: async () => ({ sent: false }) });
     const result = await run({ action: "check", device_id: "new-device", session_id: "forged-session" });
     expect(result.status).toBe(503);
     expect(trust).not.toHaveBeenCalled();
@@ -52,7 +53,7 @@ describe("website finding protections", () => {
     const approve = vi.fn(async () => ({ error: null }));
     const device = { id: "device-row", trusted_until: new Date(Date.now() + 30_000).toISOString(), ip: null };
     const from = (table: string) => table === "trusted_devices" ? { ...chain({ data: device }), update: () => chain({ error: null }) } : { upsert: approve };
-    const run = handler("device-verify", { createClient: () => ({ from, auth: { getUser: async () => ({ data: { user: { id: "member" } } }) } }) });
+    const run = handler("device-verify", { createClient: () => ({ from, auth: { getClaims: async () => ({ data: { claims: { sub: "member" } }, error: null }), getUser: async () => ({ data: { user: { id: "member" } } }) } }) });
     expect((await run({ action: "check", device_id: "trusted-device", session_id: "forged-session" })).status).toBe(200);
     expect(approve).toHaveBeenCalledWith(expect.objectContaining({ session_id: sessionId, user_id: "member", device_id: "trusted-device" }), { onConflict: "session_id" });
   });

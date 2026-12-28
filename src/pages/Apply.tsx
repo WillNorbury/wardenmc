@@ -106,7 +106,7 @@ const Apply = ({ fixedSlug, applicationPath }: { fixedSlug?: string; application
       />
       <section className="aurora border-b border-border/60 mb-10">
         <div className="container max-w-4xl py-12 md:py-16">
-          <div className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-accent">WardenMC · Applications</div>
+          <div className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-accent">WardenHQ · Applications</div>
           <h1 className="font-display text-7xl leading-none md:text-8xl">
             JOIN THE <span className="text-gradient">TEAM</span>
           </h1>
@@ -144,7 +144,7 @@ const Apply = ({ fixedSlug, applicationPath }: { fixedSlug?: string; application
                 <Badge variant="outline">Partnerships open</Badge>
               </div>
               <div className="font-display font-bold text-xl">
-                Run a Minecraft server? <span className="text-gradient">Become a WardenMC Partner.</span>
+                Run a Minecraft server? <span className="text-gradient">Become a WardenHQ Partner.</span>
               </div>
               <p className="text-sm text-muted-foreground mt-1">
                 Get your server listed on our Partners page with live status, cross-promote your
@@ -409,7 +409,7 @@ const ApplyForm = ({
           >
             <ArrowLeft className="h-4 w-4" /> All applications
           </button>
-          <div className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-accent">WardenMC · {type.label} Application</div>
+          <div className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-accent">WardenHQ · {type.label} Application</div>
           <h1 className="font-display text-6xl leading-none md:text-7xl">
             APPLY AS <span className="text-gradient">{type.label.toUpperCase()}</span>
           </h1>
@@ -788,7 +788,7 @@ const PartnerApplyForm = ({
           >
             <ArrowLeft className="h-4 w-4" /> All applications
           </button>
-          <div className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-accent">WardenMC · Partner Application</div>
+          <div className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-accent">WardenHQ · Partner Application</div>
           <h1 className="font-display text-6xl leading-none md:text-7xl">
             BECOME A <span className="text-gradient">PARTNER</span>
           </h1>

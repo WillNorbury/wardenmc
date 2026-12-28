@@ -205,7 +205,7 @@ const Partners = () => {
                   Run a Minecraft server?
                 </h2>
                 <p className="text-sm text-muted-foreground mt-1">
-                  Become a WardenMC Partner and get listed here, plus a partner role and perks.
+                  Become a WardenHQ Partner and get listed here, plus a partner role and perks.
                 </p>
               </div>
               <Button asChild className="shrink-0">

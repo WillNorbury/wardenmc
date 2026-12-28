@@ -35,7 +35,7 @@ const QUICK = [
 const CATEGORIES = [
   { label: "Servers", to: "/network?view=servers", icon: Server, desc: "Minecraft servers to join" },
   { label: "Plugins", to: "/plugins", icon: Puzzle, desc: "Tools for your server" },
-  { label: "Gamemodes", to: "/network?view=gamemodes", icon: Gamepad2, desc: "Ways to play on WardenMC" },
+  { label: "Gamemodes", to: "/network?view=gamemodes", icon: Gamepad2, desc: "Ways to play on WardenHQ" },
   { label: "Community", to: "#community", icon: Users, desc: "Discord, members & more" },
   { label: "Posts", to: "/posts", icon: MessageSquare, desc: "What players are saying" },
   { label: "Organizations", to: "/organizations", icon: Building2, desc: "Teams building together" },
@@ -132,7 +132,7 @@ export default function Discover() {
   const [partners, setPartners] = useState<PartnerRow[]>([]);
   const [streams, setStreams] = useState<Stream[]>([]);
 
-  useEffect(() => { document.title = "Discover — WardenMC"; }, []);
+  useEffect(() => { document.title = "Discover — WardenHQ"; }, []);
 
   const load = async () => {
     setLoading(true);
@@ -208,10 +208,10 @@ export default function Discover() {
 
   return (
     <div className="pb-10">
-      <PageHero eyebrow="Discover" title="Discover" highlight="WardenMC" description="Explore servers, plugins, creators, community content and more.">
+      <PageHero eyebrow="Discover" title="Discover" highlight="WardenHQ" description="Explore servers, plugins, creators, community content and more.">
         <form onSubmit={onSearch} className="relative max-w-2xl" role="search">
           <SearchIcon className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
-          <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search plugins, players, posts, partners…" aria-label="Search WardenMC" className="h-14 rounded-lg pl-12 pr-28 text-base" />
+          <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search plugins, players, posts, partners…" aria-label="Search WardenHQ" className="h-14 rounded-lg pl-12 pr-28 text-base" />
           <Button type="submit" className="absolute right-2 top-1/2 -translate-y-1/2">Search</Button>
         </form>
         <div className="mt-5 flex flex-wrap gap-2">
@@ -241,7 +241,7 @@ export default function Discover() {
         {loading ? <Loading n={6} /> : trending.length ? <Grid>{trending}</Grid> : <Empty text="Nothing trending yet — check back soon." />}
       </Section>
 
-      <Section icon={<Star className="h-6 w-6" />} title="Featured on WardenMC">
+      <Section icon={<Star className="h-6 w-6" />} title="Featured on WardenHQ">
         {loading ? <Loading n={4} /> : featured.length
           ? <div className="rounded-xl border border-primary/20 bg-primary/5 p-4 md:p-6"><div className="grid gap-4 sm:grid-cols-2">{featured}</div></div>
           : <Empty text="No featured picks right now." />}
@@ -257,7 +257,7 @@ export default function Discover() {
         </Section>
       )}
 
-      <Section icon={<Compass className="h-6 w-6" />} title="New on WardenMC">
+      <Section icon={<Compass className="h-6 w-6" />} title="New on WardenHQ">
         <div className="space-y-8">
           {fresh.filter((f) => !f.hidden).map((f) => (
             <div key={f.title}>

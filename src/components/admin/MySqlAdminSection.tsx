@@ -78,11 +78,11 @@ const SNIPPETS: { title: string; sql: string }[] = [
 const WRITE_SNIPPETS: { title: string; sql: string }[] = [
   {
     title: "Lift a ban (set inactive)",
-    sql: "UPDATE litebans_bans\nSET active = 0, removed_by_name = 'WardenMC Web', removed_by_reason = 'Lifted via admin panel', removed_by_date = UNIX_TIMESTAMP() * 1000\nWHERE uuid = '<UUID>' AND active = 1;",
+    sql: "UPDATE litebans_bans\nSET active = 0, removed_by_name = 'WardenHQ Web', removed_by_reason = 'Lifted via admin panel', removed_by_date = UNIX_TIMESTAMP() * 1000\nWHERE uuid = '<UUID>' AND active = 1;",
   },
   {
     title: "Lift a mute (set inactive)",
-    sql: "UPDATE litebans_mutes\nSET active = 0, removed_by_name = 'WardenMC Web', removed_by_reason = 'Lifted via admin panel', removed_by_date = UNIX_TIMESTAMP() * 1000\nWHERE uuid = '<UUID>' AND active = 1;",
+    sql: "UPDATE litebans_mutes\nSET active = 0, removed_by_name = 'WardenHQ Web', removed_by_reason = 'Lifted via admin panel', removed_by_date = UNIX_TIMESTAMP() * 1000\nWHERE uuid = '<UUID>' AND active = 1;",
   },
   {
     title: "Edit a ban reason",

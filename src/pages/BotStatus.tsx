@@ -79,7 +79,7 @@ const BotStatus = () => {
   }, []);
 
   useEffect(() => {
-    document.title = "WardenBot Status — WardenMC";
+    document.title = "WardenBot Status — WardenHQ";
     load(true);
     const id = window.setInterval(() => load(false), REFRESH_MS);
     return () => window.clearInterval(id);

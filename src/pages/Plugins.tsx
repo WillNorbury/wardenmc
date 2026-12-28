@@ -124,14 +124,14 @@ export default function Plugins() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SEO title="Plugin Directory — WardenMC" description="Discover plugins built for Minecraft servers, networks, and communities." path="/plugins" />
+      <SEO title="Plugin Directory — WardenHQ" description="Discover plugins built for Minecraft servers, networks, and communities." path="/plugins" />
       
       <main className="pb-20 pt-10">
         <section className="aurora border-b border-border/60">
           <div className="container max-w-[1400px] py-10 md:py-14">
             <DirectoryNav active="plugins" />
             <div className="max-w-3xl py-9">
-              <div className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-accent">WardenMC · Directory</div>
+              <div className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-accent">WardenHQ · Directory</div>
               <h1 className="font-display text-7xl leading-none md:text-8xl">PLUGIN <span className="text-gradient">DIRECTORY</span></h1>
               <p className="mt-3 text-base text-muted-foreground md:text-lg">Discover plugins built for Minecraft servers, networks, and communities.</p>
             </div>
@@ -154,14 +154,14 @@ export default function Plugins() {
 
           {!loading && featuredFallback.length > 0 && (
             <section className="py-10">
-              <div className="mb-5 flex items-end justify-between gap-4"><div><div className="flex items-center gap-2 text-primary"><Sparkles className="h-4 w-4" /><span className="text-xs font-semibold uppercase">Curated by WardenMC</span></div><h2 className="mt-1 font-display text-2xl font-bold">Featured Plugins</h2></div></div>
+              <div className="mb-5 flex items-end justify-between gap-4"><div><div className="flex items-center gap-2 text-primary"><Sparkles className="h-4 w-4" /><span className="text-xs font-semibold uppercase">Curated by WardenHQ</span></div><h2 className="mt-1 font-display text-2xl font-bold">Featured Plugins</h2></div></div>
               <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">{featuredFallback.map((plugin) => <FeaturedPluginCard key={plugin.id} plugin={plugin} />)}</div>
             </section>
           )}
 
           <section className="border-t border-border/70 pt-10">
             <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-              <div><h2 className="font-display text-2xl font-bold">All Plugins</h2><p className="mt-1 text-sm text-muted-foreground">Browse every published plugin in the WardenMC ecosystem.</p></div>
+              <div><h2 className="font-display text-2xl font-bold">All Plugins</h2><p className="mt-1 text-sm text-muted-foreground">Browse every published plugin in the WardenHQ ecosystem.</p></div>
               {activeFilterCount > 0 && <Button variant="ghost" onClick={clearFilters}>Clear Filters</Button>}
             </div>
             <div className="flex flex-col gap-7 lg:flex-row">

@@ -82,7 +82,7 @@ const Dashboard = () => {
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    document.title = "Dashboard — WardenMC";
+    document.title = "Dashboard — WardenHQ";
   }, []);
 
   useEffect(() => {
@@ -168,7 +168,7 @@ const Dashboard = () => {
       
       <main className="flex-1">
         <header className="container max-w-5xl pt-12 pb-10">
-          <p className="mb-3 text-sm font-semibold text-primary">WARDENMC</p>
+          <p className="mb-3 text-sm font-semibold text-primary">WARDENHQ</p>
           <h1 className="font-display text-5xl sm:text-6xl">
             Dash<span className="text-gradient">board</span>
           </h1>

@@ -366,7 +366,7 @@ const PluginDetail = () => {
                 <ArrowLeft className="h-4 w-4 mr-1" /> Back to plugins
               </Link>
             </Button>
-            <div className="mb-3 text-xs font-semibold uppercase text-primary">WARDENMC • PLUGIN DIRECTORY</div>
+            <div className="mb-3 text-xs font-semibold uppercase text-primary">WARDENHQ • PLUGIN DIRECTORY</div>
           </div>
         </section>
 

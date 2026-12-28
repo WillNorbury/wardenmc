@@ -216,7 +216,7 @@ export const PageHero = ({
     <div className="container relative max-w-[1400px] py-10 md:py-14">
       <Reveal className="max-w-3xl">
         <div className="mb-3 flex items-center gap-1 text-xs font-semibold uppercase tracking-widest text-primary">
-          WARDENMC{eyebrow && <> • {eyebrow}</>}
+          WARDENHQ{eyebrow && <> • {eyebrow}</>}
         </div>
         <h1 className="font-display text-4xl md:text-5xl font-black tracking-tight mb-3">
           {title} {highlight && <span className="text-primary">{highlight}</span>}

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/** Shared WardenMC page header band — matches the Plugin Directory look. */
+/** Shared WardenHQ page header band — matches the Plugin Directory look. */
 export default function PageHeader({
   eyebrow,
   title,
@@ -20,7 +20,7 @@ export default function PageHeader({
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-3xl">
             <div className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-accent">
-              WardenMC · {eyebrow}
+              WardenHQ · {eyebrow}
             </div>
             <h1 className="font-display text-6xl leading-none md:text-7xl break-words">
               {title}
