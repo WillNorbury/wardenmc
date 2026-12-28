@@ -1760,8 +1760,8 @@ const StatusTab = () => {
                   {
                     key: "bot",
                     name: "WardenBot",
-                    desc: "Discord bot · warden.rip/bot",
-                    url: "https://warden.rip/bot",
+                    desc: "Discord bot · wardenhq.xyz/bot",
+                    url: "https://wardenhq.xyz/bot",
                   },
                 ]),
         }));

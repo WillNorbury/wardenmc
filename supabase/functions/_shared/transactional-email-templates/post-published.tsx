@@ -14,7 +14,7 @@ interface Props {
 const Email = ({
   authorName = 'there',
   content = '',
-  postUrl = 'https://warden.rip/posts',
+  postUrl = 'https://wardenhq.xyz/posts',
 }: Props) => (
   <Html lang="en" dir="ltr">
     <Head />
@@ -41,7 +41,7 @@ export const template = {
   previewData: {
     authorName: 'Steve',
     content: 'Two new Minehut servers are live — come join us!',
-    postUrl: 'https://warden.rip/posts',
+    postUrl: 'https://wardenhq.xyz/posts',
   },
 } satisfies TemplateEntry
 

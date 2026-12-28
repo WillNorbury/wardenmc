@@ -35,7 +35,7 @@ const FEATURES = [
 ];
 
 const LINKS = [
-  { label: "Website", href: "https://warden.rip" },
+  { label: "Website", href: "https://wardenhq.xyz" },
   { label: "Main Discord Server", href: "https://discord.warden.rip" },
   { label: "Discord TOS", href: "https://discord.com/tos" },
   { label: "Bot Dashboard", href: "https://bot.warden.rip" },

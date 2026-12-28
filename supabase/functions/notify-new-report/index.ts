@@ -101,7 +101,7 @@ Deno.serve(async (req) => {
           reason: report.reason,
           details: report.details ?? "",
           reporterName,
-          adminUrl: "https://warden.rip/admin?tab=reports",
+          adminUrl: "https://wardenhq.xyz/admin?tab=reports",
         },
       },
     });

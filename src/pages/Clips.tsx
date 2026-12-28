@@ -169,7 +169,7 @@ export default function Clips() {
       const response = await fetch(sharePath).catch(() => null);
       const html = response?.ok ? await response.text() : "";
       const hasPreview = html.includes(`<meta name="warden-clip-id" content="${clip.id}">`);
-      await navigator.clipboard.writeText(`https://warden.rip${sharePath}`);
+      await navigator.clipboard.writeText(`https://wardenhq.xyz${sharePath}`);
       toast.success(hasPreview ? "Clip share link copied" : "Clip share link copied — Discord preview available after the next site publish");
     } catch { toast.error("Could not copy the link."); }
   }

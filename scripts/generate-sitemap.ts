@@ -5,7 +5,7 @@ import { resolve } from "path"
 import { customApplicationPathError } from "../src/lib/application-paths"
 import { dupeHSlugError } from "../src/lib/dupeh-pages"
 
-const BASE_URL = "https://warden.rip"
+const BASE_URL = "https://wardenhq.xyz"
 
 interface SitemapEntry {
   path: string

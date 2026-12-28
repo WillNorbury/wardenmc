@@ -2,16 +2,16 @@
 
 The official website for **Warden Network** — a Minecraft community and plugin directory with a server listing, game modes, organizations, community clips and streams, a Discord bot, staff applications, partner listings, player support and an admin panel.
 
-**Version:** rolling release. Changes are dated in the [Changelog](https://warden.rip/changelog) (`changelog_entries`) and `public/release-notes.json`; `public/version.json` carries a per-build stamp written by `scripts/generate-version.ts`. `package.json` carries a tracking version (`5.15.7`) and is not a release tag.
+**Version:** rolling release. Changes are dated in the [Changelog](https://wardenhq.xyz/changelog) (`changelog_entries`) and `public/release-notes.json`; `public/version.json` carries a per-build stamp written by `scripts/generate-version.ts`. `package.json` carries a tracking version (`5.15.7`) and is not a release tag.
 
 **Live URLs:**
 
-- [warden.rip](https://warden.rip) — primary
-- [www.warden.rip](https://www.warden.rip)
+- [wardenhq.xyz](https://wardenhq.xyz) — primary
+- [www.wardenhq.xyz](https://www.wardenhq.xyz)
 - [carnagemc.net](https://carnagemc.net)
 - [wardennetwork.lovable.app](https://wardennetwork.lovable.app) — published build
 
-Sitemap is generated from public routes only and always points at `https://warden.rip` (see [Sitemap & SEO](#sitemap--seo)).
+Sitemap is generated from public routes only and always points at `https://wardenhq.xyz` (see [Sitemap & SEO](#sitemap--seo)).
 
 ---
 
@@ -314,7 +314,7 @@ public/                 # sitemap.xml, robots.txt, manifest, icons, release-note
 
 ## Sitemap & SEO
 
-`scripts/generate-sitemap.ts` holds the public-route list and writes `public/sitemap.xml` at `https://warden.rip`. Sign-in, profile, admin and other private screens are left out on purpose. Add or remove a public route → update that list, then regenerate (`bun run dev` or `bun run build` does it). Static social metadata lives in `index.html` (`og:title`, `og:description`, `twitter:card`); per-page titles come from `react-helmet-async`.
+`scripts/generate-sitemap.ts` holds the public-route list and writes `public/sitemap.xml` at `https://wardenhq.xyz`. Sign-in, profile, admin and other private screens are left out on purpose. Add or remove a public route → update that list, then regenerate (`bun run dev` or `bun run build` does it). Static social metadata lives in `index.html` (`og:title`, `og:description`, `twitter:card`); per-page titles come from `react-helmet-async`.
 
 ---
 

@@ -18,11 +18,11 @@ function playbackFixture(row: typeof clip | null, method = 'GET') {
 }
 describe('clip share previews', () => {
   it('serves clip-specific metadata with a stable video address, not a storage token', () => {
-    const html = renderClipSharePage(clip, 'https://backend.example.test', 'https://warden.rip/thumbnail.jpg');
+    const html = renderClipSharePage(clip, 'https://backend.example.test', 'https://wardenhq.xyz/thumbnail.jpg');
     const doc = new DOMParser().parseFromString(html, 'text/html');
     expect(doc.querySelector('meta[property="og:title"]')?.getAttribute('content')).toBe(clip.title);
     expect(doc.querySelector('meta[property="og:video"]')?.getAttribute('content')).toBe(`https://backend.example.test/functions/v1/clip-playback-urls?clip=${id}`);
-    expect(doc.querySelector('meta[property="og:image"]')?.getAttribute('content')).toBe('https://warden.rip/thumbnail.jpg');
+    expect(doc.querySelector('meta[property="og:image"]')?.getAttribute('content')).toBe('https://wardenhq.xyz/thumbnail.jpg');
     expect(html).not.toContain('owner/video.mp4');
     expect(MAX_CLIP_SHARE_PAGES).toBeLessThan(50000);
   });
@@ -55,7 +55,7 @@ describe('clip share previews', () => {
   it('copies the dedicated share address rather than the in-app viewer link', () => {
     const source = readFileSync('src/pages/Clips.tsx', 'utf8');
     const copyBody = source.slice(source.indexOf('async function copyLink'), source.indexOf('return <div className="flex min-h-screen flex-col">'));
-    expect(copyBody).toContain('https://warden.rip${sharePath}');
+    expect(copyBody).toContain('https://wardenhq.xyz${sharePath}');
     expect(copyBody).not.toContain('/clips?clip=');
   });
   it('keeps a clip share address resolvable in the app', () => {

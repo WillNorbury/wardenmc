@@ -8,7 +8,7 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 }
 
-const SITE_BASE = 'https://www.warden.rip'
+const SITE_BASE = 'https://wardenhq.xyz'
 const FROM = 'Warden Network News <news@warden.rip>'
 
 const enc = new TextEncoder()

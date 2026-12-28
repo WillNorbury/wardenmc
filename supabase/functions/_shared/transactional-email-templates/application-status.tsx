@@ -18,7 +18,7 @@ const Email = ({
   applicationType = 'staff',
   status = 'updated',
   reviewerNotes = '',
-  dashboardUrl = 'https://warden.rip',
+  dashboardUrl = 'https://wardenhq.xyz',
 }: Props) => {
   const accent =
     status === 'approved' ? 'hsl(160, 84%, 39%)' :

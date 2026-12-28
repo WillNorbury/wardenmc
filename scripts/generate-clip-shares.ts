@@ -16,12 +16,12 @@ async function main() {
   mkdirSync(directory, { recursive: true });
   for (const file of readdirSync(directory)) if (/^[0-9a-f-]+\.html$/i.test(file)) rmSync(resolve(directory, file));
   for (const clip of clips) {
-    const image = clip.id === '90588f73-f7e1-431f-8df2-d8646e8cab1d' ? new URL(thumbnail.url, 'https://warden.rip').href : undefined;
+    const image = clip.id === '90588f73-f7e1-431f-8df2-d8646e8cab1d' ? new URL(thumbnail.url, 'https://wardenhq.xyz').href : undefined;
     writeFileSync(resolve(directory, `${clip.id}.html`), renderClipSharePage(clip, backend, image));
   }
   const sitemapPath = resolve('public/sitemap.xml');
-  let sitemap = readFileSync(sitemapPath, 'utf8').replace(/\s*<url>\s*<loc>https:\/\/warden\.rip\/clip-share\/[^<]+<\/loc>[\s\S]*?<\/url>/g, '');
-  sitemap = sitemap.replace('</urlset>', clips.map(c => `  <url><loc>https://warden.rip/clip-share/${c.id}.html</loc></url>`).join('\n') + '\n</urlset>');
+  let sitemap = readFileSync(sitemapPath, 'utf8').replace(/\s*<url>\s*<loc>https:\/\/(?:warden\.rip|wardenhq\.xyz)\/clip-share\/[^<]+<\/loc>[\s\S]*?<\/url>/g, '');
+  sitemap = sitemap.replace('</urlset>', clips.map(c => `  <url><loc>https://wardenhq.xyz/clip-share/${c.id}.html</loc></url>`).join('\n') + '\n</urlset>');
   writeFileSync(sitemapPath, sitemap);
   console.log(`Generated ${clips.length} clip share pages (cap ${MAX_CLIP_SHARE_PAGES})`);
 }

@@ -20,10 +20,10 @@ describe("live announcement drafts", () => {
     expect(liveAnnouncementSchema.safeParse(DEFAULT_LIVE_ANNOUNCEMENT).success).toBe(true);
   });
   it("exports the actual edited stream link and message without executing user HTML", () => {
-    const draft = { ...DEFAULT_LIVE_ANNOUNCEMENT, message: '<script>alert("bad")</script>', streamUrl: "https://warden.rip/live" };
+    const draft = { ...DEFAULT_LIVE_ANNOUNCEMENT, message: '<script>alert("bad")</script>', streamUrl: "https://wardenhq.xyz/live" };
     const html = buildAnnouncementHtml(draft, { background: "canvas", panel: "canvas", text: "canvastext", muted: "graytext", primary: "highlight", onPrimary: "highlighttext", border: "graytext" });
     expect(html).not.toContain("<script>");
     expect(html).toContain("&lt;script&gt;");
-    expect(buildAnnouncementText(draft)).toContain("Watch live: https://warden.rip/live");
+    expect(buildAnnouncementText(draft)).toContain("Watch live: https://wardenhq.xyz/live");
   });
 });

@@ -14,9 +14,9 @@ describe("website Twitch watching", () => {
     expect(parseTwitchWatch(new URLSearchParams("v=live:bad/login"))).toBeNull();
   });
   it("embeds Twitch on the current website host", () => {
-    const live = new URL(twitchEmbedUrl("will_norbury", "live", "warden.rip"));
+    const live = new URL(twitchEmbedUrl("will_norbury", "live", "wardenhq.xyz"));
     expect(live.searchParams.get("channel")).toBe("will_norbury");
-    expect(live.searchParams.get("parent")).toBe("warden.rip");
+    expect(live.searchParams.get("parent")).toBe("wardenhq.xyz");
     const vod = new URL(twitchEmbedUrl("will_norbury", "1234", "localhost"));
     expect(vod.searchParams.get("video")).toBe("v1234");
     expect(vod.searchParams.has("channel")).toBe(false);

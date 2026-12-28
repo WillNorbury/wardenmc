@@ -135,7 +135,7 @@ export function LiveAnnouncementDraftSection() {
               {draft.streamTitle && <p className="mb-4 break-words text-lg font-semibold">{draft.streamTitle}</p>}
               <p className="whitespace-pre-wrap break-words leading-7">{draft.message}</p>
               <Button asChild className="my-8 max-w-full h-auto whitespace-normal break-words"><a ref={cta} href={checked.success ? checked.data.streamUrl : undefined} target="_blank" rel="noopener noreferrer">{draft.buttonLabel || "Watch live"}</a></Button>
-              <p ref={muted} className="border-t border-border pt-4 text-xs text-muted-foreground">Warden Network · warden.rip</p>
+              <p ref={muted} className="border-t border-border pt-4 text-xs text-muted-foreground">Warden Network · wardenhq.xyz</p>
             </div>
           </section>
         </div>

@@ -3,6 +3,8 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 const ALLOWED_ORIGINS = new Set([
   "https://xylomc.net",
   "https://www.xylomc.net",
+  "https://wardenhq.xyz",
+  "https://www.wardenhq.xyz",
   "https://warden.rip",
   "https://www.warden.rip",
   "https://alsnetwork.fun",

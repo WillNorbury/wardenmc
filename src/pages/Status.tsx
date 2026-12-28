@@ -69,12 +69,12 @@ const RANGES: { label: string; value: Range }[] = [
 
 const DEFAULT_SERVICES: Service[] = [
   DUPEH_SERVICE,
-  { key: "website", name: "Website", desc: "Main site & dashboard", url: "https://warden.rip" },
+  { key: "website", name: "Website", desc: "Main site & dashboard", url: "https://wardenhq.xyz" },
   { key: "minecraft", name: "Minecraft Server", desc: "mc.warden.rip", url: "" },
   { key: "api", name: "API & Database", desc: "Backend services", url: "" },
   { key: "panel", name: "Panel", desc: "dash.nightly.host", url: "https://dash.nightly.host" },
   { key: "discord", name: "Discord Server", desc: "https://discord.warden.rip", url: "https://discord.warden.rip" },
-  { key: "bot", name: "WardenBot", desc: "Discord bot · warden.rip/bot", url: "https://warden.rip/bot" },
+  { key: "bot", name: "WardenBot", desc: "Discord bot · wardenhq.xyz/bot", url: "https://wardenhq.xyz/bot" },
 ];
 
 const toDayKey = (d: Date) => d.toISOString().slice(0, 10);

@@ -24,7 +24,7 @@ export default function Live() {
     document.title = `${active.label} — Live — Warden Network`;
     const hosts = new Set<string>();
     if (typeof window !== "undefined") hosts.add(window.location.hostname);
-    ["warden.rip", "www.warden.rip", "localhost"].forEach((h) => hosts.add(h));
+    ["wardenhq.xyz", "www.wardenhq.xyz", "warden.rip", "www.warden.rip", "localhost"].forEach((h) => hosts.add(h));
     setParents(Array.from(hosts));
   }, [active.label]);
 

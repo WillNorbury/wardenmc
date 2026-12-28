@@ -69,11 +69,11 @@ Deno.serve(async (req) => {
     // Only links to this site: absolute https on a trusted host, or a site-relative path.
     if (linkUrl) {
       if (linkUrl.startsWith("/") && !linkUrl.startsWith("//") && !linkUrl.startsWith("/\\")) {
-        linkUrl = `https://warden.rip${linkUrl}`;
+        linkUrl = `https://wardenhq.xyz${linkUrl}`;
       } else {
         try {
           const u = new URL(linkUrl);
-          const trusted = ["warden.rip", "www.warden.rip", "carnagemc.net", "wardennetwork.lovable.app"];
+          const trusted = ["wardenhq.xyz", "www.wardenhq.xyz", "warden.rip", "www.warden.rip", "carnagemc.net", "wardennetwork.lovable.app"];
           linkUrl = u.protocol === "https:" && trusted.includes(u.hostname.toLowerCase()) ? u.toString() : undefined;
         } catch { linkUrl = undefined; }
       }

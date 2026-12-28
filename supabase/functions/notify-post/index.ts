@@ -4,7 +4,7 @@ import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { EmailAPIError } from 'npm:@lovable.dev/email-js@0.1.0'
 import { sendTemplateEmail } from '../_shared/transactional-email-templates/send-email.ts'
 
-const SITE_BASE = 'https://warden.rip'
+const SITE_BASE = 'https://wardenhq.xyz'
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {

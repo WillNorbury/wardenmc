@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://warden.rip/sitemap.xml
+Sitemap: https://wardenhq.xyz/sitemap.xml

@@ -18,7 +18,7 @@ const Email = ({
   replierName = 'Someone',
   reply = '',
   originalContent = '',
-  postUrl = 'https://warden.rip/posts',
+  postUrl = 'https://wardenhq.xyz/posts',
 }: Props) => (
   <Html lang="en" dir="ltr">
     <Head />
@@ -49,7 +49,7 @@ export const template = {
     replierName: 'Alex',
     reply: 'This is awesome, joining now!',
     originalContent: 'Two new Minehut servers are live — come join us!',
-    postUrl: 'https://warden.rip/posts',
+    postUrl: 'https://wardenhq.xyz/posts',
   },
 } satisfies TemplateEntry
 

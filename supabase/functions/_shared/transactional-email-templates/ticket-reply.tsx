@@ -18,7 +18,7 @@ const Email = ({
   subject = 'your ticket',
   reply = '',
   staffName = 'Support',
-  ticketUrl = 'https://warden.rip/support',
+  ticketUrl = 'https://wardenhq.xyz/support',
 }: Props) => (
   <Html lang="en" dir="ltr">
     <Head />

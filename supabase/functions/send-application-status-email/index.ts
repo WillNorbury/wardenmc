@@ -27,7 +27,7 @@ interface RequestBody {
   dashboardUrl?: string
 }
 
-const TRUSTED_SITE_HOSTS = new Set(['warden.rip', 'www.warden.rip', 'carnagemc.net', 'wardennetwork.lovable.app'])
+const TRUSTED_SITE_HOSTS = new Set(['wardenhq.xyz', 'www.wardenhq.xyz', 'warden.rip', 'www.warden.rip', 'carnagemc.net', 'wardennetwork.lovable.app'])
 function safeDashboardUrl(value: unknown): string {
   if (typeof value !== 'string') return SITE_URL
   try {

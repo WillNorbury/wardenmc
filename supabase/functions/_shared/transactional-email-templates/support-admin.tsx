@@ -8,7 +8,7 @@ const Email = ({ subject = 'Player question', category = 'General question', bod
       <Container style={{ padding: '28px', maxWidth: '560px' }}>
         <Text>Warden Network Support</Text><Heading>{subject}</Heading>
         <Text>{category}</Text><Text style={{ whiteSpace: 'pre-wrap', lineHeight: '1.6' }}>{body}</Text>
-        <Button href="https://warden.rip/admin?tab=tickets" style={{ backgroundColor: '#005155', color: '#ffffff', borderRadius: '6px', padding: '12px 20px' }}>Open support inbox</Button>
+        <Button href="https://wardenhq.xyz/admin?tab=tickets" style={{ backgroundColor: '#005155', color: '#ffffff', borderRadius: '6px', padding: '12px 20px' }}>Open support inbox</Button>
       </Container>
     </Body>
   </Html>

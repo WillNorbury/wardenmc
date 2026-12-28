@@ -42,7 +42,7 @@ const Footer = () => (
       </nav>
     </div>
     <div className="border-t border-border/40 py-5 text-center text-xs text-muted-foreground">
-      © {new Date().getFullYear()} WardenMC · warden.rip
+      © {new Date().getFullYear()} WardenMC · wardenhq.xyz
     </div>
   </footer>
 );

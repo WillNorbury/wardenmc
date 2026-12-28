@@ -13,7 +13,7 @@ const NONE = "0";
 
 describe("normalizeApplyUrl", () => {
   it("accepts a valid https URL", () => {
-    expect(normalizeApplyUrl("https://warden.rip/apply")).toBe("https://warden.rip/apply");
+    expect(normalizeApplyUrl("https://wardenhq.xyz/apply")).toBe("https://wardenhq.xyz/apply");
   });
   it("trims whitespace", () => {
     expect(normalizeApplyUrl("  https://example.com/join  ")).toBe("https://example.com/join");
@@ -51,15 +51,15 @@ describe("setApplyInput", () => {
     data: { name: "setapply", options: [{ name: "url", type: 3, value: url }] },
   });
   it("parses a valid interaction", () => {
-    expect(setApplyInput(body("https://warden.rip/apply"))).toEqual({
+    expect(setApplyInput(body("https://wardenhq.xyz/apply"))).toEqual({
       guildId: "123456789012345678",
       userId: "234567890123456789",
-      url: "https://warden.rip/apply",
+      url: "https://wardenhq.xyz/apply",
     });
   });
   it("rejects invalid URLs and missing guild", () => {
     expect(setApplyInput(body("http://x.example"))).toBeNull();
-    expect(setApplyInput({ ...body("https://warden.rip/apply"), guild_id: "abc" })).toBeNull();
+    expect(setApplyInput({ ...body("https://wardenhq.xyz/apply"), guild_id: "abc" })).toBeNull();
   });
 });
 
@@ -74,6 +74,6 @@ describe("registrations", () => {
     expect(applyRegistration.dm_permission).toBe(false);
   });
   it("default apply URL is the Warden apply page", () => {
-    expect(DEFAULT_APPLY_URL).toBe("https://warden.rip/apply");
+    expect(DEFAULT_APPLY_URL).toBe("https://wardenhq.xyz/apply");
   });
 });

@@ -1,153 +1,156 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://warden.rip/</loc>
+    <loc>https://wardenhq.xyz/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://warden.rip/information</loc>
+    <loc>https://wardenhq.xyz/information</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://warden.rip/network</loc>
+    <loc>https://wardenhq.xyz/network</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://warden.rip/discover</loc>
+    <loc>https://wardenhq.xyz/discover</loc>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://warden.rip/plugins</loc>
+    <loc>https://wardenhq.xyz/plugins</loc>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://warden.rip/plugins/categories</loc>
+    <loc>https://wardenhq.xyz/plugins/categories</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://warden.rip/plugins/developers</loc>
+    <loc>https://wardenhq.xyz/plugins/developers</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://warden.rip/organizations</loc>
+    <loc>https://wardenhq.xyz/organizations</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://warden.rip/posts</loc>
+    <loc>https://wardenhq.xyz/posts</loc>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://warden.rip/subscribe</loc>
+    <loc>https://wardenhq.xyz/subscribe</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://warden.rip/unsubscribe</loc>
+    <loc>https://wardenhq.xyz/unsubscribe</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://warden.rip/partners</loc>
+    <loc>https://wardenhq.xyz/partners</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://warden.rip/staff</loc>
+    <loc>https://wardenhq.xyz/staff</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://warden.rip/users</loc>
+    <loc>https://wardenhq.xyz/users</loc>
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://warden.rip/discord</loc>
+    <loc>https://wardenhq.xyz/discord</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://warden.rip/bot</loc>
+    <loc>https://wardenhq.xyz/bot</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://warden.rip/bot/commands</loc>
+    <loc>https://wardenhq.xyz/bot/commands</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://warden.rip/forums</loc>
+    <loc>https://wardenhq.xyz/forums</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://warden.rip/forums/how-to-apply-for-staff</loc>
+    <loc>https://wardenhq.xyz/forums/how-to-apply-for-staff</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://warden.rip/live</loc>
+    <loc>https://wardenhq.xyz/live</loc>
     <changefreq>hourly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://warden.rip/clips</loc>
+    <loc>https://wardenhq.xyz/clips</loc>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://warden.rip/dupeh/apply</loc>
+    <loc>https://wardenhq.xyz/dupeh/apply</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://warden.rip/dupeh/media</loc>
+    <loc>https://wardenhq.xyz/dupeh/media</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://warden.rip/dupeh</loc>
+    <loc>https://wardenhq.xyz/dupeh</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://warden.rip/dupeh/status</loc>
+    <loc>https://wardenhq.xyz/dupeh/status</loc>
     <changefreq>hourly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://warden.rip/dupeh/support</loc>
+    <loc>https://wardenhq.xyz/dupeh/support</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://warden.rip/changelog</loc>
+    <loc>https://wardenhq.xyz/changelog</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://warden.rip/creator</loc>
+    <loc>https://wardenhq.xyz/creator</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://warden.rip/builder</loc>
+    <loc>https://wardenhq.xyz/builder</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://warden.rip/partner/apply</loc>
+    <loc>https://wardenhq.xyz/partner/apply</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url><loc>https://wardenhq.xyz/clip-share/451c55f7-3257-4875-a908-4b80f4e3be7f.html</loc></url>
+  <url><loc>https://wardenhq.xyz/clip-share/90588f73-f7e1-431f-8df2-d8646e8cab1d.html</loc></url>
+  <url><loc>https://wardenhq.xyz/clip-share/0c870500-10d2-42b0-91a6-765a8cd84d46.html</loc></url>
 </urlset>

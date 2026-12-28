@@ -12,7 +12,7 @@ const doc: LegalDoc = {
   updated: "27 December 2026",
   sections: [
     { id: "about", heading: "1. About these terms", body: [
-      "WardenMC (also branded Warden Network), ‘we’, ‘us’ and ‘our’, refers to the team operating this website and its community services. ‘You’ means the person using them. These terms cover warden.rip and the WardenMC services linked from it; independent third-party services have their own terms.",
+      "WardenMC (also branded Warden Network), ‘we’, ‘us’ and ‘our’, refers to the team operating this website and its community services. ‘You’ means the person using them. These terms cover wardenhq.xyz and the WardenMC services linked from it; independent third-party services have their own terms.",
       "The service operator is WardenMC, based in Australia. References to WardenMC describe the service operator and do not imply a particular company registration.",
       <>Please read these terms and our <Link to="/privacy">Privacy Policy</Link> before using the services. If you do not agree to these terms, do not use them. Nothing here removes rights that applicable law gives you.</>,
     ] },

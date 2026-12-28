@@ -55,7 +55,7 @@ export const DEFAULT_REPLY_TEXTS = {
   help_rules: "`/rules` — Show the Warden Network server rules",
   help_subscribe: "`/subscribe` — Get website email updates",
   help_unsubscribe: "`/unsubscribe` — Stop website email updates",
-  help_footer: "_Moderation and voice commands are for staff only._ Questions? DM **will_norbury** or visit https://warden.rip/bot",
+  help_footer: "_Moderation and voice commands are for staff only._ Questions? DM **will_norbury** or visit https://wardenhq.xyz/bot",
   // Moderation actions
   softban: "🧽 Softbanned <@{user}> (messages wiped, they can rejoin) — {reason}",
   nick_set: "✏️ Renamed <@{user}> to **{nick}**",

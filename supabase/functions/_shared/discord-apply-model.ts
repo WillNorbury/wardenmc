@@ -1,11 +1,11 @@
 // Pure /setapply + /apply logic (no remote imports, unit-testable).
-export const DEFAULT_APPLY_URL = "https://warden.rip/apply";
+export const DEFAULT_APPLY_URL = "https://wardenhq.xyz/apply";
 export const MAX_APPLY_URL_LEN = 200;
 
 export const setApplyRegistration = {
   name: "setapply", description: "Set the application website link for this server",
   type: 1, dm_permission: false, default_member_permissions: "32",
-  options: [{ type: 3, name: "url", description: "Application website, e.g. https://warden.rip/apply", required: true, max_length: MAX_APPLY_URL_LEN }],
+  options: [{ type: 3, name: "url", description: "Application website, e.g. https://wardenhq.xyz/apply", required: true, max_length: MAX_APPLY_URL_LEN }],
 };
 
 export const applyRegistration = {

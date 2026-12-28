@@ -120,5 +120,7 @@ describe("moderator messages sent by the Discord bot", () => {
     expect(cleanModText("claim at https://evil.example/x or discord.gg/abc")).toBe("claim at [link removed] or [link removed]");
     expect(cleanModText("https://warden.rip@evil.example")).toBe("[link removed]");
     expect(cleanModText("appeal at https://appeals.warden.rip")).toBe("appeal at https://appeals.warden.rip");
+    expect(cleanModText("visit https://wardenhq.xyz/bot")).toBe("visit https://wardenhq.xyz/bot");
+    expect(cleanModText("https://wardenhq.xyz@evil.example")).toBe("[link removed]");
   });
 });

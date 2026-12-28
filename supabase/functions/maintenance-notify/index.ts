@@ -65,8 +65,8 @@ Deno.serve(async (req) => {
 
     const isOn = enabled !== false;
     const headline = isOn
-      ? "🛠️ [Website](https://www.warden.rip) Maintenance"
-      : "✅ [Website](https://www.warden.rip) back online";
+      ? "🛠️ [Website](https://wardenhq.xyz) Maintenance"
+      : "✅ [Website](https://wardenhq.xyz) back online";
     const desc = isOn
       ? message ||
         "Warden Network is entering maintenance mode. The site is temporarily unavailable to visitors. Status page remains accessible at /status."

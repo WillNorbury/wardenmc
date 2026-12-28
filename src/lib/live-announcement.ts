@@ -37,7 +37,7 @@ export function readAnnouncementDraft(value: string | null): LiveAnnouncementDra
 
 export function buildAnnouncementText(draft: LiveAnnouncementDraft) {
   const data = liveAnnouncementSchema.parse(draft);
-  return [data.heading, data.streamTitle, data.message, `${data.buttonLabel}: ${data.streamUrl}`, "Warden Network · https://warden.rip"].filter(Boolean).join("\n\n");
+  return [data.heading, data.streamTitle, data.message, `${data.buttonLabel}: ${data.streamUrl}`, "Warden Network · https://wardenhq.xyz"].filter(Boolean).join("\n\n");
 }
 
 function escapeHtml(value: string) {
@@ -59,6 +59,6 @@ export function buildAnnouncementHtml(draft: LiveAnnouncementDraft, palette: Ema
 ${data.streamTitle ? `<h2 style="font-size:20px">${e(data.streamTitle)}</h2>` : ""}
 <p style="font-size:16px;line-height:1.7;white-space:pre-wrap">${e(data.message).replace(/\n/g, "<br>")}</p>
 <p style="margin:32px 0"><a href="${e(data.streamUrl)}" style="display:inline-block;background:${e(palette.primary)};color:${e(palette.onPrimary)};padding:14px 24px;text-decoration:none;font-weight:bold;border-radius:4px">${e(data.buttonLabel)}</a></p>
-<p style="font-size:13px;color:${e(palette.muted)}">Warden Network · <a style="color:${e(palette.muted)}" href="https://warden.rip">warden.rip</a></p>
+<p style="font-size:13px;color:${e(palette.muted)}">Warden Network · <a style="color:${e(palette.muted)}" href="https://wardenhq.xyz">wardenhq.xyz</a></p>
 </td></tr></table></td></tr></table></body></html>`;
 }

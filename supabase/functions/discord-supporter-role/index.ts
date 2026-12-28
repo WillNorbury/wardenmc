@@ -11,6 +11,7 @@ import { getDiscordBotToken } from '../_shared/discord-token.ts'
 const SUPPORTER_ROLE_ID = '1558635744006897756'
 const STATUS_NEEDLES = [
   'discord.warden.rip',
+  'wardenhq.xyz/discord',
   'warden.rip/discord',
   'discord.gg/ajffxdt7wc',
   '.gg/ajffxdt7wc',

@@ -39,7 +39,7 @@ const Email = ({
   discountFormatted = null,
   bundleSummary = null,
   totalFormatted = '',
-  ticketUrl = 'https://warden.rip/me/orders',
+  ticketUrl = 'https://wardenhq.xyz/me/orders',
 }: Props) => (
   <Html lang="en" dir="ltr">
     <Head />

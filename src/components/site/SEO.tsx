@@ -8,7 +8,7 @@ type SEOProps = {
   type?: "website" | "article";
 };
 
-const SITE_URL = "https://www.warden.rip";
+const SITE_URL = "https://wardenhq.xyz";
 
 export const SEO = ({ title, description, path = "/", image, type = "website" }: SEOProps) => {
   const url = `${SITE_URL}${path}`;

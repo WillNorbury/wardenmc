@@ -11,6 +11,8 @@ describe("member Twitch linking", () => {
     expect(isAllowedOrigin("https://c9d110ee-1d92-4be5-b8fd-699d505d0940.lovableproject.com.attacker.example")).toBe(false);
   });
   it("accepts the website origin but rejects an external callback", () => {
+    expect(isAllowedOrigin("https://wardenhq.xyz")).toBe(true);
+    expect(isAllowedOrigin("https://www.wardenhq.xyz")).toBe(true);
     expect(isAllowedOrigin("https://warden.rip")).toBe(true);
     expect(isAllowedOrigin("https://warden.rip.attacker.example")).toBe(false);
     expect(isAllowedOrigin("https://warden.rip/untrusted")).toBe(false);

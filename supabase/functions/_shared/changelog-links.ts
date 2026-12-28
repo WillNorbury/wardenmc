@@ -1,6 +1,6 @@
 // Update numbers follow the website's published ordering (oldest first).
 export const changelogEntryPath = (number: number) => `/changelog/${number}`;
-export const changelogEntryUrl = (number: number) => `https://warden.rip${changelogEntryPath(number)}`;
+export const changelogEntryUrl = (number: number) => `https://wardenhq.xyz${changelogEntryPath(number)}`;
 
 export async function publishedChangelogNumber(client: { from: (table: string) => any }, entry: { id: string; entry_date: string; created_at: string }): Promise<number> {
   const { count, error } = await client.from('changelog_entries')

@@ -6,7 +6,7 @@ const LINK = /(?:https?:\/\/|www\.|discord\.gg\/|discord(?:app)?\.com\/invite\/)
 const isOwnSite = (link: string) => {
   try {
     const host = new URL(link).hostname.toLowerCase();
-    return host === "warden.rip" || host.endsWith(".warden.rip");
+    return host === "wardenhq.xyz" || host.endsWith(".wardenhq.xyz") || host === "warden.rip" || host.endsWith(".warden.rip");
   } catch {
     return false;
   }

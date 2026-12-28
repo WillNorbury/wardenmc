@@ -79,9 +79,9 @@ export const template = {
     content: 'Join us for a server-wide event with prizes and chaos.',
     priority: 'high',
     coverUrl: null,
-    link: 'https://warden.rip/news',
+    link: 'https://wardenhq.xyz/news',
     siteName: 'Warden Network',
-    newsUnsubscribeUrl: 'https://warden.rip/news/unsubscribe?token=demo',
+    newsUnsubscribeUrl: 'https://wardenhq.xyz/news/unsubscribe?token=demo',
   },
 } satisfies TemplateEntry
 
