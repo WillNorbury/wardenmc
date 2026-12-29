@@ -3,7 +3,8 @@
 - [ ] Announce changelog 05fd7e02-1d91-4683-8b57-ec931b05d952 on Discord — returned 401; requires staff sign-in.
 
 # New Year video remake (2026-12-29)
-- [ ] Replace the homepage New Year video with the WardenHQ version (ending shows wardenhq.xyz) once rendered; check playback, publish a changelog entry and announce it.
+- [x] Replace the homepage New Year video with the WardenHQ version ending on wardenhq.xyz; desktop/phone playback, pause/resume, ending seek and reduced-motion checks pass. Published changelog 76c48f1d-16ce-4730-8ad7-fd85f1386555. Store scene is labelled Design preview; full uninterrupted watch-through not performed.
+- [ ] Announce video-remake changelog 76c48f1d-16ce-4730-8ad7-fd85f1386555 on Discord — returned 401; requires staff sign-in.
 - [x] Rename the WardenMC server directory listing to WardenHQ.
 
 # Security fixes (2026-12-28)
