@@ -1,7 +1,11 @@
+# New Year video remake (2026-12-29)
+- [ ] Replace the homepage New Year video with the WardenHQ version (ending shows wardenhq.xyz) once rendered; check playback, publish a changelog entry and announce it.
+- [x] Rename the WardenMC server directory listing to WardenHQ.
+
 # Security fixes (2026-12-28)
 - [x] Owner-only member email changes and owner-level roles; server-set dates on posts, plugins, releases, server listings, organizations and profiles; verified sign-in for plugin favorites. Checked live in a rolled-back database run; all tests pass.
 - [ ] Announce changelog 4e3a8b71-2284-4b7f-9b73-6bee61e16063 on Discord — needs staff sign-in.
-- [ ] Ask whether the July "Lovable" test account should keep its admin role.
+- [x] The "Lovable" account intentionally keeps its admin role (owner decision).
 
 # Website domain links
 - [x] Move public website, clip-sharing, sitemap, email and bot links to wardenhq.xyz; keep old origins accepted and operational game, Discord and email addresses unchanged. 97 focused tests and desktop browser checks pass; live functions deployed; custom domains await DNS.
