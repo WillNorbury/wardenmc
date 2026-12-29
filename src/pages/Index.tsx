@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Input } from "@/components/ui/input";
 import wardenLogo from "@/assets/wardenhq-logo";
-import newYearVideo from "@/assets/videos/wardenhq-new-year-tour.mp4.asset.json";
+import newYearVideo from "@/assets/videos/wardenhq-new-year-tour-v2.mp4.asset.json";
 import { ChristmasVideo } from "@/components/site/ChristmasVideo";
 import Footer from "@/components/site/Footer";
 import { Button } from "@/components/ui/button";
