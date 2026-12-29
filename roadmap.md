@@ -1,3 +1,7 @@
+# New-device verification email fix (2026-12-29)
+- [x] Fix successful transactional email responses so new-device codes remain valid and post notifications report delivery correctly; regression test, full suite and four function deployments pass.
+- [ ] Announce changelog 05fd7e02-1d91-4683-8b57-ec931b05d952 on Discord — returned 401; requires staff sign-in.
+
 # New Year video remake (2026-12-29)
 - [ ] Replace the homepage New Year video with the WardenHQ version (ending shows wardenhq.xyz) once rendered; check playback, publish a changelog entry and announce it.
 - [x] Rename the WardenMC server directory listing to WardenHQ.

@@ -39,6 +39,23 @@ function loadEdgeFunction(name: string, context: Record<string, unknown>) {
   };
 }
 
+function loadTemplateSender(sendLovableEmail: unknown) {
+  const module = { exports: {} as Record<string, unknown> };
+  const source = readFileSync("supabase/functions/_shared/transactional-email-templates/send-email.ts", "utf8").replace(/^import[^\n]*\n/gm, "");
+  runInNewContext(ts.transpile(source, { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS }), {
+    module,
+    exports: module.exports,
+    Deno: { env: { get: (key: string) => key === "LOVABLE_API_KEY" ? "test-key" : undefined } },
+    React: { createElement: () => ({}) },
+    renderAsync: async (_element: unknown, options?: { plainText?: boolean }) => options?.plainText ? "plain text" : "<p>html</p>",
+    EmailAPIError: MockEmailAPIError,
+    sendLovableEmail,
+    TEMPLATES: { "login-verification": { component: () => null, subject: "Your verification code" } },
+    crypto: { randomUUID: () => "test-idempotency-key" },
+  });
+  return module.exports.sendTemplateEmail as (templateName: string, to: string) => Promise<{ sent: boolean; messageId?: string }>;
+}
+
 function notifyPostFixture(preferences?: Record<string, unknown>) {
   const sendTemplateEmail = vi.fn(async (): Promise<{ sent: boolean; messageId?: string }> => ({ sent: true }));
   const postRows = [
@@ -174,5 +191,18 @@ describe("staff transactional replies", () => {
 
     expect(response.status).toBe(403);
     expect(f.sendTemplateEmail).not.toHaveBeenCalled();
+  });
+});
+
+describe("transactional email delivery", () => {
+  it("returns a successful provider response with its message ID", async () => {
+    const sendLovableEmail = vi.fn(async () => ({ message_id: "provider-message-1" }));
+    const sendTemplateEmail = loadTemplateSender(sendLovableEmail);
+
+    await expect(sendTemplateEmail("login-verification", "member@example.test")).resolves.toEqual({
+      sent: true,
+      messageId: "provider-message-1",
+    });
+    expect(sendLovableEmail).toHaveBeenCalledOnce();
   });
 });

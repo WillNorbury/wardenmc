@@ -109,6 +109,7 @@ export async function sendTemplateEmail(
       },
       { apiKey, sendUrl: Deno.env.get('LOVABLE_SEND_URL') }
     )
+    return { sent: true, messageId: response.message_id }
   } catch (error) {
     if (error instanceof EmailAPIError && error.code === 'recipient_suppressed') {
       return { sent: false, reason: 'recipient_suppressed' }
@@ -116,5 +117,4 @@ export async function sendTemplateEmail(
     throw error
   }
 
-  return { sent: true, messageId: response.message_id }
 }
