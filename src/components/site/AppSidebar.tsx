@@ -14,7 +14,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { useAuth } from "@/lib/auth";
-import logo from "@/assets/warden-network-icon.png";
+import logo from "@/assets/wardenhq-logo";
 import DiscordMark from "./DiscordMark";
 import spectorLogo from "@/assets/spectorclient-logo.png";
 import {

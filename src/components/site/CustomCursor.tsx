@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import wardenIcon from "@/assets/warden-network-icon.png";
+import wardenIcon from "@/assets/wardenhq-logo";
 
 /** One pointer overlay, outside layout and dialog stacking contexts. */
 export function CustomCursor() {

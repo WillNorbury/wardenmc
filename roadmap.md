@@ -1,3 +1,8 @@
+# Official WardenHQ logo (2026-12-29)
+- [x] Replace old website logos and browser/phone icons with the user-supplied crown WardenHQ logo; desktop/phone home, Forums, command directory and sign-in logo checks pass. Published changelog 7e601a95-0d7e-4d39-a072-f46ba64f963a.
+- [ ] Announce logo changelog 7e601a95-0d7e-4d39-a072-f46ba64f963a on Discord — returned 401; requires staff sign-in.
+- [ ] Replace opening, ending and website captures in the New Year video with the official logo, verify playback, and publish and announce a changelog entry. Video revision is rendering.
+
 # New-device verification email fix (2026-12-29)
 - [x] Fix successful transactional email responses so new-device codes remain valid and post notifications report delivery correctly; regression test, full suite and four function deployments pass.
 - [ ] Announce changelog 05fd7e02-1d91-4683-8b57-ec931b05d952 on Discord — returned 401; requires staff sign-in.

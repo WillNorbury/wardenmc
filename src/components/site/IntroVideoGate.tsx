@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
 import { hasSeenIntro, withIntroSeen } from "@/lib/intro";
-import brandIcon from "@/assets/warden-network-icon.png";
+import brandIcon from "@/assets/wardenhq-logo";
 
 const INTRO_SRC = "/wardenhq-intro.mp4";
 const INTRO_POSTER = "/wardenhq-intro-poster.jpg";

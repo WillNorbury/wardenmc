@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ArrowLeft, Search, Terminal } from "lucide-react";
-import logo from "@/assets/warden-network-icon.png";
+import logo from "@/assets/wardenhq-logo";
 import { MODERATION_COMMANDS } from "../../supabase/functions/_shared/discord-command-catalog";
 
 const permissions: Record<string, string> = { "2": "Kick Members", "4": "Ban Members", "16": "Manage Channels", "8192": "Manage Messages", "1099511627776": "Moderate Members", "134217728": "Manage Nicknames", "268435456": "Manage Roles", "4194304": "Mute Members", "8388608": "Deafen Members", "16777216": "Move Members" };

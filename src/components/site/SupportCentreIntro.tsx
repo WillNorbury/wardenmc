@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { supabase } from "@/integrations/supabase/client";
 import { APPEALS_URL } from "@/lib/appeals";
-import guardian from "@/assets/warden-network-icon.png";
+import guardian from "@/assets/wardenhq-logo";
 
 export const supportOptions = [
   { title: "Support ticket", topic: "General question", subject: "", icon: Headset, description: "Server, account or plugin trouble? Ask the team." },

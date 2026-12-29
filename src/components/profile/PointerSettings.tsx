@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { preparePointerImage } from "@/lib/pointer-image";
-import wardenIcon from "@/assets/warden-network-icon.png";
+import wardenIcon from "@/assets/wardenhq-logo";
 import { toast } from "sonner";
 
 export default function PointerSettings({ enabled, image, disabled, onToggle, onImage }: { enabled: boolean; image: string; disabled: boolean; onToggle: (enabled: boolean) => void; onImage: (file: File | null, preview: string) => void }) {

@@ -13,7 +13,7 @@ import { listSavedAccounts, rememberAccount, removeSavedAccount, type SavedAccou
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import { useAuth } from "@/lib/auth";
 import { toast } from "sonner";
-import logo from "@/assets/warden-network-icon.png";
+import logo from "@/assets/wardenhq-logo";
 import { Link } from "react-router-dom";
 import { SEO } from "@/components/site/SEO";
 import { Recaptcha, type RecaptchaHandle } from "@/components/site/Recaptcha";

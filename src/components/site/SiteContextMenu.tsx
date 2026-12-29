@@ -16,7 +16,7 @@ import {
 import { getContextLink, getContextMenuContainer, getContextUser, usesNativeContextMenu } from "@/lib/site-context-menu";
 import { useAuth } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
-import wardenIcon from "@/assets/warden-network-icon.png";
+import wardenIcon from "@/assets/wardenhq-logo";
 
 const destinations = [
   { to: "/", label: "Home", icon: Home },

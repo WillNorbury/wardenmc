@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Activity, Clock3, LogIn, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import logo from "@/assets/warden-network-icon.png";
+import logo from "@/assets/wardenhq-logo";
 
 export function MaintenanceScreen({ title, message }: { title?: string; message?: string }) {
   return (

@@ -4,7 +4,7 @@ import Footer from "@/components/site/Footer";
 import { SEO } from "@/components/site/SEO";
 import { Button } from "@/components/ui/button";
 import { findForumTopic, forumTopics } from "@/lib/forum-topics";
-import logo from "@/assets/warden-network-icon.png";
+import logo from "@/assets/wardenhq-logo";
 
 export default function Forums() {
   const { slug } = useParams();

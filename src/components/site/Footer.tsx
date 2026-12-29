@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import type { LucideIcon } from "lucide-react";
-import logo from "@/assets/warden-network-icon.png";
+import logo from "@/assets/wardenhq-logo";
 import DiscordMark from "./DiscordMark";
 
 export const NAV_LINKS: { to: string; label: string; icon?: LucideIcon }[] = [

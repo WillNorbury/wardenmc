@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import logo from "@/assets/warden-network-icon.png";
+import logo from "@/assets/wardenhq-logo";
 import { cn } from "@/lib/utils";
 
 /**

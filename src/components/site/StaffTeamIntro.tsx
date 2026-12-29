@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import wardenNetworkLogo from "@/assets/warden-network-icon.png";
+import wardenNetworkLogo from "@/assets/wardenhq-logo";
 type Member = { icon: string; name: string; role: string; bio: string; facts: string[]; askFor?: string };
 const TEAM: Member[] = [
   {
