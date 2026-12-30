@@ -41,6 +41,7 @@ import {
   ShoppingBag,
   ShoppingCart,
   Compass,
+  Newspaper,
 } from "lucide-react";
 import AccountControls from "./AccountControls";
 import { APPEALS_URL } from "@/lib/appeals";
@@ -126,6 +127,7 @@ const helpGroup: NavGroup = {
   items: [
     { to: "/information", label: "Information & support", icon: Headset },
     { to: APPEALS_URL, label: "Ban Appeals", icon: Shield },
+    { to: "/news", label: "News", icon: Newspaper },
     { to: "/changelog", label: "Changelog", icon: FileText },
   ],
 };

@@ -46,6 +46,11 @@ const LegacyUserRedirect = () => {
   const { slug, tab } = useParams();
   return <Navigate to={`/@${slug}${tab ? `/${tab}` : ""}`} replace />;
 };
+
+const LegacyNewsRedirect = () => {
+  const { slug } = useParams();
+  return <Navigate to={`/news/${slug ?? ""}`} replace />;
+};
 import ApplicationStatus from "./pages/ApplicationStatus.tsx";
 import Apply from "./pages/Apply.tsx";
 import DupeHApply from "./pages/DupeHApply.tsx";
@@ -55,6 +60,8 @@ import Support from "./pages/Support";
 import Partners from "./pages/Partners.tsx";
 import PartnerDetail from "./pages/PartnerDetail.tsx";
 import Changelog from "./pages/Changelog.tsx";
+import News from "./pages/News.tsx";
+import NewsArticle from "./pages/NewsArticle.tsx";
 import Search from "./pages/Search.tsx";
 import Live from "./pages/Live.tsx";
 import Watch from "./pages/Watch";
@@ -194,6 +201,10 @@ const Shell = () => {
               <Route path="/partners" element={<Partners />} />
               <Route path="/partners/:slug" element={<PartnerDetail />} />
 
+              <Route path="/news" element={<News />} />
+              <Route path="/news/:slug" element={<NewsArticle />} />
+              <Route path="/announcements" element={<Navigate to="/news" replace />} />
+              <Route path="/announcements/:slug" element={<LegacyNewsRedirect />} />
               <Route path="/changelog" element={<Changelog />} />
               <Route path="/changelog/:number" element={<Changelog />} />
               <Route path="/search" element={<Search />} />
