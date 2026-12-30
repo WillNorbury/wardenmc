@@ -1,6 +1,6 @@
 import * as React from 'npm:react@18.3.1'
 import { renderAsync } from 'npm:@react-email/components@0.0.22'
-import { createAuthEmailHandler } from 'npm:@lovable.dev/email-js@0.1.0'
+import { createAuthEmailHandler } from 'npm:@lovable.dev/email-js@0.17.0'
 import { SignupEmail } from '../_shared/email-templates/signup.tsx'
 import { InviteEmail } from '../_shared/email-templates/invite.tsx'
 import { MagicLinkEmail } from '../_shared/email-templates/magic-link.tsx'
@@ -16,9 +16,9 @@ const corsHeaders = {
 
 // Configuration
 const SITE_NAME = "Warden Network"
-const SENDER_DOMAIN = "notify.warden.rip"
-const ROOT_DOMAIN = "warden.rip"
-const FROM_DOMAIN = "warden.rip"
+const SENDER_DOMAIN = "notify.wardenhq.xyz"
+const ROOT_DOMAIN = "wardenhq.xyz"
+const FROM_DOMAIN = "wardenhq.xyz"
 const SITE_URL = `https://${ROOT_DOMAIN}`
 
 // Template mapping for preview mode

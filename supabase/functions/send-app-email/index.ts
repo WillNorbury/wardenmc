@@ -2,7 +2,7 @@ import { emailAllows } from '../_shared/email-opt-outs.ts'
 import { APPLICATION_ALERT_EMAIL_ACCOUNT_IDS } from '../_shared/application-alert-recipients.ts'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
-import { EmailAPIError } from 'npm:@lovable.dev/email-js@0.1.0'
+import { EmailAPIError } from 'npm:@lovable.dev/email-js@0.17.0'
 import { sendTemplateEmail } from '../_shared/transactional-email-templates/send-email.ts'
 import { maskEmail, scrubEmails } from '../_shared/mask-email.ts'
 

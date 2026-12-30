@@ -11,15 +11,15 @@ const json = (body: unknown, status = 200) =>
     headers: { ...corsHeaders, 'Content-Type': 'application/json' },
   })
 
-const SENDER_DOMAIN = 'notify.warden.rip'
-const FROM_DOMAIN = 'warden.rip'
+const SENDER_DOMAIN = 'notify.wardenhq.xyz'
+const FROM_DOMAIN = 'wardenhq.xyz'
 
 const ALLOWED_FROM = [
-  'Warden Network <noreply@warden.rip>',
-  'Warden Network Updates <updates@notify.warden.rip>',
-  '"William @ Warden Network" <william@notify.warden.rip>',
-  '"William @ Warden Network" <william@warden.rip>',
-  'Warden Network Status <status@warden.rip>',
+  'Warden Network <noreply@wardenhq.xyz>',
+  'Warden Network Updates <updates@notify.wardenhq.xyz>',
+  '"William @ Warden Network" <william@notify.wardenhq.xyz>',
+  '"William @ Warden Network" <william@wardenhq.xyz>',
+  'Warden Network Status <status@wardenhq.xyz>',
 ]
 
 const extractEmail = (s: string): string | null => {

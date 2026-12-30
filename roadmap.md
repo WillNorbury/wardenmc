@@ -1,3 +1,8 @@
+# Email sender setup (2026-12-30)
+- [x] Configure notify.wardenhq.xyz and deploy app-email preview, all shared senders, account emails and diagnostics; preserve message IDs, content options and changelog email restrictions. Full suite: 563 pass, 2 skipped.
+- [ ] Sending awaits domain DNS verification; monitor More → Emails. No real email sent during setup.
+- [ ] Announce changelog 564c3e0c-0926-48cd-9127-e7d32f55a76e on Discord — returned 401; requires staff sign-in.
+
 # Official WardenHQ logo (2026-12-29)
 - [x] Replace old website logos and browser/phone icons with the user-supplied crown WardenHQ logo; desktop/phone home, Forums, command directory and sign-in logo checks pass. Published changelog 7e601a95-0d7e-4d39-a072-f46ba64f963a.
 - [ ] Announce logo changelog 7e601a95-0d7e-4d39-a072-f46ba64f963a on Discord — returned 401; requires staff sign-in.

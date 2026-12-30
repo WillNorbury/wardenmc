@@ -41,7 +41,7 @@ function loadEdgeFunction(name: string, context: Record<string, unknown>) {
 
 function loadTemplateSender(sendLovableEmail: unknown) {
   const module = { exports: {} as Record<string, unknown> };
-  const source = readFileSync("supabase/functions/_shared/transactional-email-templates/send-email.ts", "utf8").replace(/^import[^\n]*\n/gm, "");
+  const source = readFileSync("supabase/functions/_shared/transactional-email-templates/send-email.ts", "utf8").replace(/^import[\s\S]*?from ['"][^'"]+['"];?\r?\n/gm, "");
   runInNewContext(ts.transpile(source, { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS }), {
     module,
     exports: module.exports,
@@ -204,5 +204,9 @@ describe("transactional email delivery", () => {
       messageId: "provider-message-1",
     });
     expect(sendLovableEmail).toHaveBeenCalledOnce();
+    expect(sendLovableEmail).toHaveBeenCalledWith(expect.objectContaining({
+      sender_domain: "notify.wardenhq.xyz",
+      from: "Warden Network <noreply@wardenhq.xyz>",
+    }), expect.any(Object));
   });
 });
