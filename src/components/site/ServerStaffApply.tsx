@@ -13,6 +13,7 @@ import { useAuth } from "@/lib/auth";
 import { SEO } from "@/components/site/SEO";
 import { toast } from "sonner";
 import { CheckCircle2, Info, Loader2, Send } from "lucide-react";
+import { discordUsernameSchema } from "@/lib/application-discord";
 
 const NOTES = [
   "Asking staff about the status of an application may result in denial",
@@ -35,13 +36,13 @@ const requirementsFor = (server: string) => [
 ];
 
 const empty = {
-  mc_username: "", age: "", timezone: "", experience: "", why: "",
+  mc_username: "", discord: "", age: "", timezone: "", experience: "", why: "",
   qualities: "", hours: "", scenarios: "", extra: "",
 };
 
-const Field = ({ label, required, hint, children }: { label: string; required?: boolean; hint?: string; children: React.ReactNode }) => (
+const Field = ({ id, label, required, hint, children }: { id?: string; label: string; required?: boolean; hint?: string; children: React.ReactNode }) => (
   <div className="space-y-1.5">
-    <label className="text-sm font-semibold">
+    <label htmlFor={id} className="text-sm font-semibold">
       {label} {required && <span className="text-destructive">*</span>}
     </label>
     {children}
@@ -88,6 +89,8 @@ const ServerStaffApply = ({ category, server, path: PATH }: Props) => {
     if (!user || !applicationType?.accepting) return;
     const f = Object.fromEntries(Object.entries(form).map(([k, v]) => [k, v.trim()])) as typeof empty;
     if (!/^[A-Za-z0-9_]{3,16}$/.test(f.mc_username)) return toast.error("Enter a valid Minecraft username.");
+    const discord = discordUsernameSchema.safeParse(f.discord);
+    if (!discord.success) return toast.error(discord.error.issues[0].message);
     if (!/^\d+$/.test(f.age) || +f.age < 13 || +f.age > 99) return toast.error("Enter a valid age (13+).");
     if (!f.timezone) return toast.error("Enter your region / timezone.");
     if (f.why.length < 30) return toast.error("Tell us more about why you want to join (min 30 characters).");
@@ -104,14 +107,14 @@ const ServerStaffApply = ({ category, server, path: PATH }: Props) => {
 
     setSubmitting(true);
     const { data, error } = await supabase.from("applications").insert({
-      user_id: user.id, type: category as any, mc_username: f.mc_username,
+      user_id: user.id, type: category as any, mc_username: f.mc_username, discord: discord.data,
       age: parseInt(f.age, 10), timezone: f.timezone, experience, why,
     }).select("id").single();
     setSubmitting(false);
     if (error) return toast.error(error.message);
 
     const appId = data?.id;
-    const common = { mcUsername: f.mc_username, applicationType: category, discord: "", age: f.age, timezone: f.timezone, experience, why, portfolioUrl: "" };
+    const common = { mcUsername: f.mc_username, applicationType: category, discord: discord.data, age: f.age, timezone: f.timezone, experience, why, portfolioUrl: "" };
     const from = "Warden Network Applications <applications@warden.rip>";
     if (user.email) supabase.functions.invoke("send-app-email", { body: { templateName: "application-received", recipientEmail: user.email, idempotencyKey: `application-received-${appId}`, from, templateData: common } }).catch(() => {});
     supabase.functions.invoke("send-app-email", { body: { templateName: "application-admin", idempotencyKey: `application-admin-${appId}`, from, templateData: { ...common, adminUrl: `${window.location.origin}/admin?tab=applications` } } }).catch(() => {});
@@ -154,6 +157,9 @@ const ServerStaffApply = ({ category, server, path: PATH }: Props) => {
           <div className="rounded-lg border border-border bg-card p-5 space-y-5">
             <Field label="Minecraft In-Game Name (IGN)" required hint="Max 16 characters.">
               <Input value={form.mc_username} onChange={set("mc_username")} maxLength={16} />
+            </Field>
+            <Field id="discord" label="Discord username" required>
+              <Input id="discord" value={form.discord} onChange={set("discord")} maxLength={64} placeholder="Your Discord username" autoComplete="username" />
             </Field>
             <Field label="Age" required hint="Must be 13 or older.">
               <Input type="number" min={13} max={99} value={form.age} onChange={set("age")} />

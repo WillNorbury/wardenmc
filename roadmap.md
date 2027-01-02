@@ -1,3 +1,7 @@
+# Required Discord on applications (2027-01-02)
+- [x] Require a Discord username on every application form, including DupeH staff; four regression checks, 31 related tests and the full suite (567 passed, 2 skipped) pass. Published changelog ed9815cf-ae29-45cf-b706-10df716029ec.
+- [ ] Announce changelog ed9815cf-ae29-45cf-b706-10df716029ec on Discord — returned 401; requires staff sign-in.
+
 # Email sender setup (2026-12-30)
 - [x] Configure notify.wardenhq.xyz and deploy app-email preview, all shared senders, account emails and diagnostics; preserve message IDs, content options and changelog email restrictions. Full suite: 563 pass, 2 skipped.
 - [ ] Sending awaits domain DNS verification; monitor More → Emails. No real email sent during setup.

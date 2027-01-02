@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { SEO } from "@/components/site/SEO";
 import { cn } from "@/lib/utils";
+import { discordUsernameSchema } from "@/lib/application-discord";
 
 /** Applications that live at their own address instead of /apply/:slug. */
 export const APPLICATION_PATHS: Record<string, string> = {
@@ -53,7 +54,7 @@ const STEPS = ["About you", "Your story", "Review"] as const;
 const mcUsernameSchema = z.string().trim().regex(/^[A-Za-z0-9_]{3,16}$/, "Invalid Minecraft username");
 const aboutSchema = z.object({
   mc_username: mcUsernameSchema,
-  discord: z.string().trim().max(64).optional().or(z.literal("")),
+  discord: discordUsernameSchema,
   age: z.string().trim().refine((v) => v === "" || (/^\d+$/.test(v) && +v >= 10 && +v <= 99), "Age 10–99"),
   timezone: z.string().trim().max(64).optional().or(z.literal("")),
 });
@@ -299,7 +300,7 @@ const ApplyForm = ({
       user_id: user.id,
       type: type.slug as any,
       mc_username: a.data.mc_username,
-      discord: a.data.discord || null,
+      discord: a.data.discord,
       age: a.data.age ? parseInt(a.data.age, 10) : null,
       timezone: a.data.timezone || null,
       experience: s.data.experience || null,
@@ -313,7 +314,7 @@ const ApplyForm = ({
     const common = {
       mcUsername: a.data.mc_username,
       applicationType: type.slug,
-      discord: a.data.discord || "",
+      discord: a.data.discord,
       age: a.data.age || "",
       timezone: a.data.timezone || "",
       experience: s.data.experience || "",
@@ -468,7 +469,7 @@ const ApplyForm = ({
                 />
               </div>
               <div>
-                <Label htmlFor="discord">Discord username</Label>
+                <Label htmlFor="discord">Discord username *</Label>
                 <Input
                   id="discord"
                   value={form.discord}
@@ -611,7 +612,7 @@ const Row = ({ label, value }: { label: string; value: string }) => (
 const partnerSchema = z.object({
   server_name: z.string().trim().min(2, "Server name is required").max(80),
   server_url: z.string().trim().min(3, "Server IP or website is required").max(200),
-  discord: z.string().trim().min(2, "Discord contact is required").max(64),
+  discord: discordUsernameSchema,
   advertisement: z.string().trim().min(30, "Write a short advertisement (min 30 chars)").max(2000),
   why: z.string().trim().min(30, "Tell us why you want to partner (min 30 chars)").max(2000),
 });
