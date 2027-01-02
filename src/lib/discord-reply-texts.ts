@@ -24,6 +24,12 @@ export const DEFAULT_REPLY_TEXTS = {
   // /status setup
   status_setup_usage: "⚠️ Use /status setup ip:play.example.com in a server text channel (optional :port).",
   status_setup_permission: "⛔ You need Manage Server permission to set up a status panel.",
+  // /verify
+  verify_not_setup: "Verification isn't set up on this server.",
+  verify_done: "You're verified!",
+  verify_already: "You're already verified!",
+  verify_refused: "I couldn't give you the verified role. Please ask a server admin to check that WardenBot has Manage Roles and that its role is above the verified role.",
+  verify_failed: "Verification didn't work just now. Please try again shortly, or ask a server admin.",
   // Generic
   command_disabled: "⚠️ This command is currently disabled.",
   unknown_command: "Unknown command",
@@ -135,6 +141,16 @@ export const REPLY_TEXT_GROUPS: { label: string; keys: { key: ReplyTextKey; labe
     keys: [
       { key: "status_setup_usage", label: "/status setup usage" },
       { key: "status_setup_permission", label: "/status setup permission" },
+    ],
+  },
+  {
+    label: "Verification",
+    keys: [
+      { key: "verify_not_setup", label: "/verify not set up" },
+      { key: "verify_done", label: "/verify success" },
+      { key: "verify_already", label: "/verify already verified" },
+      { key: "verify_refused", label: "/verify role refused by Discord" },
+      { key: "verify_failed", label: "/verify temporary failure" },
     ],
   },
   {

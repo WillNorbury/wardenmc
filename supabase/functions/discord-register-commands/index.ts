@@ -7,6 +7,8 @@ import { statusRegistration } from "../_shared/discord-status-model.ts";
 import { applyRegistration, setApplyRegistration } from "../_shared/discord-apply-model.ts";
 import { addCommandRegistration, listCommandsRegistration, removeCommandRegistration } from "../_shared/discord-custom-commands-model.ts";
 import { aboutRegistration } from "../_shared/discord-about-model.ts";
+import { verifyRegistration } from "../_shared/discord-verify.ts";
+import { getTestBot } from "../_shared/discord-test-bot.ts";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 
 
@@ -93,15 +95,32 @@ Deno.serve(async (req) => {
       { name: "unsubscribe", description: "Unsubscribe from email notifications from Warden Network", type: 1 },
     ];
     const modNames = new Set(moderationRegistrations().map((m) => m.name));
-    const builtIn = new Set([...modNames, "status", "setapply", "apply", "addcommand", "removecommand", "commands", "about"]);
-    const allCmds = [...cmds.filter((c) => !builtIn.has(c.name)), ...moderationRegistrations(), statusRegistration, setApplyRegistration, applyRegistration, addCommandRegistration, removeCommandRegistration, listCommandsRegistration];
+    const builtIn = new Set([...modNames, "status", "setapply", "apply", "addcommand", "removecommand", "commands", "about", "verify"]);
+    const allCmds = [...cmds.filter((c) => !builtIn.has(c.name)), ...moderationRegistrations(), statusRegistration, setApplyRegistration, applyRegistration, addCommandRegistration, removeCommandRegistration, listCommandsRegistration, verifyRegistration];
     const r = await fetch(`https://discord.com/api/v10/applications/${appId}/commands`, {
       method: "PUT",
       headers: { Authorization: `Bot ${token}`, "Content-Type": "application/json" },
       body: JSON.stringify(allCmds),
     });
     const data = await r.json().catch(() => ({}));
-    return json(r.ok ? { ok: true, registered: data, guild_commands: guildResults, ...(guildError ? { guild_error: guildError } : {}) } : { ok: false, status: r.status, details: data }, r.ok ? 200 : 500);
+    // The test bot gets /verify only, upserted so its other commands are left alone.
+    const testBot = getTestBot();
+    let testResult: { ok: boolean; status: number } | undefined;
+    if (testBot) {
+      try {
+        const t = await fetch(`https://discord.com/api/v10/applications/${testBot.appId}/commands`, {
+          method: "POST",
+          headers: { Authorization: `Bot ${testBot.token}`, "Content-Type": "application/json" },
+          body: JSON.stringify(verifyRegistration),
+          signal: AbortSignal.timeout(10000),
+        });
+        await t.text();
+        testResult = { ok: t.ok, status: t.status };
+      } catch {
+        testResult = { ok: false, status: 0 };
+      }
+    }
+    return json(r.ok ? { ok: true, registered: data, guild_commands: guildResults, ...(testResult ? { test_bot: testResult } : {}), ...(guildError ? { guild_error: guildError } : {}) } : { ok: false, status: r.status, details: data }, r.ok ? 200 : 500);
   } catch (e) {
     return json({ ok: false, error: (e as Error).message }, 500);
   }

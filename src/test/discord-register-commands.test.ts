@@ -8,7 +8,7 @@ const code = ts.transpileModule(source.replace(/^import .*;\r?\n/gm, ""), {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
 }).outputText;
 
-function fixture(guildStatus = 201, listStatus = 200, globalStatus = 200) {
+function fixture(guildStatus = 201, listStatus = 200, globalStatus = 200, testBot: { appId: string; token: string } | null = null) {
   let handler: ((request: Request) => Promise<Response>) | undefined;
   const chain: Record<string, unknown> = {};
   for (const method of ["select", "eq", "in", "limit"]) chain[method] = () => chain;
@@ -21,10 +21,10 @@ function fixture(guildStatus = 201, listStatus = 200, globalStatus = 200) {
     throw new Error("Unexpected Discord request");
   });
   const registration = { name: "builtin" };
-  new Function("Deno", "createClient", "getDiscordBotToken", "fetch", "corsHeaders", "moderationRegistrations", "statusRegistration", "applyRegistration", "setApplyRegistration", "addCommandRegistration", "listCommandsRegistration", "removeCommandRegistration", "aboutRegistration", "AbortSignal", code)(
+  new Function("Deno", "createClient", "getDiscordBotToken", "fetch", "corsHeaders", "moderationRegistrations", "statusRegistration", "applyRegistration", "setApplyRegistration", "addCommandRegistration", "listCommandsRegistration", "removeCommandRegistration", "aboutRegistration", "AbortSignal", "verifyRegistration", "getTestBot", code)(
     { env: { get: () => "test-config" }, serve: (fn: typeof handler) => { handler = fn; } },
     () => client, async () => "test-bot-token", fetch, {}, () => [],
-    registration, registration, registration, registration, registration, registration, { name: "about" }, { timeout: () => new AbortController().signal },
+    registration, registration, registration, registration, registration, registration, { name: "about" }, { timeout: () => new AbortController().signal }, { name: "verify" }, () => testBot,
   );
   return { fetch, run: async (body: unknown) => {
     if (!handler) throw new Error("Handler not installed");
@@ -57,6 +57,21 @@ describe("Discord admin command registration isolation", () => {
     expect((await f.run({ about_only: true })).status).toBe(200);
     expect(f.fetch).toHaveBeenCalledTimes(2);
     expect(f.fetch).toHaveBeenLastCalledWith(expect.stringContaining("/guilds/111111/commands"), expect.objectContaining({ method: "POST", body: JSON.stringify({ name: "about" }) }));
+  });
+  it("registers /verify globally without touching per-server commands", async () => {
+    const f = fixture();
+    await f.run({});
+    const sent = JSON.parse(f.fetch.mock.calls[0][1]!.body as string) as { name: string }[];
+    expect(sent.filter((c) => c.name === "verify")).toHaveLength(1);
+    expect(f.fetch.mock.calls.some(([url]) => url.includes("/guilds/"))).toBe(false);
+  });
+  it("upserts only /verify on the test bot with the test bot's own token", async () => {
+    const f = fixture(201, 200, 200, { appId: "test-app", token: "second-token" });
+    f.fetch.mockImplementation(async () => Response.json([], { status: 200 }));
+    expect(await (await f.run({})).json()).toMatchObject({ ok: true, test_bot: { ok: true, status: 200 } });
+    const [url, options] = f.fetch.mock.calls[1];
+    expect(url).toBe("https://discord.com/api/v10/applications/test-app/commands");
+    expect(options).toMatchObject({ method: "POST", body: JSON.stringify({ name: "verify" }), headers: { Authorization: "Bot second-token" } });
   });
   it("explicit guild registration still reports guild errors", async () => {
     const f = fixture(403);

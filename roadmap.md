@@ -1,3 +1,9 @@
+# WardenBot /verify (2027-01-02)
+- [x] Dashboard API module, /verify command and registration; registered on the production bot, live API checks pass (42 global commands, none lost), 589 tests pass.
+- [ ] Test bot: waiting for its application ID, token and public key; then set its interactions address and register /verify there.
+- [ ] Try /verify in a real Discord server once the dashboard saves a role.
+- [ ] Dashboard (bot.warden.rip, separate project) needs its Verify settings screen.
+
 # Required Discord on applications (2027-01-02)
 - [x] Require a Discord username on every application form, including DupeH staff; four regression checks, 31 related tests and the full suite (567 passed, 2 skipped) pass. Published changelog ed9815cf-ae29-45cf-b706-10df716029ec.
 - [ ] Announce changelog ed9815cf-ae29-45cf-b706-10df716029ec on Discord — returned 401; requires staff sign-in.

@@ -12,6 +12,8 @@ import {
   sanitizeModuleSettings,
   type ModuleId,
 } from "../_shared/discord-modules-model.ts";
+import { parseVerifySettings, verifyRoleProblem } from "../_shared/discord-verify.ts";
+import { getTestBot } from "../_shared/discord-test-bot.ts";
 
 // Secure per-server module-settings API for the external WardenBot dashboard
 // website. Every request must carry the shared secret in the x-dashboard-secret
@@ -121,14 +123,20 @@ Deno.serve(async (req) => {
   if (!isValidGuildId(guildId)) return json({ error: "A valid guild_id is required." }, 400);
   if (!isValidDiscordId(userId)) return json({ error: "A valid user_id is required." }, 400);
   if (!MODULE_IDS.includes(moduleParam as ModuleId)) {
-    return json({ error: "module must be one of: welcome, reactionroles, automod, about." }, 400);
+    return json({ error: "module must be one of: welcome, reactionroles, automod, about, verify." }, 400);
   }
   const module = moduleParam as ModuleId;
 
-  const botToken = await getDiscordBotToken();
+  let botToken = await getDiscordBotToken();
   if (!botToken) return json({ error: "Bot token is not configured." }, 503);
 
-  const check = await verifyManager(botToken, guildId, userId);
+  let check = await verifyManager(botToken, guildId, userId);
+  // A server that only has the test bot is checked with the test bot's own token.
+  const testBot = module === "verify" ? getTestBot() : null;
+  if (testBot && "error" in check && check.status === 404) {
+    botToken = testBot.token;
+    check = await verifyManager(botToken, guildId, userId);
+  }
   if ("error" in check) return json({ error: check.error }, check.status);
 
   const client = createClient(
@@ -155,6 +163,17 @@ Deno.serve(async (req) => {
 
   if (req.method === "PUT") {
     const settings = sanitizeModuleSettings(module, settingsInput);
+    if (module === "verify") {
+      const parsed = parseVerifySettings(settingsInput);
+      if (!parsed.ok) return json({ error: parsed.error }, 400);
+      const roleId = parsed.settings.role_id;
+      if (roleId) {
+        const rolesRes = await fetch(`${DISCORD_API}/guilds/${guildId}/roles`, { headers: { Authorization: `Bot ${botToken}` }, signal: AbortSignal.timeout(10000) });
+        if (!rolesRes.ok) { await rolesRes.text(); return json({ error: "Discord could not check that role. Try again shortly." }, 502); }
+        const problem = verifyRoleProblem(roleId, guildId, await rolesRes.json());
+        if (problem) return json({ error: problem }, 400);
+      }
+    }
     if (module === "about") {
       const raw = settingsInput && typeof settingsInput === "object" ? settingsInput as Record<string, unknown> : {};
       const about = sanitizeAboutSettings(settings);

@@ -18,6 +18,7 @@
 - Profile appearance previews never write browser storage; only successful preference saves commit them, and profile exit restores saved appearance. Palette tokens live in global CSS and are hydrated from private account preferences on sign-in.
 - Personal themes store validated hex colors in private preferences; the theme color module converts them into root CSS tokens and computes contrasting foregrounds, never accepting user CSS.
 - Discord rules messages and slash-command replies share one formatter and read published website rule sections, so both channels stay consistent.
+- The optional WardenBot test bot (`DISCORD_TEST_*` secrets) shares the interactions endpoint, is identified only by which public key verifies the signature, and serves only `/verify`, so test traffic never acts with production credentials.
 
 - Profile photo uploads use the existing public `plugin-screenshots` media bucket under each authenticated user ID; storage ownership rules already restrict writes to that folder, and public profile images need public URLs.
 - WebM profile photos become a still PNG frame before upload (photos render as images).

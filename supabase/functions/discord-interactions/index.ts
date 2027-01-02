@@ -13,6 +13,9 @@ import { addCustomCommand, getCustomCommandResponse, listCustomCommands, removeC
 import { completeDeferredReply, deferredReply } from "../_shared/discord-deferred.ts";
 import { moderationReplyState, type ModerationOutcome } from "../_shared/discord-moderation-outcome.ts";
 import { aboutCommand } from "../_shared/discord-about.ts";
+import { identifyBot, runVerifyCommand } from "../_shared/discord-verify.ts";
+import { getTestBot } from "../_shared/discord-test-bot.ts";
+import { getDiscordBotToken } from "../_shared/discord-token.ts";
 
 const PUBLIC_KEY = Deno.env.get("DISCORD_PUBLIC_KEY") ?? "";
 
@@ -25,19 +28,48 @@ function hexToBytes(hex: string) {
   return out;
 }
 
-async function verify(req: Request, rawBody: string) {
+async function signedBy(req: Request, rawBody: string, publicKey: string) {
   const sig = req.headers.get("x-signature-ed25519");
   const ts = req.headers.get("x-signature-timestamp");
-  if (!sig || !ts || !PUBLIC_KEY) return false;
+  if (!sig || !ts || !publicKey) return false;
   try {
     return nacl.sign.detached.verify(
       new TextEncoder().encode(ts + rawBody),
       hexToBytes(sig),
-      hexToBytes(PUBLIC_KEY),
+      hexToBytes(publicKey),
     );
   } catch {
     return false;
   }
+}
+
+async function verifyCommand(body: any, botToken: string | null) {
+  const supabase = createClient(
+    Deno.env.get("SUPABASE_URL")!,
+    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+  );
+  const texts = await loadReplyTexts(supabase, body.guild_id);
+  return runVerifyCommand(body, {
+    text: (key) => renderReply(texts, key),
+    load: async (guildId) => {
+      const { data, error } = await supabase
+        .from("discord_guild_module_settings")
+        .select("settings")
+        .eq("guild_id", guildId)
+        .eq("module", "verify")
+        .maybeSingle();
+      if (error) throw new Error("Could not read verify settings");
+      return data?.settings ?? null;
+    },
+    addRole: async (guildId, userId, roleId) => {
+      if (!botToken) throw new Error("Bot token is not configured");
+      return fetch(`https://discord.com/api/v10/guilds/${guildId}/members/${userId}/roles/${roleId}`, {
+        method: "PUT",
+        headers: { Authorization: `Bot ${botToken}`, "X-Audit-Log-Reason": "Self-verification with /verify" },
+        signal: AbortSignal.timeout(10000),
+      });
+    },
+  });
 }
 
 async function buildRulesEmbed() {
@@ -57,7 +89,11 @@ async function buildRulesEmbed() {
 Deno.serve(async (req) => {
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
   const raw = await req.text();
-  if (!(await verify(req, raw))) return new Response("invalid request signature", { status: 401 });
+  const testBot = getTestBot();
+  const mainSigned = await signedBy(req, raw, PUBLIC_KEY);
+  const testSigned = !mainSigned && !!testBot && await signedBy(req, raw, testBot.publicKey);
+  const bot = identifyBot((key) => key === PUBLIC_KEY ? mainSigned : testSigned, PUBLIC_KEY, testBot?.publicKey ?? null);
+  if (!bot) return new Response("invalid request signature", { status: 401 });
 
   let body: any;
   try { body = JSON.parse(raw); } catch { return new Response("Invalid JSON", { status: 400 }); }
@@ -68,6 +104,16 @@ Deno.serve(async (req) => {
   }
 
   if (body.type === InteractionType.APPLICATION_COMMAND) {
+    // The test bot only serves /verify, so it can never act with production credentials.
+    if (bot === "test") {
+      if (body.data?.name !== "verify") {
+        return new Response(JSON.stringify({ type: 4, data: { content: "Only /verify is available on the test bot.", flags: 64 } }), {
+          headers: { "Content-Type": "application/json" },
+        });
+      }
+      EdgeRuntime.waitUntil(completeDeferredReply(body, () => verifyCommand(body, testBot!.token)));
+      return deferredReply();
+    }
     // Discord's 3-second deadline includes database lookups and cold starts.
     // Defer privately before network work; completion preserves handler visibility.
     if (body.data?.name === "status") {
@@ -84,6 +130,7 @@ Deno.serve(async (req) => {
 async function handleApplicationCommand(body: any): Promise<Response> {
     const name = body.data?.name;
     if (name === "about") return aboutCommand(body);
+    if (name === "verify") return verifyCommand(body, await getDiscordBotToken());
 
     // Website-editable reply texts (site_content -> discord_command_replies).
     const texts = await loadReplyTexts(createClient(
