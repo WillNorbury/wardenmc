@@ -35,10 +35,12 @@ export function parseVerifySettings(
 }
 
 // Anyone in the server can run /verify, so a role carrying staff powers would
-// let every member take them: Administrator, Manage Server/Roles/Channels/
-// Webhooks/Messages, Kick, Ban and Timeout members.
-const STAFF_PERMISSIONS = (1n << 1n) | (1n << 2n) | (1n << 3n) | (1n << 4n) | (1n << 5n) |
-  (1n << 13n) | (1n << 28n) | (1n << 29n) | (1n << 40n);
+// let every member take them. Bits: Kick 1, Ban 2, Administrator 3, Manage
+// Channels 4, Manage Server 5, View Audit Log 7, Manage Messages 13, voice
+// Mute/Deafen/Move 22-24, Manage Nicknames/Roles/Webhooks/Expressions 27-30,
+// Manage Events 33, Manage Threads 34, Timeout Members 40.
+const STAFF_PERMISSIONS = [1, 2, 3, 4, 5, 7, 13, 22, 23, 24, 27, 28, 29, 30, 33, 34, 40]
+  .reduce((bits, bit) => bits | (1n << BigInt(bit)), 0n);
 
 /** Why this role cannot be the verification role, or null when it can. */
 export function verifyRoleProblem(

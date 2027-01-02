@@ -1,6 +1,6 @@
 # WardenBot /verify (2027-01-02)
-- [x] Dashboard API module, /verify command and registration; registered on the production bot, live API checks pass (42 global commands, none lost), 589 tests pass.
-- [ ] Test bot: waiting for its application ID, token and public key; then set its interactions address and register /verify there.
+- [x] Dashboard API module, /verify command and registration; registered on the production bot, live API checks pass (42 global commands, none lost), 595 tests pass.
+- [ ] Test bot: waiting for DISCORD_TEST_APPLICATION_ID, DISCORD_TEST_BOT_TOKEN and DISCORD_TEST_PUBLIC_KEY (form closed without values); then set its interactions address and register /verify there.
 - [ ] Try /verify in a real Discord server once the dashboard saves a role.
 - [ ] Dashboard (bot.warden.rip, separate project) needs its Verify settings screen.
 

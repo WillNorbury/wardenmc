@@ -48,6 +48,13 @@ describe("verify settings", () => {
     expect(verifyRoleProblem("555555555555555555", guild, roles)).toContain("staff permissions");
   });
 
+  it.each([
+    ["voice mute", 22], ["voice deafen", 23], ["voice move", 24], ["manage nicknames", 27], ["manage threads", 34], ["timeout", 40],
+  ])("rejects a role that can %s", (_label, bit) => {
+    const roles = [{ id: role, permissions: String(1n << BigInt(bit)) }];
+    expect(verifyRoleProblem(role, guild, roles)).toContain("staff permissions");
+  });
+
   it("reserves and registers /verify with no options", () => {
     expect(RESERVED_CUSTOM_COMMAND_NAMES.has("verify")).toBe(true);
     expect(verifyRegistration).toEqual({ name: "verify", description: "Verify yourself to get access to this server", type: 1, dm_permission: false });
